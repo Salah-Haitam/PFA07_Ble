@@ -14,3 +14,6 @@ desktop.ini
 
 # poids ImageNet telecharges par Keras (identifies par leur SHA-256 dans les metriques)
 .keras_cache/
+
+# modeles Keras de la campagne S5-S6 (565 Mo) : presents dans le dossier, identifies par sha256 dans metriques.json
+out/s5s6/**/*.keras

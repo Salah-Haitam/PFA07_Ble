@@ -1,0 +1,98 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795370457.010226   30592 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795370458.473879   30592 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+W0000 00:00:1795370460.428556   30592 gpu_bfc_allocator.cc:47] Overriding orig_value setting because the TF_FORCE_GPU_ALLOW_GROWTH environment variable is set. Original config value was false.
+Saved artifact at '/tmp/tmpmazomy83'. The following endpoints are available:
+
+* Endpoint 'serve'
+  args_0 (POSITIONAL_ONLY): TensorSpec(shape=(None, 224, 224, 3), dtype=tf.float32, name='input_layer')
+Output Type:
+  TensorSpec(shape=(None, 5), dtype=tf.float32, name=None)
+Captures:
+  135475133095888: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  135475133096464: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  135475133099536: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  135475133097808: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  135475133098384: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  135475133096080: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  135475133098192: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  135475133098000: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  135475133102608: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  135475133102800: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  135475133102032: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  135475133101456: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  135475133101648: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  135475133103952: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  135475133102416: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  135475133100496: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  135475133101840: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  135475133102224: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  135475131269584: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  135475131270160: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  135475131270544: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  135475131271504: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  135475131271312: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  135475131270736: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  135475131271120: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  135475131270352: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  135475131269776: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  135475131272464: TensorSpec(shape=(), dtype=tf.resource, name=None)
+W0000 00:00:1795370461.921584   30592 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795370461.922088   30592 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+TFLite float32 ecrit, taille 1.04 Mo
+/usr/local/lib/python3.11/site-packages/tensorflow/lite/python/interpreter.py:457: UserWarning:     Warning: tf.lite.Interpreter is deprecated and is scheduled for deletion in
+    TF 2.20. Please use the LiteRT interpreter from the ai_edge_litert package.
+    See the [migration guide](https://ai.google.dev/edge/litert/migration)
+    for details.
+    
+  warnings.warn(_INTERPRETER_DELETION_WARNING)
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+{
+  "echantillon": "toute la validation",
+  "n_images": 161,
+  "classes_couvertes": {
+    "brown_rust": 20,
+    "healthy": 23,
+    "powdery_mildew": 29,
+    "septoria": 53,
+    "yellow_rust": 36
+  },
+  "difference_max_logits": 0.0008361339569091797,
+  "difference_moyenne_logits": 0.00016422367480117828,
+  "accord_argmax_keras_vs_tflite": 1.0,
+  "desaccords": 0,
+  "par_classe": {
+    "brown_rust": {
+      "n": 20,
+      "accord_argmax": 1.0,
+      "difference_max_logits": 0.000720977783203125
+    },
+    "healthy": {
+      "n": 23,
+      "accord_argmax": 1.0,
+      "difference_max_logits": 0.0005183219909667969
+    },
+    "powdery_mildew": {
+      "n": 29,
+      "accord_argmax": 1.0,
+      "difference_max_logits": 0.0007600784301757812
+    },
+    "septoria": {
+      "n": 53,
+      "accord_argmax": 1.0,
+      "difference_max_logits": 0.0008361339569091797
+    },
+    "yellow_rust": {
+      "n": 36,
+      "accord_argmax": 1.0,
+      "difference_max_logits": 0.0007550716400146484
+    }
+  },
+  "plus_petite_marge_entre_les_2_premiers_logits": 0.003765702247619629,
+  "modele_tflite": {
+    "fichier": "cnn_e0_float32.tflite",
+    "taille_fichier_mo": 1.042,
+    "sha256": "1f6fccaf1660a910091082c25723432c5399e6bff320360ee9a540f7188d3cd8"
+  }
+}

@@ -1,0 +1,106 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795368807.514387   26750 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795368808.602719   26750 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+train 681  val 161  test 157  | seed 43  bn_momentum 0.9  monitor val_loss
+W0000 00:00:1795368810.893835   26750 gpu_bfc_allocator.cc:47] Overriding orig_value setting because the TF_FORCE_GPU_ALLOW_GROWTH environment variable is set. Original config value was false.
+Model: "cnn_e0"
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┓
+┃ Layer (type)                    ┃ Output Shape           ┃       Param # ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━┩
+│ conv2d (Conv2D)                 │ (None, 224, 224, 32)   │           896 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ batch_normalization             │ (None, 224, 224, 32)   │           128 │
+│ (BatchNormalization)            │                        │               │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ max_pooling2d (MaxPooling2D)    │ (None, 112, 112, 32)   │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ conv2d_1 (Conv2D)               │ (None, 112, 112, 64)   │        18,496 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ batch_normalization_1           │ (None, 112, 112, 64)   │           256 │
+│ (BatchNormalization)            │                        │               │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ max_pooling2d_1 (MaxPooling2D)  │ (None, 56, 56, 64)     │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ conv2d_2 (Conv2D)               │ (None, 56, 56, 128)    │        73,856 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ batch_normalization_2           │ (None, 56, 56, 128)    │           512 │
+│ (BatchNormalization)            │                        │               │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ max_pooling2d_2 (MaxPooling2D)  │ (None, 28, 28, 128)    │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ conv2d_3 (Conv2D)               │ (None, 28, 28, 128)    │       147,584 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ batch_normalization_3           │ (None, 28, 28, 128)    │           512 │
+│ (BatchNormalization)            │                        │               │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ global_average_pooling2d        │ (None, 128)            │             0 │
+│ (GlobalAveragePooling2D)        │                        │               │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dropout (Dropout)               │ (None, 128)            │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dense (Dense)                   │ (None, 128)            │        16,512 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dropout_1 (Dropout)             │ (None, 128)            │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dense_1 (Dense)                 │ (None, 5)              │           645 │
+└─────────────────────────────────┴────────────────────────┴───────────────┘
+ Total params: 259,397 (1013.27 KB)
+ Trainable params: 258,693 (1010.52 KB)
+ Non-trainable params: 704 (2.75 KB)
+/usr/local/lib/python3.11/site-packages/keras/src/trainers/epoch_iterator.py:74: UserWarning: `shuffle=True` was passed, but will be ignored since the data `x` was provided as a tf.data.Dataset. The Dataset is expected to already be shuffled (via `.shuffle(buffer_size)`).
+  self.data_adapter = data_adapters.get_data_adapter(
+Epoch 1/30
+22/22 - 6s - 293ms/step - acc: 0.4405 - loss: 1.3779 - val_acc: 0.2236 - val_loss: 2.9892 - val_macro_f1: 0.0731
+Epoch 2/30
+22/22 - 9s - 397ms/step - acc: 0.4963 - loss: 1.2309 - val_acc: 0.3727 - val_loss: 1.4914 - val_macro_f1: 0.2473
+Epoch 3/30
+22/22 - 3s - 148ms/step - acc: 0.5184 - loss: 1.2028 - val_acc: 0.4472 - val_loss: 1.1452 - val_macro_f1: 0.3780
+Epoch 4/30
+22/22 - 3s - 147ms/step - acc: 0.5419 - loss: 1.1391 - val_acc: 0.5652 - val_loss: 1.1396 - val_macro_f1: 0.4944
+Epoch 5/30
+22/22 - 3s - 145ms/step - acc: 0.5389 - loss: 1.1631 - val_acc: 0.5528 - val_loss: 1.0519 - val_macro_f1: 0.4850
+Epoch 6/30
+22/22 - 3s - 143ms/step - acc: 0.5580 - loss: 1.1092 - val_acc: 0.5466 - val_loss: 1.0636 - val_macro_f1: 0.4478
+Epoch 7/30
+22/22 - 3s - 150ms/step - acc: 0.5551 - loss: 1.1155 - val_acc: 0.6025 - val_loss: 1.0006 - val_macro_f1: 0.5520
+Epoch 8/30
+22/22 - 5s - 233ms/step - acc: 0.5698 - loss: 1.1000 - val_acc: 0.5342 - val_loss: 1.1518 - val_macro_f1: 0.4312
+Epoch 9/30
+22/22 - 3s - 145ms/step - acc: 0.5756 - loss: 1.0668 - val_acc: 0.5776 - val_loss: 1.0616 - val_macro_f1: 0.4774
+Epoch 10/30
+22/22 - 3s - 145ms/step - acc: 0.6138 - loss: 1.0059 - val_acc: 0.4410 - val_loss: 1.6404 - val_macro_f1: 0.3036
+Epoch 11/30
+22/22 - 3s - 147ms/step - acc: 0.5932 - loss: 1.0337 - val_acc: 0.5590 - val_loss: 0.9926 - val_macro_f1: 0.4806
+Epoch 12/30
+22/22 - 3s - 147ms/step - acc: 0.6065 - loss: 1.0075 - val_acc: 0.5528 - val_loss: 1.0586 - val_macro_f1: 0.3899
+Epoch 13/30
+22/22 - 3s - 151ms/step - acc: 0.6270 - loss: 0.9531 - val_acc: 0.5839 - val_loss: 0.9868 - val_macro_f1: 0.5666
+Epoch 14/30
+22/22 - 3s - 146ms/step - acc: 0.6520 - loss: 0.9038 - val_acc: 0.5466 - val_loss: 1.2876 - val_macro_f1: 0.5085
+Epoch 15/30
+22/22 - 3s - 147ms/step - acc: 0.6505 - loss: 0.9119 - val_acc: 0.5652 - val_loss: 1.2522 - val_macro_f1: 0.4471
+Epoch 16/30
+22/22 - 3s - 147ms/step - acc: 0.6549 - loss: 0.9188 - val_acc: 0.5466 - val_loss: 1.3272 - val_macro_f1: 0.4290
+Epoch 17/30
+22/22 - 3s - 145ms/step - acc: 0.6344 - loss: 0.9275 - val_acc: 0.5963 - val_loss: 1.2327 - val_macro_f1: 0.4633
+Epoch 18/30
+22/22 - 3s - 149ms/step - acc: 0.6711 - loss: 0.8552 - val_acc: 0.6025 - val_loss: 0.9438 - val_macro_f1: 0.5915
+Epoch 19/30
+22/22 - 3s - 146ms/step - acc: 0.6902 - loss: 0.8151 - val_acc: 0.5280 - val_loss: 1.1762 - val_macro_f1: 0.4307
+Epoch 20/30
+22/22 - 3s - 145ms/step - acc: 0.6916 - loss: 0.8382 - val_acc: 0.5963 - val_loss: 1.0003 - val_macro_f1: 0.5099
+Epoch 21/30
+22/22 - 3s - 147ms/step - acc: 0.6843 - loss: 0.8011 - val_acc: 0.6025 - val_loss: 1.0707 - val_macro_f1: 0.5827
+Epoch 22/30
+22/22 - 3s - 147ms/step - acc: 0.7151 - loss: 0.7563 - val_acc: 0.6149 - val_loss: 1.2334 - val_macro_f1: 0.5774
+Epoch 23/30
+22/22 - 3s - 147ms/step - acc: 0.7254 - loss: 0.7475 - val_acc: 0.5963 - val_loss: 1.0578 - val_macro_f1: 0.5476
+Epoch 24/30
+22/22 - 3s - 147ms/step - acc: 0.7225 - loss: 0.7051 - val_acc: 0.4720 - val_loss: 2.2391 - val_macro_f1: 0.3432
+epoque retenue 18 sur 24 (val_loss)
+macro-F1 validation 0.5914829721014371
+macro-F1 test 0.6518437740339269
+macro-F1 test restreint aux 3 classes communes (R6, strict) 0.7205894359927796
+sha256 modele c96f028110c70b7bbdcd5a2a72fd8f90dc73e795cde41acecdc5f3db78e02b4e
+sha256 poids  a7f478819d581be7c333df3b6bab5e04e104fd224cf101e360a75ba06bbe336c

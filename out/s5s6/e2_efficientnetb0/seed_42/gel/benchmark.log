@@ -1,0 +1,21 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795370528.397658   31646 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795370529.723210   31646 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+/usr/local/lib/python3.11/site-packages/tensorflow/lite/python/interpreter.py:457: UserWarning:     Warning: tf.lite.Interpreter is deprecated and is scheduled for deletion in
+    TF 2.20. Please use the LiteRT interpreter from the ai_edge_litert package.
+    See the [migration guide](https://ai.google.dev/edge/litert/migration)
+    for details.
+    
+  warnings.warn(_INTERPRETER_DELETION_WARNING)
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+Appareil: PC (Linux x86_64, 4 thread(s), 32 coeurs logiques)
+Modele: out/s5s6/e2_efficientnetb0/seed_42/gel/modele_float32.tflite  |  taille: 16.09 Mo  |  entree [1, 224, 224, 3] float32
+Mesures: 3 x 100 (apres 10 de prechauffage)  |  charge CPU avant/apres: [1.0, 2.76, 4.27] / [1.24, 2.78, 4.27]
+Latence par image:
+  mediane: 4.1 ms
+  moyenne: 4.9 ms
+  P95:     9.5 ms
+  min/max: 3.1 / 13.3 ms
+  medianes par repetition: 6.1, 4.1, 3.7 ms
+Traces brutes: out/s5s6/e2_efficientnetb0/seed_42/gel/benchmark_modele_float32_4t.json

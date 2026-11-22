@@ -1,0 +1,31 @@
+[2026-11-22 17:27:04] debut campagne | commit e37354e6733ea6631d13f996ea7dcf7fed0d8dd1 | graines 42 43 44 45 46
+[2026-11-22 17:28:39] E0 seed 42 code=0 macro-F1 test 0.6630291946081421
+macro-F1 test restreint aux 3 classes communes (R6, strict) 0.679755538579068
+[2026-11-22 17:30:25] e1_mobilenetv3 seed 42 code=0 RESUME {"gel": {"epoque": 29, "val_macro_f1": 0.7812, "test_macro_f1": 0.8319, "duree_s": 39.7}, "degel": {"epoque": 15, "val_macro_f1": 0.8809, "test_macro_f1": 0.8715, "duree_s": 52.7}}
+[2026-11-22 17:33:26] e2_efficientnetb0 seed 42 code=0 RESUME {"gel": {"epoque": 29, "val_macro_f1": 0.7768, "test_macro_f1": 0.7557, "duree_s": 67.0}, "degel": {"epoque": 20, "val_macro_f1": 0.8124, "test_macro_f1": 0.8528, "duree_s": 96.3}}
+[2026-11-22 17:33:27] comparaison partielle mise a jour (graines jusqu'a 42)
+[2026-11-22 17:35:02] E0 seed 43 code=0 macro-F1 test 0.6518437740339269
+macro-F1 test restreint aux 3 classes communes (R6, strict) 0.7205894359927796
+[2026-11-22 17:36:47] e1_mobilenetv3 seed 43 code=0 RESUME {"gel": {"epoque": 26, "val_macro_f1": 0.811, "test_macro_f1": 0.7888, "duree_s": 40.3}, "degel": {"epoque": 20, "val_macro_f1": 0.8703, "test_macro_f1": 0.8228, "duree_s": 52.7}}
+[2026-11-22 17:39:47] e2_efficientnetb0 seed 43 code=0 RESUME {"gel": {"epoque": 30, "val_macro_f1": 0.7776, "test_macro_f1": 0.7565, "duree_s": 69.0}, "degel": {"epoque": 14, "val_macro_f1": 0.8388, "test_macro_f1": 0.8584, "duree_s": 94.1}}
+[2026-11-22 17:39:48] comparaison partielle mise a jour (graines jusqu'a 43)
+[2026-11-22 17:43:25] E0 seed 44 code=0 macro-F1 test 0.6857047367301675
+macro-F1 test restreint aux 3 classes communes (R6, strict) 0.6965811965811967
+[2026-11-22 17:45:24] e1_mobilenetv3 seed 44 code=0 RESUME {"gel": {"epoque": 28, "val_macro_f1": 0.8149, "test_macro_f1": 0.788, "duree_s": 43.2}, "degel": {"epoque": 15, "val_macro_f1": 0.8476, "test_macro_f1": 0.8148, "duree_s": 60.5}}
+[2026-11-22 17:48:42] e2_efficientnetb0 seed 44 code=0 RESUME {"gel": {"epoque": 30, "val_macro_f1": 0.778, "test_macro_f1": 0.773, "duree_s": 80.1}, "degel": {"epoque": 15, "val_macro_f1": 0.8325, "test_macro_f1": 0.8564, "duree_s": 95.0}}
+[2026-11-22 17:48:43] comparaison partielle mise a jour (graines jusqu'a 44)
+[2026-11-22 17:49:42] E0 seed 45 code=0 macro-F1 test 0.5498431729028982
+macro-F1 test restreint aux 3 classes communes (R6, strict) 0.5608231101188847
+[2026-11-22 17:51:48] e1_mobilenetv3 seed 45 code=0 RESUME {"gel": {"epoque": 30, "val_macro_f1": 0.8306, "test_macro_f1": 0.802, "duree_s": 44.9}, "degel": {"epoque": 18, "val_macro_f1": 0.8677, "test_macro_f1": 0.8439, "duree_s": 65.2}}
+[2026-11-22 17:54:53] e2_efficientnetb0 seed 45 code=0 RESUME {"gel": {"epoque": 29, "val_macro_f1": 0.7875, "test_macro_f1": 0.7643, "duree_s": 69.5}, "degel": {"epoque": 20, "val_macro_f1": 0.8413, "test_macro_f1": 0.8547, "duree_s": 94.9}}
+[2026-11-22 17:54:54] comparaison partielle mise a jour (graines jusqu'a 45)
+[2026-11-22 17:55:55] E0 seed 46 code=0 macro-F1 test 0.5945650095406144
+macro-F1 test restreint aux 3 classes communes (R6, strict) 0.6170803066989508
+[2026-11-22 17:57:44] e1_mobilenetv3 seed 46 code=0 RESUME {"gel": {"epoque": 30, "val_macro_f1": 0.821, "test_macro_f1": 0.8086, "duree_s": 43.0}, "degel": {"epoque": 19, "val_macro_f1": 0.8706, "test_macro_f1": 0.8221, "duree_s": 51.5}}
+[2026-11-22 18:00:53] e2_efficientnetb0 seed 46 code=0 RESUME {"gel": {"epoque": 30, "val_macro_f1": 0.7913, "test_macro_f1": 0.7856, "duree_s": 74.2}, "degel": {"epoque": 20, "val_macro_f1": 0.8499, "test_macro_f1": 0.8679, "duree_s": 97.4}}
+[2026-11-22 18:00:55] comparaison partielle mise a jour (graines jusqu'a 46)
+[2026-11-22 18:00:56] comparaison finale code=0
+[2026-11-22 18:01:14] export+benchmark e0/seed_42 code=0  mediane: 2.7 ms  P95: 3.1 ms  medianes par repetition: 2.7, 2.8, 2.6 ms 
+[2026-11-22 18:01:41] export+benchmark e1_mobilenetv3/seed_42/gel code=0  mediane: 1.4 ms  P95: 1.9 ms  medianes par repetition: 1.4, 1.4, 1.4 ms 
+[2026-11-22 18:02:13] export+benchmark e2_efficientnetb0/seed_42/gel code=0  mediane: 4.1 ms  P95: 9.5 ms  medianes par repetition: 6.1, 4.1, 3.7 ms 
+[2026-11-22 18:02:13] fin campagne
