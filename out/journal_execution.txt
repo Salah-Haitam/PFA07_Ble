@@ -1,4 +1,4 @@
-Journal d'execution PFA 07 | 2026-11-22T14:14:05
+Journal d'execution PFA 07 | 2026-11-22T14:18:35
 Python 3.11.9 | Windows-10-10.0.26300-SP0 | graine 42
 
 ## versions installees
@@ -48,7 +48,7 @@ typing_extensions==4.16.0
 tzdata==2026.6
 urllib3==2.8.0
 wrapt==2.5.2
-commit Git : inconnu
+commit Git : 997be1b32629a308a5eb024ee551fdc08fe1889a
 ## audit Long + partition
 $ C:\Users\the-r\PFA 5 EME ANNE\.venv\Scripts\python.exe audit_split.py --root data/long2023 --out out/long2023 --seed 42 --classes brown_rust,healthy,powdery_mildew,septoria,yellow_rust
 999 fichiers | 999 retenus | 0 exclus | doublons exacts supprimables: 0 | groupes: 998
@@ -136,7 +136,7 @@ $ C:\Users\the-r\PFA 5 EME ANNE\.venv\Scripts\python.exe inspection_visuelle.py 
 planches ecrites dans out\r5
 
 STATUT : SUCCES
-duree : 104 s
+duree : 101 s
 
 Empreintes sha256 des fichiers produits ou modifies pendant cette execution :
 ba02ea60a6a31df40a4cb5f2397752ce18e7f8050b80df16a741beb8b66fddd0  out/getachew/doublons_externe.csv
@@ -149,7 +149,6 @@ c97380d6e538bb74a7ade440ead7fc2822f243c09dad32a6171c442e101aa029  out/getachew/m
 50a8dee960719d12b15e9d479010bac34079490d93b8cfd13b06aa850cd9a324  out/long2023/exclusions.csv
 ff8fd1d8f3f229a600b9e87209f9f7811dfb965cc0437bb628c77b2bfc232d5e  out/long2023/metadata.csv
 223045a43c0c54ad51c46cc1c3aca2d527ce055894f78a76b7a156a0f313e5b9  out/long2023/rapport_fuites.txt
-1d03f29dbe8d0de0e99fe6fbaa8baf65e40c182ea0c24e378bd2f8604fe18cad  out/long2023/SHA256SUMS
 5f813f5d96e6f1ca723528b6b96213677e23ecbb20026de078e14a883aecb9fc  out/long2023/split_test.csv
 2e4714a6aa8d98956f075ccb02c72b1cc397ff5224454296579f9e301ddfa1fc  out/long2023/split_train.csv
 ae0c0949dc275dee1c2b52e3cd205a25db61db955a087c391d2ae20782770e0a  out/long2023/split_val.csv
