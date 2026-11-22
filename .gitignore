@@ -11,3 +11,6 @@ data/
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# poids ImageNet telecharges par Keras (identifies par leur SHA-256 dans les metriques)
+.keras_cache/

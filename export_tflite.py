@@ -24,9 +24,10 @@ import numpy as np, tensorflow as tf
 CLASSES = ["brown_rust", "healthy", "powdery_mildew", "septoria", "yellow_rust"]
 
 
-def pretraiter(p, img):
+def pretraiter(p, img, div255=True):
     im = tf.io.decode_image(tf.io.read_file(p), channels=3, expand_animations=False)
-    return (tf.cast(tf.image.resize(im, (img, img)), tf.float32) / 255.0).numpy()
+    x = tf.cast(tf.image.resize(im, (img, img)), tf.float32)
+    return (x / 255.0 if div255 else x).numpy()
 
 
 def echantillon(lignes, n, seed):
@@ -49,12 +50,16 @@ def main():
     ap.add_argument("--img", type=int, default=224)
     ap.add_argument("--n", type=int, default=0, help="0 = toute la validation ; K > 0 = echantillon stratifie de K images")
     ap.add_argument("--seed", type=int, default=42)
+    ap.add_argument("--modele", default="cnn_e0_best.keras", help="fichier Keras dans --out (E1/E2 : modele.keras)")
+    ap.add_argument("--normalisation", choices=["div255", "brut"], default="div255",
+                    help="div255 : pixels / 255 (E0) ; brut : pixels [0, 255], normalisation integree au modele (E1, E2)")
     a = ap.parse_args()
     out = Path(a.out)
+    div = a.normalisation == "div255"
 
-    m = tf.keras.models.load_model(out / "cnn_e0_best.keras")
+    m = tf.keras.models.load_model(out / a.modele)
     tflite = tf.lite.TFLiteConverter.from_keras_model(m).convert()
-    chemin_tflite = out / "cnn_e0_float32.tflite"
+    chemin_tflite = out / ("cnn_e0_float32.tflite" if a.modele == "cnn_e0_best.keras" else f"{Path(a.modele).stem}_float32.tflite")
     chemin_tflite.write_bytes(tflite)
     taille = len(tflite); print(f"TFLite float32 ecrit, taille {taille/1e6:.2f} Mo")
 
@@ -76,7 +81,7 @@ def main():
     if absentes:
         sys.exit(f"ERREUR: classes absentes de l'echantillon de parite : {absentes}")
 
-    X = np.stack([pretraiter((Path(a.root) / l["path"]).as_posix(), a.img) for l in lignes]).astype(np.float32)
+    X = np.stack([pretraiter((Path(a.root) / l["path"]).as_posix(), a.img, div) for l in lignes]).astype(np.float32)
     k = m.predict(X, verbose=0)
     t = np.zeros_like(k)
     for i, x in enumerate(X):
@@ -106,7 +111,8 @@ def main():
 
     h, w = forme_in[1], forme_in[2]
     contrat = {"taille_entree": forme_in[1:], "dtype": np.dtype(i_in["dtype"]).name, "ordre_canaux": "RGB",
-               "normalisation": "pixels / 255.0, puis NHWC",
+               "normalisation": "pixels / 255.0, puis NHWC" if div else
+                                "AUCUNE : pixels bruts [0, 255] en float32, NHWC (la normalisation est integree au modele)",
                "classes_ordre_fixe": CLASSES, "fichier_modele": chemin_tflite.name,
                "sha256_modele": rapport["modele_tflite"]["sha256"],
                "sortie_type": f"{n_sorties} logits (pas softmax) ; appliquer softmax cote Android pour afficher un pourcentage",

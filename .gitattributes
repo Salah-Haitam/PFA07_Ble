@@ -5,3 +5,4 @@ out/** -text
 *.pdf binary
 *.keras binary
 *.tflite binary
+*.sh text eol=lf
