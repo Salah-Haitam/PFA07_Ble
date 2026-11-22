@@ -17,7 +17,7 @@ Usage (depuis le dossier projet/) :
   python reproduire.py --venv-neuf          # cree .venv_repro et y installe requirements.txt (versions figees)
   python reproduire.py --sans-entrainement  # etapes 1 a 5 seulement (pas besoin de TensorFlow)
 """
-import argparse, datetime, hashlib, platform, subprocess, sys, time, venv
+import argparse, datetime, hashlib, os, platform, subprocess, sys, time, venv
 from pathlib import Path
 
 CLASSES_LONG = "brown_rust,healthy,powdery_mildew,septoria,yellow_rust"
@@ -70,8 +70,8 @@ def main():
             commit = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
             sale = subprocess.run(["git", "status", "--porcelain", "--untracked-files=no"], capture_output=True, text=True).stdout.strip()
             log.append(f"commit Git : {commit or 'inconnu'}{' (modifications non commitees presentes)' if sale else ''}")
-        except OSError:
-            log.append("commit Git : git indisponible")
+        except OSError:  # par exemple dans le conteneur Docker, sans git : commit transmis par variable d'environnement
+            log.append(f"commit Git : {os.environ.get('GIT_COMMIT', 'git indisponible')} (transmis par GIT_COMMIT)")
 
         run([py, "audit_split.py", "--root", f"{a.data}/long2023", "--out", f"{a.out}/long2023", "--seed", a.seed,
              "--classes", CLASSES_LONG], "audit Long + partition")
