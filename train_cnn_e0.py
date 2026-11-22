@@ -239,7 +239,11 @@ def main():
         "effectifs": {"train": len(xtr), "val": len(xva), "test": len(xte)},
         "selection": {"critere": a.monitor, "epoque_retenue": h["epoch"][i_best], "epoques_executees": len(rows),
                       "val_loss_retenue": h["val_loss"][i_best], "val_macro_f1_retenue": h["val_macro_f1"][i_best]},
-        "modele": {"fichier": ckpt.name, "sha256": sha256(ckpt), "parametres": int(m.count_params())},
+        # sha256 du fichier : identifie le fichier livre (l'archive .keras contient une date, il change a chaque ecriture)
+        # sha256_poids : empreinte des seuls tenseurs de poids, stable si l'entrainement est reproduit a l'identique
+        "modele": {"fichier": ckpt.name, "sha256": sha256(ckpt),
+                   "sha256_poids": hashlib.sha256(b"".join(np.ascontiguousarray(w).tobytes() for w in m.get_weights())).hexdigest(),
+                   "parametres": int(m.count_params())},
         "environnement": {"python": platform.python_version(), "tensorflow": tf.__version__, "keras": keras.__version__,
                           "scikit_learn": sklearn.__version__, "numpy": np.__version__,
                           "plateforme": platform.platform(), "PYTHONHASHSEED": os.environ.get("PYTHONHASHSEED")},
@@ -252,6 +256,7 @@ def main():
     print("macro-F1 test", rt["macro_f1_5_classes"])
     print("macro-F1 test restreint aux 3 classes communes (R6, strict)", rapport["r6_test_interne_sur_3_classes_communes"]["macro_f1_strict_sur_5_sorties"])
     print("sha256 modele", rapport["modele"]["sha256"])
+    print("sha256 poids ", rapport["modele"]["sha256_poids"])
 
 
 if __name__ == "__main__":
