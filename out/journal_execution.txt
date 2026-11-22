@@ -1,4 +1,4 @@
-Journal d'execution PFA 07 | 2026-11-22T14:39:02
+Journal d'execution PFA 07 | 2026-11-22T14:51:30
 Python 3.11.9 | Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.36 | graine 42
 
 ## versions installees
@@ -48,7 +48,7 @@ typing_extensions==4.16.0
 tzdata==2026.6
 urllib3==2.8.0
 wrapt==2.5.2
-commit Git : 033ab6aee1f233da679cc5dac179b3fa73db7b78 (transmis par GIT_COMMIT)
+commit Git : 06a6b161a3dd35ba0f711f9206ff3b9f8041f2ec (transmis par GIT_COMMIT)
 ## audit Long + partition
 $ /usr/local/bin/python audit_split.py --root data/long2023 --out out/long2023 --seed 42 --classes brown_rust,healthy,powdery_mildew,septoria,yellow_rust
 999 fichiers | 999 retenus | 0 exclus | doublons exacts supprimables: 0 | groupes: 998
@@ -182,69 +182,70 @@ Model: "cnn_e0"
  Trainable params: 258,693 (1010.52 KB)
  Non-trainable params: 704 (2.75 KB)
 Epoch 1/30
-22/22 - 22s - 1s/step - acc: 0.4560 - loss: 1.3810 - val_acc: 0.2353 - val_loss: 4.1200 - val_macro_f1: 0.0762
+22/22 - 19s - 885ms/step - acc: 0.4560 - loss: 1.3810 - val_acc: 0.2353 - val_loss: 4.1200 - val_macro_f1: 0.0762
 Epoch 2/30
-22/22 - 18s - 818ms/step - acc: 0.5137 - loss: 1.2408 - val_acc: 0.2745 - val_loss: 2.0587 - val_macro_f1: 0.1699
+22/22 - 18s - 810ms/step - acc: 0.5137 - loss: 1.2408 - val_acc: 0.2745 - val_loss: 2.0587 - val_macro_f1: 0.1699
 Epoch 3/30
-22/22 - 18s - 805ms/step - acc: 0.5108 - loss: 1.1949 - val_acc: 0.3660 - val_loss: 1.4377 - val_macro_f1: 0.3129
+22/22 - 18s - 810ms/step - acc: 0.5108 - loss: 1.1949 - val_acc: 0.3660 - val_loss: 1.4377 - val_macro_f1: 0.3129
 Epoch 4/30
-22/22 - 18s - 814ms/step - acc: 0.5570 - loss: 1.1278 - val_acc: 0.4902 - val_loss: 1.3001 - val_macro_f1: 0.4487
+22/22 - 18s - 823ms/step - acc: 0.5570 - loss: 1.1278 - val_acc: 0.4902 - val_loss: 1.3001 - val_macro_f1: 0.4487
 Epoch 5/30
-22/22 - 18s - 808ms/step - acc: 0.5642 - loss: 1.1070 - val_acc: 0.4771 - val_loss: 1.3390 - val_macro_f1: 0.4249
+22/22 - 18s - 806ms/step - acc: 0.5642 - loss: 1.1070 - val_acc: 0.4771 - val_loss: 1.3390 - val_macro_f1: 0.4249
 Epoch 6/30
-22/22 - 18s - 798ms/step - acc: 0.5657 - loss: 1.0791 - val_acc: 0.4706 - val_loss: 1.4650 - val_macro_f1: 0.3372
+22/22 - 18s - 807ms/step - acc: 0.5657 - loss: 1.0791 - val_acc: 0.4706 - val_loss: 1.4650 - val_macro_f1: 0.3372
 Epoch 7/30
-22/22 - 18s - 804ms/step - acc: 0.5830 - loss: 1.0393 - val_acc: 0.4379 - val_loss: 1.4121 - val_macro_f1: 0.3891
+22/22 - 17s - 789ms/step - acc: 0.5830 - loss: 1.0393 - val_acc: 0.4379 - val_loss: 1.4121 - val_macro_f1: 0.3891
 Epoch 8/30
-22/22 - 17s - 792ms/step - acc: 0.6176 - loss: 1.0367 - val_acc: 0.4706 - val_loss: 1.3202 - val_macro_f1: 0.3780
+22/22 - 19s - 870ms/step - acc: 0.6176 - loss: 1.0367 - val_acc: 0.4706 - val_loss: 1.3202 - val_macro_f1: 0.3780
 Epoch 9/30
-22/22 - 18s - 808ms/step - acc: 0.6205 - loss: 0.9897 - val_acc: 0.4248 - val_loss: 1.4403 - val_macro_f1: 0.2567
+22/22 - 23s - 1s/step - acc: 0.6205 - loss: 0.9897 - val_acc: 0.4248 - val_loss: 1.4403 - val_macro_f1: 0.2567
 Epoch 10/30
-22/22 - 18s - 808ms/step - acc: 0.6248 - loss: 0.9618 - val_acc: 0.5033 - val_loss: 1.3151 - val_macro_f1: 0.4631
+22/22 - 19s - 860ms/step - acc: 0.6248 - loss: 0.9618 - val_acc: 0.5033 - val_loss: 1.3151 - val_macro_f1: 0.4631
 epoque retenue 4 sur 10 (val_loss)
 macro-F1 validation 0.4487055377239205
 macro-F1 test 0.48405843744058596
 macro-F1 test restreint aux 3 classes communes (R6, strict) 0.5726495726495727
-sha256 modele 6c78edcbea090e9959a356120112a1e1fe2f39d7e0c4633ab7e054a79ae0a8e8
+sha256 modele 68dec193e9dd7dda8c7493cf1d804585558f44c26a908ffce421dbd4e47369e2
+sha256 poids  ea03ff2de6978f61fe856907fe141dad5d094c33f43c80e0cc3acfc6c60259f7
 /usr/local/lib/python3.11/site-packages/keras/src/trainers/epoch_iterator.py:74: UserWarning: `shuffle=True` was passed, but will be ignored since the data `x` was provided as a tf.data.Dataset. The Dataset is expected to already be shuffled (via `.shuffle(buffer_size)`).
   self.data_adapter = data_adapters.get_data_adapter(
 ## E0 : export LiteRT et parite
 $ /usr/local/bin/python export_tflite.py --root data/long2023 --splits out/long2023 --out out/e0
-Saved artifact at '/tmp/tmpumwq37kt'. The following endpoints are available:
+Saved artifact at '/tmp/tmp5j07v49h'. The following endpoints are available:
 
 * Endpoint 'serve'
   args_0 (POSITIONAL_ONLY): TensorSpec(shape=(None, 224, 224, 3), dtype=tf.float32, name='input_layer')
 Output Type:
   TensorSpec(shape=(None, 5), dtype=tf.float32, name=None)
 Captures:
-  138513958314128: TensorSpec(shape=(), dtype=tf.resource, name=None)
-  138513958314704: TensorSpec(shape=(), dtype=tf.resource, name=None)
-  138513958317776: TensorSpec(shape=(), dtype=tf.resource, name=None)
-  138513958316048: TensorSpec(shape=(), dtype=tf.resource, name=None)
-  138513958316624: TensorSpec(shape=(), dtype=tf.resource, name=None)
-  138513958314320: TensorSpec(shape=(), dtype=tf.resource, name=None)
-  138513958316432: TensorSpec(shape=(), dtype=tf.resource, name=None)
-  138513958316240: TensorSpec(shape=(), dtype=tf.resource, name=None)
-  138513958320848: TensorSpec(shape=(), dtype=tf.resource, name=None)
-  138513958321040: TensorSpec(shape=(), dtype=tf.resource, name=None)
-  138513958320272: TensorSpec(shape=(), dtype=tf.resource, name=None)
-  138513958319696: TensorSpec(shape=(), dtype=tf.resource, name=None)
-  138513958319888: TensorSpec(shape=(), dtype=tf.resource, name=None)
-  138513958322000: TensorSpec(shape=(), dtype=tf.resource, name=None)
-  138513958320656: TensorSpec(shape=(), dtype=tf.resource, name=None)
-  138513958320464: TensorSpec(shape=(), dtype=tf.resource, name=None)
-  138513958320080: TensorSpec(shape=(), dtype=tf.resource, name=None)
-  138513958318736: TensorSpec(shape=(), dtype=tf.resource, name=None)
-  138513957257872: TensorSpec(shape=(), dtype=tf.resource, name=None)
-  138513957258448: TensorSpec(shape=(), dtype=tf.resource, name=None)
-  138513957258832: TensorSpec(shape=(), dtype=tf.resource, name=None)
-  138513957259792: TensorSpec(shape=(), dtype=tf.resource, name=None)
-  138513957259600: TensorSpec(shape=(), dtype=tf.resource, name=None)
-  138513957259024: TensorSpec(shape=(), dtype=tf.resource, name=None)
-  138513957259408: TensorSpec(shape=(), dtype=tf.resource, name=None)
-  138513957258640: TensorSpec(shape=(), dtype=tf.resource, name=None)
-  138513957258064: TensorSpec(shape=(), dtype=tf.resource, name=None)
-  138513957260752: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  136381160759440: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  136381160760016: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  136381160763088: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  136381160761360: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  136381160761936: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  136381160759632: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  136381160761744: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  136381160761552: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  136381160766160: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  136381160766352: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  136381160765584: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  136381160765008: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  136381160765200: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  136381160767312: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  136381160765968: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  136381160765776: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  136381160765392: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  136381160764048: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  136381155853136: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  136381155852752: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  136381155853904: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  136381155854864: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  136381155854672: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  136381155854096: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  136381155854480: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  136381155853712: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  136381155853328: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  136381155855824: TensorSpec(shape=(), dtype=tf.resource, name=None)
 TFLite float32 ecrit, taille 1.04 Mo
 {
   "n_images": 50,
@@ -253,8 +254,8 @@ TFLite float32 ecrit, taille 1.04 Mo
   "accord_argmax_keras_vs_tflite": 1.0,
   "taille_fichier_mo": 1.042
 }
-W0000 00:00:1795358714.127042    2407 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
-W0000 00:00:1795358714.127239    2407 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+W0000 00:00:1795359494.244811    2408 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795359494.245207    2408 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
 /usr/local/lib/python3.11/site-packages/tensorflow/lite/python/interpreter.py:457: UserWarning:     Warning: tf.lite.Interpreter is deprecated and is scheduled for deletion in
     TF 2.20. Please use the LiteRT interpreter from the ai_edge_litert package.
     See the [migration guide](https://ai.google.dev/edge/litert/migration)
@@ -268,10 +269,10 @@ Appareil: PC (Linux x86_64, 1 thread(s))
 Modele: out/e0/cnn_e0_float32.tflite  |  taille: 1.04 Mo
 Images: 100 (apres 10 de prechauffage)
 Latence par image:
-  mediane: 9.4 ms
-  moyenne: 9.5 ms
-  P95:     10.1 ms
-  min/max: 8.8 / 10.4 ms
+  mediane: 9.8 ms
+  moyenne: 9.8 ms
+  P95:     10.6 ms
+  min/max: 8.7 / 11.5 ms
 /usr/local/lib/python3.11/site-packages/tensorflow/lite/python/interpreter.py:457: UserWarning:     Warning: tf.lite.Interpreter is deprecated and is scheduled for deletion in
     TF 2.20. Please use the LiteRT interpreter from the ai_edge_litert package.
     See the [migration guide](https://ai.google.dev/edge/litert/migration)
@@ -287,8 +288,8 @@ Images: 100 (apres 10 de prechauffage)
 Latence par image:
   mediane: 2.9 ms
   moyenne: 2.9 ms
-  P95:     3.6 ms
-  min/max: 2.5 / 4.1 ms
+  P95:     3.5 ms
+  min/max: 2.5 / 3.6 ms
 /usr/local/lib/python3.11/site-packages/tensorflow/lite/python/interpreter.py:457: UserWarning:     Warning: tf.lite.Interpreter is deprecated and is scheduled for deletion in
     TF 2.20. Please use the LiteRT interpreter from the ai_edge_litert package.
     See the [migration guide](https://ai.google.dev/edge/litert/migration)
@@ -298,17 +299,17 @@ Latence par image:
 INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
 
 STATUT : SUCCES
-duree : 381 s
+duree : 414 s
 
 Empreintes sha256 des fichiers produits ou modifies pendant cette execution :
 cceafbda40085298a3dbfe46884690a7da89489dbb4dd17cff4a396701206fec  out/e0/android_contrat.json
-6c78edcbea090e9959a356120112a1e1fe2f39d7e0c4633ab7e054a79ae0a8e8  out/e0/cnn_e0_best.keras
+68dec193e9dd7dda8c7493cf1d804585558f44c26a908ffce421dbd4e47369e2  out/e0/cnn_e0_best.keras
 23f17bbc4f3ecc18ae46be29f19b4383898c1da4ee73b22f7253e389b28daa85  out/e0/cnn_e0_float32.tflite
 efcf32a1508a82010a02063150eeae83f06915564438e453ae386d4c69eb63c4  out/e0/courbes_entrainement.png
 2a90cd701a4520cf378c30bc3f4e4ecae05e346c2b16f9411d2f74755148a7ac  out/e0/historique.csv
 6435a49abc91307ea33438f2925729a8c646326b279bc98a067b8fc95d9d6665  out/e0/matrice_confusion_test.png
 b650bd0d7f1c5e080a0cd69c4ff361f2af46f7d4d0433f181e50b7dc5ab65e75  out/e0/matrice_confusion_validation.png
-b0c4b8464ad3b6a00650de5ed1cb338cf670358f24689dafc38e199768d31b2d  out/e0/metriques_internes.json
+93cbc9a0db35c91052b253f0c8ed88694d726098b761b2e16aea8337d422130e  out/e0/metriques_internes.json
 438d769a6318c45ed9507e0b01e2c835e2799be872bc1346c729770101f2378d  out/e0/predictions_test.csv
 1e78cd075f25f0e68bcb57915acb513f0d8da3f5656e980e738aad2acd41062a  out/e0/predictions_val.csv
 3465f7b25b2658954d1cd3b32cf75192a9b79260d9fd41c4f482f44e6b59d4c3  out/e0/rapport_parite.json

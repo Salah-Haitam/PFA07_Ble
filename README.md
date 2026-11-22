@@ -19,6 +19,7 @@ projet/
 ├── export_tflite.py              export LiteRT float32, parité Keras / TFLite, contrat Android
 ├── benchmark_pc.py               latence par image sur PC
 ├── reproduire.py                 R2 : rejoue toute la chaîne et écrit un journal vérifiable
+├── Dockerfile                    environnement Linux figé (Python 3.11.9 + requirements.txt)
 ├── data/
 │   ├── long2023/                 999 images, 5 dossiers de classes (Long et al. 2023, CC BY 4.0)
 │   └── getachew/                 407 images, 3 dossiers (Getachew 2021, CC BY 4.0)
@@ -28,6 +29,9 @@ projet/
 │   ├── getachew/                 audit externe + manifeste final
 │   ├── r4/                       R4 : analyse des séances (json, csv)
 │   ├── r5/                       R5 : planches d'inspection (png)
+│   ├── e0/                       E0 reproductible (Docker, 22/11) : modèle, TFLite, métriques complètes, logits
+│   ├── e0_repetition/            seconde exécution identique (preuve de répétabilité)
+│   ├── controle_bn/momentum_0.99/ expérience de contrôle BatchNorm
 │   ├── e0_publie_2026-11-14/     E0 tel que publié dans le livrable S3–S4 (référence historique)
 │   └── journal_execution.txt     dernier journal de reproduire.py
 └── docs/
@@ -50,6 +54,15 @@ pip install -r requirements.txt
 
 ## Reproduire
 
+**Avec Docker (méthode utilisée pour les résultats du 22/11)** :
+
+```
+docker build -t pfa07 .
+docker run --rm -e GIT_COMMIT=<commit> -v "<chemin>/projet:/work" pfa07 python reproduire.py
+```
+
+**Sans Docker** (environnement Python installé avec `requirements.txt`) :
+
 ```
 python reproduire.py                       # toute la chaîne : audit, R4, R5, E0, export, benchmark
 python reproduire.py --sans-entrainement   # audit, R4, R5 seulement (sans TensorFlow, environ 2 min)
@@ -69,15 +82,22 @@ python export_tflite.py --root data/long2023 --splits out/long2023 --out out/e0
 python benchmark_pc.py --model out/e0/cnn_e0_float32.tflite --threads 4
 ```
 
-## Résultats de référence (E0 publié, 14 novembre 2026)
+## Résultats E0
 
-| Mesure | Validation | Test interne |
+| Mesure | E0 publié (14/11, Windows) | **E0 reproductible (22/11, Docker)** |
 |---|---|---|
-| Macro-F1 (5 classes) | 0,389 | 0,482 |
-| Accuracy | 0,464 | 0,562 |
-| Macro-F1 strict, 3 classes communes (R6) | — | 0,601 (n = 108) |
-| Export LiteRT float32 | 1,042 Mo ; accord de 50/50 sur 50 images couvrant 3 classes | |
-| Latence PC (médiane / P95) | 1 thread : 14,1 / 27,7 ms ; 4 threads : 2,9 / 5,2 ms | |
+| Époque retenue (val_loss) | 5 / 11 | 4 / 10 |
+| Macro-F1 validation | 0,389 | **0,449** |
+| Macro-F1 test interne | 0,482 | **0,484** |
+| Accuracy validation / test | 0,464 / 0,562 | 0,490 / 0,536 |
+| Macro-F1 strict, 3 classes communes (R6) | 0,601 | 0,573 |
+| Export LiteRT float32 | 1,042 Mo ; accord 50/50 (3 classes couvertes) | 1,04 Mo ; accord 50/50 ; écart max 6,3×10⁻⁶ |
+| Latence PC, médiane / P95, 1 thread | 14,1 / 27,7 ms | 9,8 / 10,6 ms |
+| Latence PC, médiane / P95, 4 threads | 2,9 / 5,2 ms | 2,9 / 3,5 ms |
+
+- **Répétabilité :** deux entraînements avec `--seed 42` donnent des poids **identiques bit à bit** et des prédictions identiques octet pour octet.
+- **Contrôle BatchNorm :** avec momentum 0,99, toutes les images de validation sont prédites yellow_rust (macro-F1 0,076), contre 0,449 avec 0,9, à mélange et graine identiques. La cause est démontrée.
+- L'E0 reproductible sert de **référence de comparaison pour E1 et E2**. Détails dans `docs/methodes_E0.md`.
 
 ⚠️ **R4 :** 46 % des images de validation et de test ont une « sœur » de la même séance photo dans le train. Ces scores sont donc probablement optimistes (voir `docs/decision_R4_independance.md`).
 
@@ -86,7 +106,7 @@ python benchmark_pc.py --model out/e0/cnn_e0_float32.tflite --threads 4
 | Point | Correction |
 |---|---|
 | R1 | Projet d'avenant rédigé (`docs/avenant_R1_changement_culture.md`), à signer |
-| R2 | Dépôt Git ; `reproduire.py` couvre toute la chaîne ; journal écrit même en cas d'échec ; versions figées |
+| R2 | Dépôt Git ; `reproduire.py` couvre toute la chaîne ; journal écrit même en cas d'échec ; versions figées ; Dockerfile ; sorties identiques sous Windows et Linux ; répétabilité vérifiée |
 | R4 | Séances photo reconstituées depuis les métadonnées XMP ; risque mesuré ; partition alternative sans séance coupée ; biais d'appareil identifié |
 | R5 | Planches d'inspection et fiche pré-remplie (`docs/fiche_inspection_R5.md`) |
 | `audit_split.py` | Échoue si le dossier est absent ou vide, si une classe est manquante ou inattendue, si une partition est vide ou si une fuite est détectée ; option `--session-gap`. **La partition E0 reste identique, octet pour octet.** |
@@ -96,8 +116,8 @@ python benchmark_pc.py --model out/e0/cnn_e0_float32.tflite --threads 4
 
 ## Points encore ouverts
 
-- **TensorFlow est bloqué sur le PC de l'équipe** par Smart App Control (Windows 11) depuis le 22 novembre 2026. Les éléments qui demandent TensorFlow n'ont donc **pas encore été exécutés** avec le nouveau script : réentraînement E0 avec sorties complètes, test de répétabilité, **expérience de contrôle BatchNorm**, nouvel export. Les commandes sont prêtes (`docs/methodes_E0.md`).
-- Signatures de R1 et R5 ; validation de la décision R4 par l'encadrant.
+- **TensorFlow est bloqué sous Windows** par Smart App Control sur le PC de l'équipe : les entraînements passent par Docker (`Dockerfile`).
+- Signatures de R1 et R5 ; validation de la décision R4 par l'encadrant. Si R4 est validée, il faudra réentraîner E0 sur `out/long2023_seances60` avant E1 et E2.
 - R10 : essai sur le Samsung A52 (adb ne détecte toujours pas l'appareil).
 
 ## Données et licences

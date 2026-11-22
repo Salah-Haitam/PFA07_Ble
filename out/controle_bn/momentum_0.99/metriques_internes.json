@@ -1,0 +1,282 @@
+{
+  "config": {
+    "root": "data/long2023",
+    "splits": "out/long2023",
+    "out": "out/controle_bn/momentum_0.99",
+    "img": 224,
+    "batch": 32,
+    "epochs": 30,
+    "patience": 6,
+    "seed": 42,
+    "bn_momentum": 0.99,
+    "monitor": "val_loss"
+  },
+  "classes": [
+    "brown_rust",
+    "healthy",
+    "powdery_mildew",
+    "septoria",
+    "yellow_rust"
+  ],
+  "classes_communes": [
+    "healthy",
+    "septoria",
+    "yellow_rust"
+  ],
+  "effectifs": {
+    "train": 693,
+    "val": 153,
+    "test": 153
+  },
+  "selection": {
+    "critere": "val_loss",
+    "epoque_retenue": 1,
+    "epoques_executees": 7,
+    "val_loss_retenue": 1.666987419128418,
+    "val_macro_f1_retenue": 0.07619047619047618
+  },
+  "modele": {
+    "fichier": "cnn_e0_best.keras",
+    "sha256": "680b7033ee5f551b62144f46cf25626cd07936aa8fa570bb4f00cf1c63d00caa",
+    "sha256_poids": "c7c898bd198e33b82a061450d34d741c20988a5e231a8e9a552131faf1906abf",
+    "parametres": 259397
+  },
+  "environnement": {
+    "python": "3.11.9",
+    "tensorflow": "2.21.0",
+    "keras": "3.15.1",
+    "scikit_learn": "1.9.1",
+    "numpy": "2.4.6",
+    "plateforme": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.36",
+    "PYTHONHASHSEED": "42"
+  },
+  "val": {
+    "macro_f1_5_classes": 0.07619047619047618,
+    "accuracy": 0.23529411764705882,
+    "matrice_confusion": [
+      [
+        0,
+        0,
+        0,
+        0,
+        20
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        19
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        25
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        53
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        36
+      ]
+    ],
+    "predictions_par_classe": [
+      0,
+      0,
+      0,
+      0,
+      153
+    ],
+    "rapport": {
+      "brown_rust": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 20.0
+      },
+      "healthy": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 19.0
+      },
+      "powdery_mildew": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 25.0
+      },
+      "septoria": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 53.0
+      },
+      "yellow_rust": {
+        "precision": 0.23529411764705882,
+        "recall": 1.0,
+        "f1-score": 0.38095238095238093,
+        "support": 36.0
+      },
+      "accuracy": 0.23529411764705882,
+      "macro avg": {
+        "precision": 0.047058823529411764,
+        "recall": 0.2,
+        "f1-score": 0.07619047619047618,
+        "support": 153.0
+      },
+      "weighted avg": {
+        "precision": 0.05536332179930796,
+        "recall": 0.23529411764705882,
+        "f1-score": 0.0896358543417367,
+        "support": 153.0
+      }
+    }
+  },
+  "test": {
+    "macro_f1_5_classes": 0.07619047619047618,
+    "accuracy": 0.23529411764705882,
+    "matrice_confusion": [
+      [
+        0,
+        0,
+        0,
+        0,
+        20
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        19
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        25
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        53
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        36
+      ]
+    ],
+    "predictions_par_classe": [
+      0,
+      0,
+      0,
+      0,
+      153
+    ],
+    "rapport": {
+      "brown_rust": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 20.0
+      },
+      "healthy": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 19.0
+      },
+      "powdery_mildew": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 25.0
+      },
+      "septoria": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 53.0
+      },
+      "yellow_rust": {
+        "precision": 0.23529411764705882,
+        "recall": 1.0,
+        "f1-score": 0.38095238095238093,
+        "support": 36.0
+      },
+      "accuracy": 0.23529411764705882,
+      "macro avg": {
+        "precision": 0.047058823529411764,
+        "recall": 0.2,
+        "f1-score": 0.07619047619047618,
+        "support": 153.0
+      },
+      "weighted avg": {
+        "precision": 0.05536332179930796,
+        "recall": 0.23529411764705882,
+        "f1-score": 0.0896358543417367,
+        "support": 153.0
+      }
+    }
+  },
+  "r6_test_interne_sur_3_classes_communes": {
+    "nom": "test interne restreint",
+    "n": 108,
+    "macro_f1_strict_sur_5_sorties": 0.16666666666666666,
+    "accuracy_strict": 0.3333333333333333,
+    "matrice_vraies_x_toutes_predites": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        19
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        53
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        36
+      ]
+    ]
+  }
+}

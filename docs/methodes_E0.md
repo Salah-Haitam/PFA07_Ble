@@ -44,7 +44,22 @@ docker run --rm -e GIT_COMMIT=<commit> -v "<chemin>/projet:/work" pfa07 python r
 | `PYTHONHASHSEED` était fixé **après** le démarrage de Python, donc sans effet | Si la variable ne vaut pas la graine, le script **se relance lui-même une fois** avec la bonne valeur (sous-processus). La valeur effective est enregistrée dans le JSON. |
 | Les opérations TensorFlow n'étaient pas déterministes | `keras.utils.set_random_seed(seed)` et `tf.config.experimental.enable_op_determinism()` ; lectures `tf.data` en mode déterministe |
 
-**Vérification prévue (répétabilité) :** lancer deux fois `train_cnn_e0.py --seed 42` et comparer les empreintes SHA-256 des modèles et les macro-F1 (voir la section 5 pour l'état d'exécution).
+**Vérification de répétabilité (faite le 22 novembre 2026, Docker, commit `06a6b16`) :** E0 a été entraîné deux fois avec `--seed 42` (`out/e0` et `out/e0_repetition`). Résultat :
+
+- `historique.csv`, `predictions_val.csv` et `predictions_test.csv` sont **identiques octet pour octet**, logits compris ;
+- les 28 tenseurs de poids sont **identiques bit à bit** (`sha256_poids` = `ea03ff2de6978f61…` dans les deux cas) ;
+- seul le SHA-256 du **fichier** `.keras` diffère, car l'archive enregistre la date d'écriture des poids. C'est pourquoi le JSON contient aussi `sha256_poids`, l'empreinte stable des poids.
+
+**L'entraînement E0 est donc entièrement répétable** dans l'environnement Docker figé.
+
+**Remarque :** l'E0 publié le 14 novembre (Windows, sans déterminisme) n'est pas reproductible bit à bit avec le nouveau code, car le mélange, le déterminisme et la plateforme diffèrent. Il reste la **référence historique** du livrable S3–S4. L'E0 reproductible du 22 novembre devient la **référence de comparaison** pour E1 et E2, entraînés avec le même code et le même environnement.
+
+| E0 | Plateforme | Époque retenue | Macro-F1 val | Accuracy val | Macro-F1 test | Accuracy test | R6 strict |
+|---|---|---|---|---|---|---|---|
+| Publié (14/11) | Windows | 5 / 11 | 0,389 | 0,464 | 0,482 | 0,562 | 0,601 |
+| Reproductible (22/11) | Linux (Docker) | 4 / 10 | **0,449** | 0,490 | **0,484** | 0,536 | 0,573 |
+
+Les deux exécutions donnent un macro-F1 de test très proche (0,482 contre 0,484). L'écart de 0,06 en validation entre deux entraînements de la même recette illustre la **variabilité d'un entraînement à l'autre** à cette taille de jeu de données. Pour comparer E0, E1 et E2, il faudra plusieurs graines.
 
 ## 3. Contenu de `metriques_internes.json` (version corrigée)
 
@@ -69,14 +84,16 @@ Les **logits par image** sont dans `predictions_val.csv` et `predictions_test.cs
 
 **Transparence :** le macro-F1 de validation est désormais **enregistré à chaque époque** (`historique.csv`, colonne `val_macro_f1`, et troisième courbe). On peut ainsi vérifier a posteriori si l'époque choisie par `val_loss` est aussi bonne en macro-F1. L'option `--monitor val_macro_f1` existe pour une analyse de sensibilité, mais **ce n'est pas la règle principale**. Pour l'E0 publié du 14 novembre, le macro-F1 par époque n'avait pas été enregistré : cette vérification n'est possible que sur les nouvelles exécutions.
 
+**Vérification a posteriori (E0 reproductible du 22/11) :** macro-F1 de validation par époque : 0,076 ; 0,170 ; 0,313 ; **0,449** ; 0,425 ; 0,337 ; 0,389 ; 0,378 ; 0,257 ; 0,463. L'époque retenue par `val_loss` (époque 4, F1 = 0,449) est à **0,014** du maximum de F1 (époque 10, 0,463). La règle `val_loss` ne pénalise donc pas sensiblement le critère principal. Ce maximum tardif n'est pas utilisé, pour respecter la règle annoncée.
+
 ## 5. Expérience de contrôle BatchNorm (momentum 0,99 contre 0,9)
 
 **Question :** le blocage de la validation venait-il du momentum de la BatchNormalization, du mélange absent, ou des deux ? Dans la version publiée, les deux corrections ont été faites l'une après l'autre, et le seul essai « mélange avec momentum 0,99 » ne durait que 6 époques.
 
-**Protocole (une seule variable change) :** même partition (E0 publiée), même graine (42), **mélange actif dans les deux cas**, mêmes hyperparamètres, arrêt anticipé sur `val_loss`.
+**Protocole (une seule variable change) :** même partition (E0), même graine (42), **mélange actif dans les deux cas**, mêmes hyperparamètres, arrêt anticipé sur `val_loss`. Le bras « 0,9 » est l'E0 reproductible (`out/e0`).
 
 ```
-python train_cnn_e0.py --root data/long2023 --splits out/long2023 --out out/controle_bn/momentum_0.90 --seed 42 --bn-momentum 0.9
+python train_cnn_e0.py --root data/long2023 --splits out/long2023 --out out/e0 --seed 42 --bn-momentum 0.9
 python train_cnn_e0.py --root data/long2023 --splits out/long2023 --out out/controle_bn/momentum_0.99 --seed 42 --bn-momentum 0.99
 ```
 
@@ -86,9 +103,19 @@ python train_cnn_e0.py --root data/long2023 --splits out/long2023 --out out/cont
 
 **Observation déjà faite (14 novembre, essai de 6 époques, mélange actif, momentum 0,99) :** en mode évaluation, le modèle prédisait `yellow_rust` pour **toutes** les images, y compris celles du train, alors qu'en mode entraînement les prédictions étaient variées. Ce constat est compatible avec l'hypothèse BatchNorm, mais ne la démontre pas sur un entraînement complet.
 
-**État d'exécution au 22 novembre 2026 : NON EXÉCUTÉE.** Sur le PC de l'équipe, **Smart App Control (Windows 11) est passé en mode actif** et bloque le chargement des bibliothèques de TensorFlow (« An Application Control policy has blocked this file »). Les commandes ci-dessus sont prêtes. Elles seront lancées dès que TensorFlow pourra s'exécuter (autre machine, WSL2, Google Colab, ou décision de l'équipe sur Smart App Control).
+**Exécutée le 22 novembre 2026** (Docker, commit `06a6b16`). Résultats :
 
-| Momentum | Époque retenue | val_loss | Macro-F1 val | Prédictions val par classe |
-|---|---|---|---|---|
-| 0,9 | *à remplir* | | | |
-| 0,99 | *à remplir* | | | |
+| Momentum | Époques | Époque retenue | val_loss retenue | Macro-F1 val | Macro-F1 test | Prédictions val par classe (BR, H, PM, S, YR) |
+|---|---|---|---|---|---|---|
+| **0,9** | 10 | 4 | 1,300 | **0,449** | **0,484** | [38, 22, 24, 49, 20] |
+| **0,99** | 7 | 1 | 1,667 | **0,076** | 0,076 | **[0, 0, 0, 0, 153]** |
+
+Effectifs réels de validation : [20, 19, 25, 53, 36].
+
+**Constats :**
+1. Avec momentum 0,99, le modèle prédit **yellow_rust pour les 153 images de validation** à chaque époque. La val_loss monte de 1,67 à 6,01, et l'arrêt anticipé coupe à l'époque 7 en gardant l'époque 1.
+2. Les courbes **d'entraînement** (perte et accuracy du train) sont **identiques au chiffre près** entre les deux exécutions sur les 7 époques communes. C'est attendu : le momentum ne modifie que les moyennes glissantes utilisées en **évaluation**, pas le calcul en mode entraînement. Les deux modèles apprennent donc exactement la même chose, seule leur évaluation diffère.
+
+**Conclusion :** à mélange, graine et données identiques, **le momentum 0,99 suffit à bloquer l'évaluation**, et le passage à 0,9 suffit à la débloquer. Pour cette configuration (22 lots par époque), la cause est **démontrée**. L'effet propre du mélange reste un contrôle de diagnostic, sans intérêt pour le benchmark : le mélange est de toute façon indispensable, puisque le manifeste est trié par classe.
+
+**Note sur l'exécution :** depuis le 22 novembre 2026, Smart App Control (Windows 11) bloque TensorFlow sur le PC de l'équipe. Toutes les exécutions TensorFlow de ce document ont donc été faites dans le conteneur Docker (section 1).

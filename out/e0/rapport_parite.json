@@ -1,0 +1,7 @@
+{
+  "n_images": 50,
+  "difference_max_logits": 6.258487701416016e-06,
+  "difference_moyenne_logits": 1.2953803434356814e-06,
+  "accord_argmax_keras_vs_tflite": 1.0,
+  "taille_fichier_mo": 1.042
+}
