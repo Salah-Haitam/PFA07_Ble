@@ -1,0 +1,13 @@
+# Variante GPU (NVIDIA, CUDA fourni par pip) de l'environnement du PFA 07.
+# Construction :  docker build -f Dockerfile.gpu -t pfa07-gpu .
+# Execution    :  docker run --rm --gpus all -v "<chemin>/projet:/work" pfa07-gpu bash lancer_s5s6.sh
+FROM python:3.11.9-slim
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 TF_CPP_MIN_LOG_LEVEL=1 TF_FORCE_GPU_ALLOW_GROWTH=true
+WORKDIR /work
+COPY requirements-gpu.txt /tmp/requirements-gpu.txt
+RUN pip install --upgrade pip==24.0 && pip install -r /tmp/requirements-gpu.txt
+CMD ["bash", "lancer_s5s6.sh"]
+# TensorFlow ne trouve pas seul toutes les bibliotheques CUDA installees par pip (libcusolver.so.11) :
+# on ajoute explicitement chaque dossier nvidia/*/lib au chemin de chargement.
+RUN echo "$(ls -d /usr/local/lib/python3.11/site-packages/nvidia/*/lib | tr '\n' ':')" > /etc/ld_cuda_pip
+ENV LD_LIBRARY_PATH=/usr/local/lib/python3.11/site-packages/nvidia/cublas/lib:/usr/local/lib/python3.11/site-packages/nvidia/cuda_cupti/lib:/usr/local/lib/python3.11/site-packages/nvidia/cuda_nvcc/lib:/usr/local/lib/python3.11/site-packages/nvidia/cuda_nvrtc/lib:/usr/local/lib/python3.11/site-packages/nvidia/cuda_runtime/lib:/usr/local/lib/python3.11/site-packages/nvidia/cudnn/lib:/usr/local/lib/python3.11/site-packages/nvidia/cufft/lib:/usr/local/lib/python3.11/site-packages/nvidia/curand/lib:/usr/local/lib/python3.11/site-packages/nvidia/cusolver/lib:/usr/local/lib/python3.11/site-packages/nvidia/cusparse/lib:/usr/local/lib/python3.11/site-packages/nvidia/nccl/lib:/usr/local/lib/python3.11/site-packages/nvidia/nvjitlink/lib

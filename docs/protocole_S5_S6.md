@@ -63,4 +63,9 @@ Tous les entraînements tournent dans le conteneur Docker figé (`Dockerfile`, `
 
 ## 8. Écarts au protocole
 
-*Aucun à ce stade.*
+**22 novembre 2026, avant tout résultat de E1 et E2 :** l'environnement d'exécution passe du **CPU** (conteneur `Dockerfile`) au **GPU NVIDIA RTX 4070 Laptop** (conteneur `Dockerfile.gpu` : mêmes versions, TensorFlow 2.21.0 avec CUDA installé par pip). Le motif est la durée : environ 3 h sur CPU contre environ 30 min sur GPU. La première exécution CPU avait été arrêtée après le seul E0 de la graine 42 ; ses sorties ont été supprimées, et aucun résultat de E1 ou E2 n'avait été produit.
+
+- **Rien d'autre ne change** (partition, graines, hyperparamètres, règles de décision).
+- **Toute la campagne, E0 compris, est exécutée sur GPU**, si bien que la comparaison reste homogène.
+- **Répétabilité vérifiée sur GPU :** deux entraînements identiques (E1 et E2, graine 42) donnent des poids identiques bit à bit.
+- Les valeurs sur GPU diffèrent légèrement des valeurs sur CPU pour une même graine, car l'ordre des calculs n'est pas le même. Les résultats E0 sur CPU (`out/e0`, `out/e0_seances60`) restent valables, mais ne sont pas mélangés à la campagne.
