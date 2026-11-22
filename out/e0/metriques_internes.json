@@ -37,7 +37,7 @@
   },
   "modele": {
     "fichier": "cnn_e0_best.keras",
-    "sha256": "68dec193e9dd7dda8c7493cf1d804585558f44c26a908ffce421dbd4e47369e2",
+    "sha256": "7c52d128affff8c871675f32f3c82ef2e6ec2e5fc10926cf59bd79663e1c39c8",
     "sha256_poids": "ea03ff2de6978f61fe856907fe141dad5d094c33f43c80e0cc3acfc6c60259f7",
     "parametres": 259397
   },

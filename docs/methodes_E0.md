@@ -119,3 +119,35 @@ Effectifs réels de validation : [20, 19, 25, 53, 36].
 **Conclusion :** à mélange, graine et données identiques, **le momentum 0,99 suffit à bloquer l'évaluation**, et le passage à 0,9 suffit à la débloquer. Pour cette configuration (22 lots par époque), la cause est **démontrée**. L'effet propre du mélange reste un contrôle de diagnostic, sans intérêt pour le benchmark : le mélange est de toute façon indispensable, puisque le manifeste est trié par classe.
 
 **Note sur l'exécution :** depuis le 22 novembre 2026, Smart App Control (Windows 11) bloque TensorFlow sur le PC de l'équipe. Toutes les exécutions TensorFlow de ce document ont donc été faites dans le conteneur Docker (section 1).
+
+## 6. Export LiteRT et benchmark PC (R10)
+
+**Exécution :** Docker, commit `04421ad`, sorties dans `out/e0/`.
+
+### Parité Keras / LiteRT (`rapport_parite.json`)
+
+| | Livrable S3–S4 (14/11) | Version corrigée (22/11) |
+|---|---|---|
+| Échantillon | 50 premières lignes du manifeste (3 classes : 20 BR, 19 H, 11 PM) | **toute la validation : 153 images, 5 classes** |
+| Accord des arg-max | 50 / 50 | **153 / 153** (100 % dans chaque classe) |
+| Écart maximal des logits | 4,8×10⁻⁶ | 1,0×10⁻⁵ |
+| Plus petite marge entre les deux premiers logits | non mesurée | 0,0052, soit environ 500 fois l'écart maximal : aucune prédiction n'est à la limite |
+
+Le script échoue désormais si une classe manque dans l'échantillon, si `--img` ne correspond pas à l'entrée du modèle, ou si le nombre de sorties ne correspond pas au nombre de classes. `--n K` permet un échantillon **stratifié** fixé à l'avance, dont les identifiants sont listés dans le rapport.
+
+### Contrat Android (`android_contrat.json`)
+
+La taille d'entrée, le type et le nombre de sorties sont **lus dans le modèle exporté**, et non plus écrits en dur. Le contrat contient aussi l'empreinte SHA-256 du fichier `.tflite`, pour que l'application vérifie qu'elle charge le bon modèle.
+
+**Limite qui demeure :** la parité porte sur des tenseurs préparés sur PC. Elle ne vérifie ni l'orientation EXIF, ni le décodage, ni le redimensionnement faits par Android. Ces points restent à contrôler sur le téléphone, à partir des mêmes fichiers image.
+
+### Benchmark PC (`benchmark_cnn_e0_float32_{1,4}t.json`)
+
+`benchmark_pc.py` lit maintenant la forme et le type d'entrée dans le modèle. Pour un modèle INT8, l'entrée est quantifiée avec l'échelle et le zéro du modèle. **Testé** sur un modèle INT8 de test : entrée int8, 0,28 Mo, médiane de 1,3 ms avec 4 threads. Le script fait 3 répétitions de 100 mesures et enregistre les durées brutes, la plateforme, la charge CPU et le SHA-256 du modèle.
+
+| Threads | Médiane | P95 | Min / max | Médianes des 3 répétitions |
+|---|---|---|---|---|
+| 1 | 9,8 ms | 10,7 ms | 8,8 / 14,3 ms | 9,77 ; 9,69 ; 9,81 |
+| 4 | 3,2 ms | 4,1 ms | 2,7 / 6,5 ms | 3,24 ; 3,25 ; 3,10 |
+
+Les trois répétitions sont très stables (écart inférieur à 0,2 ms). La charge moyenne enregistrée (environ 23 sur 32 cœurs pendant la première minute) est celle de la machine virtuelle de Docker : elle inclut l'entraînement terminé juste avant, ce qui illustre l'intérêt de l'enregistrer. Ces mesures concernent le PC (conteneur Linux sur le processeur de l'équipe) et **ne remplacent pas la mesure sur le Samsung A52**.

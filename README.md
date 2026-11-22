@@ -92,9 +92,9 @@ python benchmark_pc.py --model out/e0/cnn_e0_float32.tflite --threads 4
 | Macro-F1 test interne | 0,482 | **0,484** |
 | Accuracy validation / test | 0,464 / 0,562 | 0,490 / 0,536 |
 | Macro-F1 strict, 3 classes communes (R6) | 0,601 | 0,573 |
-| Export LiteRT float32 | 1,042 Mo ; accord 50/50 (3 classes couvertes) | 1,04 Mo ; accord 50/50 ; écart max 6,3×10⁻⁶ |
-| Latence PC, médiane / P95, 1 thread | 14,1 / 27,7 ms | 9,8 / 10,6 ms |
-| Latence PC, médiane / P95, 4 threads | 2,9 / 5,2 ms | 2,9 / 3,5 ms |
+| Export LiteRT float32 | 1,042 Mo ; accord 50/50 (3 classes couvertes) | 1,04 Mo ; **accord 153/153 sur toute la validation (5 classes)** ; écart max 1,0×10⁻⁵ |
+| Latence PC, médiane / P95, 1 thread | 14,1 / 27,7 ms (1 × 100 mesures) | 9,8 / 10,7 ms (3 × 100 mesures, traces brutes en JSON) |
+| Latence PC, médiane / P95, 4 threads | 2,9 / 5,2 ms (1 × 100 mesures) | 3,2 / 4,1 ms (3 × 100 mesures, traces brutes en JSON) |
 
 - **Répétabilité :** deux entraînements avec `--seed 42` donnent des poids **identiques bit à bit** et des prédictions identiques octet pour octet.
 - **Contrôle BatchNorm :** avec momentum 0,99, toutes les images de validation sont prédites yellow_rust (macro-F1 0,076), contre 0,449 avec 0,9, à mélange et graine identiques. La cause est démontrée.
@@ -107,6 +107,7 @@ python benchmark_pc.py --model out/e0/cnn_e0_float32.tflite --threads 4
 | Point | Correction |
 |---|---|
 | R1 | Projet d'avenant rédigé (`docs/avenant_R1_changement_culture.md`), à signer |
+| R10 (export, PC) | Parité sur les 153 images de validation (5 classes), résultats par classe ; contrat Android déduit du modèle (taille, type, sorties, sha256) ; `benchmark_pc.py` lit le type d'entrée (testé en INT8), fait des répétitions et écrit les traces brutes en JSON |
 | R2 | Dépôt Git ; `reproduire.py` couvre toute la chaîne ; journal écrit même en cas d'échec ; versions figées ; Dockerfile ; sorties identiques sous Windows et Linux ; répétabilité vérifiée |
 | R4 | Séances photo reconstituées depuis les métadonnées XMP ; risque mesuré ; partition alternative sans séance coupée ; biais d'appareil identifié |
 | R5 | Planches d'inspection et fiche pré-remplie (`docs/fiche_inspection_R5.md`) |
@@ -119,7 +120,7 @@ python benchmark_pc.py --model out/e0/cnn_e0_float32.tflite --threads 4
 
 - **TensorFlow est bloqué sous Windows** par Smart App Control sur le PC de l'équipe : les entraînements passent par Docker (`Dockerfile`).
 - Signatures de R1 et R5 ; validation de la décision R4 par l'encadrant. E0 a déjà été réentraîné sur `out/long2023_seances60` ; si R4 est validée, E1 et E2 utiliseront cette partition.
-- R10 : essai sur le Samsung A52 (adb ne détecte toujours pas l'appareil).
+- R10 : essai sur le Samsung A52 (adb ne détecte toujours pas l'appareil) et vérification du prétraitement côté Android.
 
 ## Données et licences
 
