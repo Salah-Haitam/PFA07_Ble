@@ -78,14 +78,15 @@ def main():
     root, out = Path(a.root), Path(a.out)
     if not root.is_dir():
         echec(f"la racine '{root}' n'existe pas ou n'est pas un dossier")
-    files = sorted(p for p in root.rglob("*") if p.suffix.lower() in EXT)
+    # ordre et chemins independants du systeme (Windows / Linux) : chemins relatifs au format POSIX ("/")
+    files = sorted((p for p in root.rglob("*") if p.suffix.lower() in EXT), key=lambda p: p.relative_to(root).as_posix())
     if not files:
         echec(f"aucune image ({', '.join(sorted(EXT))}) trouvee sous '{root}'")
     out.mkdir(parents=True, exist_ok=True)
     rows, excl = [], []
     for i, p in enumerate(files):
         cls = p.relative_to(root).parts[0] if len(p.relative_to(root).parts) > 1 else "_sans_classe"
-        r = dict(id=f"img{i:06d}", path=str(p.relative_to(root)), cls=cls, w=0, h=0, fmt="", sha="", dh=0, group="", status="ok", split="")
+        r = dict(id=f"img{i:06d}", path=p.relative_to(root).as_posix(), cls=cls, w=0, h=0, fmt="", sha="", dh=0, group="", status="ok", split="")
         try:
             r["sha"] = hashlib.sha256(p.read_bytes()).hexdigest()
             with Image.open(p) as im:
@@ -202,7 +203,7 @@ def main():
         for r in rows:
             if r["split"]: gsplit[r["group"]].add(r["split"]); ssplit[r["sha"]].add(r["split"])
         bad_g = [g for g, s in gsplit.items() if len(s) > 1]; bad_s = [h for h, s in ssplit.items() if len(s) > 1]
-        with open(out / "rapport_fuites.txt", "w") as f:
+        with open(out / "rapport_fuites.txt", "w", newline="\n") as f:
             f.write(f"graine={a.seed}  seuil_quasi_doublon={a.near_dup}\n")
             f.write(f"groupes partages entre partitions: {len(bad_g)}\nhashes identiques entre partitions: {len(bad_s)}\n")
             f.write("RESULTAT: " + ("OK, aucun chevauchement" if not bad_g and not bad_s else "ECHEC, chevauchement detecte") + "\n")

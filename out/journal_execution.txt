@@ -1,4 +1,4 @@
-Journal d'execution PFA 07 | 2026-11-22T14:18:35
+Journal d'execution PFA 07 | 2026-11-22T14:37:18
 Python 3.11.9 | Windows-10-10.0.26300-SP0 | graine 42
 
 ## versions installees
@@ -48,7 +48,7 @@ typing_extensions==4.16.0
 tzdata==2026.6
 urllib3==2.8.0
 wrapt==2.5.2
-commit Git : 997be1b32629a308a5eb024ee551fdc08fe1889a
+commit Git : 172ba342eff40dbcde92f3ee7ddb20da1240f1af (modifications non commitees presentes)
 ## audit Long + partition
 $ C:\Users\the-r\PFA 5 EME ANNE\.venv\Scripts\python.exe audit_split.py --root data/long2023 --out out/long2023 --seed 42 --classes brown_rust,healthy,powdery_mildew,septoria,yellow_rust
 999 fichiers | 999 retenus | 0 exclus | doublons exacts supprimables: 0 | groupes: 998
@@ -136,32 +136,33 @@ $ C:\Users\the-r\PFA 5 EME ANNE\.venv\Scripts\python.exe inspection_visuelle.py 
 planches ecrites dans out\r5
 
 STATUT : SUCCES
-duree : 101 s
+duree : 87 s
 
 Empreintes sha256 des fichiers produits ou modifies pendant cette execution :
-ba02ea60a6a31df40a4cb5f2397752ce18e7f8050b80df16a741beb8b66fddd0  out/getachew/doublons_externe.csv
+5aad86559d39e51bc960d666f21cd423c355ce3e461dfeb189ab0d0d93c483d3  out/getachew/doublons_externe.csv
 ceb549e4911c79663a05af46048f1dd9c9ab80555951633a22be04a5695334cc  out/getachew/effectifs.csv
 9e85939ee0bdf76aca34da4db6678cc6282167b0a2258eadb4ea6ead70953377  out/getachew/effectifs_externe_final.csv
 50a8dee960719d12b15e9d479010bac34079490d93b8cfd13b06aa850cd9a324  out/getachew/exclusions.csv
-770ea085e3986db29cfed63ddd442ca44e7efce02f53c76dc69a337d6fd5d6f3  out/getachew/manifeste_externe_final.csv
-c97380d6e538bb74a7ade440ead7fc2822f243c09dad32a6171c442e101aa029  out/getachew/metadata.csv
+1326703f34332a8663c45c77afa7c2d06d72778964122034c7b1e6d0d3ed4b66  out/getachew/manifeste_externe_final.csv
+2c95ae4a5f01a5111021b20356e9253035108ca6e09ac5b3134453bfbd350a6e  out/getachew/metadata.csv
 827167ace4c548387963d1df2027880843f707cf925ce59175e31b747e07f33e  out/long2023/effectifs.csv
 50a8dee960719d12b15e9d479010bac34079490d93b8cfd13b06aa850cd9a324  out/long2023/exclusions.csv
-ff8fd1d8f3f229a600b9e87209f9f7811dfb965cc0437bb628c77b2bfc232d5e  out/long2023/metadata.csv
-223045a43c0c54ad51c46cc1c3aca2d527ce055894f78a76b7a156a0f313e5b9  out/long2023/rapport_fuites.txt
-5f813f5d96e6f1ca723528b6b96213677e23ecbb20026de078e14a883aecb9fc  out/long2023/split_test.csv
-2e4714a6aa8d98956f075ccb02c72b1cc397ff5224454296579f9e301ddfa1fc  out/long2023/split_train.csv
-ae0c0949dc275dee1c2b52e3cd205a25db61db955a087c391d2ae20782770e0a  out/long2023/split_val.csv
+e374c8407db24c9f4bff13569e2c07042ba1472dfb772a2dd4407c2fd767320f  out/long2023/metadata.csv
+2ff916b26ad0c12f352503cd86ac6922bab7300547c1659df4c3164a8f73b4bc  out/long2023/rapport_fuites.txt
+193f824fc9e3db17fddd7d5208aaa0e7599bfcf63279ede850b59734e9b7acb1  out/long2023/SHA256SUMS
+3da4602c4a30d0981a946c7ef937f2305d3a7f6ea2ebbbd502b57762d4e9ee1c  out/long2023/split_test.csv
+081140e80ec47b193a09665b145cce942d9ee59ef25c820faf3414ca57601ca3  out/long2023/split_train.csv
+428852a1cee0027dbe9b9930809fc3df715c1d46cdaf1e070ccdf0c225efb1a8  out/long2023/split_val.csv
 4abf2f1baef6d848959913ac5e997de94f4e0c3f7edc8e1c9c80c56ac32840a5  out/long2023_seances60/effectifs.csv
 50a8dee960719d12b15e9d479010bac34079490d93b8cfd13b06aa850cd9a324  out/long2023_seances60/exclusions.csv
-ab582e6b05cb2daec8294bd6c9841bdfd9110df32b7d12750466ec3e4e6b1096  out/long2023_seances60/metadata.csv
-223045a43c0c54ad51c46cc1c3aca2d527ce055894f78a76b7a156a0f313e5b9  out/long2023_seances60/rapport_fuites.txt
-b01f553dd00b85482e84e7db13eec169b6d938b8c1e3c73c4577348e85f9a4a5  out/long2023_seances60/split_test.csv
-6d8698070d1466d1fd3d4672acbe01f1092943e74d80861fa7bb883e87b78cf8  out/long2023_seances60/split_train.csv
-659f4c19c62e0e936aaf3c8ef7ba6c88e5ea03402dcde4e4bf5625e7024a7dc9  out/long2023_seances60/split_val.csv
-d952efcae82f0047df2c4965142548da1db6991089df09c256a323143ce67027  out/r4/r4_resume.json
+7c207f86b2572e0e36f3d2b0629bfedc8f360e1ea23ca6a4fcc5f5e0f8466031  out/long2023_seances60/metadata.csv
+2ff916b26ad0c12f352503cd86ac6922bab7300547c1659df4c3164a8f73b4bc  out/long2023_seances60/rapport_fuites.txt
+5d2acfe98ed4421c327e8fba0e3134d239b2e1f9c4ebfb72f60507f04fc1797e  out/long2023_seances60/split_test.csv
+47f4ec0d795e9ba60ba277f1e3500fb3441320ac121b293431aa3c65ae84851b  out/long2023_seances60/split_train.csv
+ab3fff6c09f7d52de937129392182d5aa157fd67cba6caf16c9531b531469d28  out/long2023_seances60/split_val.csv
+e8eda6b31b3d1b5828a5a29b61fba54d5cd902bd48b565e518dfaf9e2ed0c1d0  out/r4/r4_resume.json
 c8ac38757e46a66a4db3724c67bc619d8ba13f21331090f1a2f18299ca624139  out/r4/r4_seuils.csv
-9d157cb50f0b658921d5bd51c488b7b1a9de71178559151e5cd528019f8e9b2d  out/r4/seances_long2023.csv
+54bd6b018e67de14f746cc969ef3f437f7e473b5dc6ec6b788fc8428b9be814b  out/r4/seances_long2023.csv
 cafa30ef6c9bd1381268c6aa1efe42a64fa2bddf531e0ddc11f5353a6f6e9cc1  out/r5/echantillon_inspection.csv
 4584b89c031b6b326b954d80e87dd284723d7cbceb75df0c424ec1cd42026763  out/r5/planche_doublons_getachew.png
 4c074e6c752c9aadd4e5e2c9d24eb73f5a92f407ad1129b06fb99c48ecbd0e6c  out/r5/planche_healthy.png

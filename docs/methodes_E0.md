@@ -18,6 +18,24 @@ Toutes les versions de l'environnement d'entraînement sont dans `requirements.t
 
 `reproduire.py --venv-neuf` recrée un environnement à partir de ces versions exactes. À chaque exécution, `reproduire.py` écrit aussi les versions réellement installées dans `out/requirements_execution.txt`, et `train_cnn_e0.py` les recopie dans `metriques_internes.json` (clé `environnement`).
 
+### Portabilité Windows / Linux
+
+Les manifestes publiés le 14 novembre avaient été écrits sous Windows, avec des chemins de la forme `brown_rust\BrownRust1018.png`. Sous Linux, `train_cnn_e0.py` ne pouvait pas les lire, et un audit relancé produisait des octets différents. Le premier lancement sous Docker l'a révélé : le contrôle `SHA256SUMS` de `reproduire.py` a échoué comme prévu. Corrections :
+
+- `audit_split.py` écrit désormais les chemins au format POSIX (`brown_rust/BrownRust1018.png`), trie les fichiers sur ce chemin et fixe les fins de ligne ;
+- **vérifié :** l'audit lancé sous Windows et sous Linux (Docker) produit des fichiers **identiques octet pour octet** (manifestes, metadata, effectifs, rapport de fuites, manifeste externe) ;
+- **vérifié :** les manifestes contiennent **les mêmes images, dans le même ordre et avec les mêmes identifiants** que la partition publiée ; seul le séparateur change. La partition E0 est donc inchangée ;
+- les empreintes de référence (`out/long2023/SHA256SUMS`) correspondent au nouveau format.
+
+### Image Docker
+
+Smart App Control (Windows 11) bloque TensorFlow sur le PC de l'équipe depuis le 22 novembre 2026. Les entraînements sont donc exécutés dans un conteneur Linux construit à partir de `Dockerfile` (Python 3.11.9 et `requirements.txt`) :
+
+```
+docker build -t pfa07 .
+docker run --rm -e GIT_COMMIT=<commit> -v "<chemin>/projet:/work" pfa07 python reproduire.py
+```
+
 ## 2. Graine et déterminisme
 
 | Problème relevé (expertise S3–S4) | Correction dans `train_cnn_e0.py` |

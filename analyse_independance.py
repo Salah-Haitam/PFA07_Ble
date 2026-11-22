@@ -103,7 +103,7 @@ def main():
         "sensibilite_au_seuil": seuils,
         "identifiant_plante_dans_noms": False,
     }
-    (out / "r4_resume.json").write_text(json.dumps(resume, indent=2, ensure_ascii=False))
+    (out / "r4_resume.json").write_text(json.dumps(resume, indent=2, ensure_ascii=False), encoding="utf-8", newline="\n")
     with open(out / "r4_seuils.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(seuils[0])); w.writeheader(); w.writerows(seuils)
     with open(out / "seances_long2023.csv", "w", newline="") as f:

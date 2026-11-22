@@ -71,7 +71,7 @@ def charger_split(root, splits_dir, nom):
                 sys.exit(f"ERREUR: format non decodable par la chaine d'entrainement: {p}")
             if not p.is_file():
                 sys.exit(f"ERREUR: image absente: {p}")
-            ids.append(r["id"]); xs.append(str(p)); ys.append(IDX[r["classe"]])
+            ids.append(r["id"]); xs.append(p.as_posix()); ys.append(IDX[r["classe"]])
     if not xs:
         sys.exit(f"ERREUR: manifeste vide: {chemin}")
     return ids, xs, np.array(ys, dtype=np.int64)
@@ -246,7 +246,7 @@ def main():
         "val": rv, "test": rt,
         "r6_test_interne_sur_3_classes_communes": metriques_restreintes_r6(yte, pte, "test interne restreint"),
     }
-    (out / "metriques_internes.json").write_text(json.dumps(rapport, indent=2))
+    (out / "metriques_internes.json").write_text(json.dumps(rapport, indent=2), encoding="utf-8", newline="\n")
     print("epoque retenue", h["epoch"][i_best], "sur", len(rows), f"({a.monitor})")
     print("macro-F1 validation", rv["macro_f1_5_classes"])
     print("macro-F1 test", rt["macro_f1_5_classes"])
