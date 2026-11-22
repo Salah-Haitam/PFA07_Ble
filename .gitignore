@@ -1,0 +1,13 @@
+# environnements Python
+.venv/
+.venv_repro/
+__pycache__/
+*.pyc
+
+# images brutes (2,5 Go) : presentes dans data/ mais verifiables par les empreintes de out/*/metadata.csv
+data/
+
+# fichiers systeme
+Thumbs.db
+desktop.ini
+.DS_Store

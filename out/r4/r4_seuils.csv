@@ -1,0 +1,6 @@
+gap_s,seances,seances_de_plusieurs_images,taille_max,seances_coupees_entre_partitions,images_dans_seances_coupees,images_val_test_ayant_une_soeur_en_train,seances_multi_classes
+5,968,31,2,11,22,11,1
+30,817,128,11,68,179,75,2
+60,655,190,14,109,343,141,4
+300,169,119,71,88,863,284,7
+1800,48,47,71,45,989,303,4

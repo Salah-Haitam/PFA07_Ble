@@ -1,0 +1,6 @@
+classe,avant_nettoyage,apres_nettoyage,train,val,test
+brown_rust,128,128,88,20,20
+healthy,122,122,77,23,22
+powdery_mildew,161,161,106,29,26
+septoria,349,349,243,53,53
+yellow_rust,239,239,167,36,36

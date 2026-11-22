@@ -1,0 +1,3 @@
+groupe,type,nb_images,image_gardee,images_retirees,nb_classes_du_groupe
+g000085,exact,2,Healthy\loh(54).JPG,Healthy\loh(84).JPG,1
+g000307,quasi,2,stripe_rust\lolr(183).JPG,stripe_rust\lolr(197).JPG,1

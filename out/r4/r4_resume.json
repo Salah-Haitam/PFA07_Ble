@@ -1,0 +1,188 @@
+{
+  "images": 999,
+  "images_sans_date": 0,
+  "appareils": [
+    [
+      "Apple iPhone 7",
+      537
+    ],
+    [
+      "NIKON CORPORATION NIKON D3200",
+      293
+    ],
+    [
+      "motorola moto g(6)",
+      41
+    ],
+    [
+      "samsung SM-G920F",
+      35
+    ],
+    [
+      "motorola moto g(6) play",
+      30
+    ],
+    [
+      "",
+      25
+    ],
+    [
+      "Apple iPhone 6",
+      19
+    ],
+    [
+      "Apple iPhone SE",
+      9
+    ],
+    [
+      "samsung SM-G950F",
+      8
+    ],
+    [
+      "SAMSUNG SM-G800F",
+      2
+    ]
+  ],
+  "appareil_par_classe": {
+    "brown_rust": [
+      [
+        "Apple iPhone 7",
+        87
+      ],
+      [
+        "motorola moto g(6)",
+        41
+      ]
+    ],
+    "healthy": [
+      [
+        "Apple iPhone 7",
+        116
+      ],
+      [
+        "samsung SM-G920F",
+        6
+      ]
+    ],
+    "powdery_mildew": [
+      [
+        "Apple iPhone 7",
+        77
+      ],
+      [
+        "motorola moto g(6) play",
+        30
+      ],
+      [
+        "samsung SM-G920F",
+        29
+      ],
+      [
+        "",
+        25
+      ]
+    ],
+    "septoria": [
+      [
+        "NIKON CORPORATION NIKON D3200",
+        204
+      ],
+      [
+        "Apple iPhone 7",
+        126
+      ],
+      [
+        "Apple iPhone 6",
+        19
+      ]
+    ],
+    "yellow_rust": [
+      [
+        "Apple iPhone 7",
+        131
+      ],
+      [
+        "NIKON CORPORATION NIKON D3200",
+        89
+      ],
+      [
+        "Apple iPhone SE",
+        9
+      ],
+      [
+        "samsung SM-G950F",
+        8
+      ],
+      [
+        "SAMSUNG SM-G800F",
+        2
+      ]
+    ]
+  },
+  "couples_appareil_jour": 26,
+  "seuil_principal": {
+    "gap_s": 60.0,
+    "seances": 655,
+    "seances_de_plusieurs_images": 190,
+    "taille_max": 14,
+    "seances_coupees_entre_partitions": 109,
+    "images_dans_seances_coupees": 343,
+    "images_val_test_ayant_une_soeur_en_train": 141,
+    "seances_multi_classes": 4
+  },
+  "images_val_plus_test": 306,
+  "part_val_test_exposee": 0.461,
+  "sensibilite_au_seuil": [
+    {
+      "gap_s": 5,
+      "seances": 968,
+      "seances_de_plusieurs_images": 31,
+      "taille_max": 2,
+      "seances_coupees_entre_partitions": 11,
+      "images_dans_seances_coupees": 22,
+      "images_val_test_ayant_une_soeur_en_train": 11,
+      "seances_multi_classes": 1
+    },
+    {
+      "gap_s": 30,
+      "seances": 817,
+      "seances_de_plusieurs_images": 128,
+      "taille_max": 11,
+      "seances_coupees_entre_partitions": 68,
+      "images_dans_seances_coupees": 179,
+      "images_val_test_ayant_une_soeur_en_train": 75,
+      "seances_multi_classes": 2
+    },
+    {
+      "gap_s": 60,
+      "seances": 655,
+      "seances_de_plusieurs_images": 190,
+      "taille_max": 14,
+      "seances_coupees_entre_partitions": 109,
+      "images_dans_seances_coupees": 343,
+      "images_val_test_ayant_une_soeur_en_train": 141,
+      "seances_multi_classes": 4
+    },
+    {
+      "gap_s": 300,
+      "seances": 169,
+      "seances_de_plusieurs_images": 119,
+      "taille_max": 71,
+      "seances_coupees_entre_partitions": 88,
+      "images_dans_seances_coupees": 863,
+      "images_val_test_ayant_une_soeur_en_train": 284,
+      "seances_multi_classes": 7
+    },
+    {
+      "gap_s": 1800,
+      "seances": 48,
+      "seances_de_plusieurs_images": 47,
+      "taille_max": 71,
+      "seances_coupees_entre_partitions": 45,
+      "images_dans_seances_coupees": 989,
+      "images_val_test_ayant_une_soeur_en_train": 303,
+      "seances_multi_classes": 4
+    }
+  ],
+  "identifiant_plante_dans_noms": false
+}

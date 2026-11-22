@@ -1,0 +1,7 @@
+# les sorties sont versionnees octet pour octet (leurs empreintes SHA-256 doivent rester valables)
+out/** -text
+*.csv -text
+*.png binary
+*.pdf binary
+*.keras binary
+*.tflite binary

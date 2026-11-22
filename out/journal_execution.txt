@@ -1,0 +1,171 @@
+Journal d'execution PFA 07 | 2026-11-22T14:14:05
+Python 3.11.9 | Windows-10-10.0.26300-SP0 | graine 42
+
+## versions installees
+$ C:\Users\the-r\PFA 5 EME ANNE\.venv\Scripts\python.exe -m pip freeze
+absl-py==2.5.1
+astunparse==1.6.3
+certifi==2026.10.23
+charset-normalizer==3.5.2
+cloudpickle==3.1.2
+contourpy==1.3.3
+cycler==0.12.1
+flatbuffers==25.12.19
+fonttools==4.68.0
+gast==0.7.0
+google-pasta==0.2.0
+grpcio==1.85.1
+h5py==3.14.0
+idna==3.20
+joblib==1.6.0
+keras==3.15.1
+kiwisolver==1.5.1
+libclang==18.1.1
+markdown-it-py==4.3.0
+matplotlib==3.11.2
+mdurl==0.1.2
+ml_dtypes==0.6.0
+namex==0.1.0
+narwhals==2.28.0
+numpy==2.4.6
+opt_einsum==3.4.0
+optree==0.20.0
+packaging==26.3
+pillow==13.0.0
+protobuf==7.36.2
+Pygments==2.21.0
+pyparsing==3.3.3
+python-dateutil==4.0.0
+requests==2.34.2
+rich==15.0.0
+scikit-learn==1.9.1
+scipy==1.17.1
+six==1.17.0
+tensorflow_cpu==2.21.0
+termcolor==3.3.0
+threadpoolctl==3.8.0
+typing_extensions==4.16.0
+tzdata==2026.6
+urllib3==2.8.0
+wrapt==2.5.2
+commit Git : inconnu
+## audit Long + partition
+$ C:\Users\the-r\PFA 5 EME ANNE\.venv\Scripts\python.exe audit_split.py --root data/long2023 --out out/long2023 --seed 42 --classes brown_rust,healthy,powdery_mildew,septoria,yellow_rust
+999 fichiers | 999 retenus | 0 exclus | doublons exacts supprimables: 0 | groupes: 998
+## controle des manifestes de reference
+OK : split_train/val/test identiques a la reference
+## audit Getachew (externe)
+$ C:\Users\the-r\PFA 5 EME ANNE\.venv\Scripts\python.exe audit_split.py --root data/getachew --out out/getachew --external --classes Healthy,septoria,stripe_rust
+407 fichiers | 407 retenus | 0 exclus | doublons exacts supprimables: 1 | groupes: 405
+## manifeste externe final
+$ C:\Users\the-r\PFA 5 EME ANNE\.venv\Scripts\python.exe manifest_externe.py --dir out/getachew
+images retenues par l'audit: 407 | groupes de plusieurs images: 2 {'exact': 1, 'quasi': 1}
+images retirees: 2 | effectif final du test externe: 405
+effectifs finaux: {'Healthy': 101, 'septoria': 97, 'stripe_rust': 207}
+## R4 : seances photo sur la partition E0
+$ C:\Users\the-r\PFA 5 EME ANNE\.venv\Scripts\python.exe analyse_independance.py --root data/long2023 --splits out/long2023 --out out/r4
+{
+ "images": 999,
+ "images_sans_date": 0,
+ "appareils": [
+  [
+   "Apple iPhone 7",
+   537
+  ],
+  [
+   "NIKON CORPORATION NIKON D3200",
+   293
+  ],
+  [
+   "motorola moto g(6)",
+   41
+  ],
+  [
+   "samsung SM-G920F",
+   35
+  ],
+  [
+   "motorola moto g(6) play",
+   30
+  ],
+  [
+   "",
+   25
+  ],
+  [
+   "Apple iPhone 6",
+   19
+  ],
+  [
+   "Apple iPhone SE",
+   9
+  ],
+  [
+   "samsung SM-G950F",
+   8
+  ],
+  [
+   "SAMSUNG SM-G800F",
+   2
+  ]
+ ],
+ "couples_appareil_jour": 26,
+ "seuil_principal": {
+  "gap_s": 60.0,
+  "seances": 655,
+  "seances_de_plusieurs_images": 190,
+  "taille_max": 14,
+  "seances_coupees_entre_partitions": 109,
+  "images_dans_seances_coupees": 343,
+  "images_val_test_ayant_une_soeur_en_train": 141,
+  "seances_multi_classes": 4
+ },
+ "part_val_test_exposee": 0.461
+}
+{'gap_s': 5, 'seances': 968, 'seances_de_plusieurs_images': 31, 'taille_max': 2, 'seances_coupees_entre_partitions': 11, 'images_dans_seances_coupees': 22, 'images_val_test_ayant_une_soeur_en_train': 11, 'seances_multi_classes': 1}
+{'gap_s': 30, 'seances': 817, 'seances_de_plusieurs_images': 128, 'taille_max': 11, 'seances_coupees_entre_partitions': 68, 'images_dans_seances_coupees': 179, 'images_val_test_ayant_une_soeur_en_train': 75, 'seances_multi_classes': 2}
+{'gap_s': 60, 'seances': 655, 'seances_de_plusieurs_images': 190, 'taille_max': 14, 'seances_coupees_entre_partitions': 109, 'images_dans_seances_coupees': 343, 'images_val_test_ayant_une_soeur_en_train': 141, 'seances_multi_classes': 4}
+{'gap_s': 300, 'seances': 169, 'seances_de_plusieurs_images': 119, 'taille_max': 71, 'seances_coupees_entre_partitions': 88, 'images_dans_seances_coupees': 863, 'images_val_test_ayant_une_soeur_en_train': 284, 'seances_multi_classes': 7}
+{'gap_s': 1800, 'seances': 48, 'seances_de_plusieurs_images': 47, 'taille_max': 71, 'seances_coupees_entre_partitions': 45, 'images_dans_seances_coupees': 989, 'images_val_test_ayant_une_soeur_en_train': 303, 'seances_multi_classes': 4}
+## R4 : partition alternative regroupee par seance
+$ C:\Users\the-r\PFA 5 EME ANNE\.venv\Scripts\python.exe audit_split.py --root data/long2023 --out out/long2023_seances60 --seed 42 --classes brown_rust,healthy,powdery_mildew,septoria,yellow_rust --session-gap 60
+regroupement par seance (ecart <= 60 s) : 0 image(s) sans date de prise de vue, laissees seules
+999 fichiers | 999 retenus | 0 exclus | doublons exacts supprimables: 0 | groupes: 655
+## R5 : planches d'inspection
+$ C:\Users\the-r\PFA 5 EME ANNE\.venv\Scripts\python.exe inspection_visuelle.py --long data/long2023 --getachew data/getachew --dir-getachew out/getachew --out out/r5
+planches ecrites dans out\r5
+
+STATUT : SUCCES
+duree : 104 s
+
+Empreintes sha256 des fichiers produits ou modifies pendant cette execution :
+ba02ea60a6a31df40a4cb5f2397752ce18e7f8050b80df16a741beb8b66fddd0  out/getachew/doublons_externe.csv
+ceb549e4911c79663a05af46048f1dd9c9ab80555951633a22be04a5695334cc  out/getachew/effectifs.csv
+9e85939ee0bdf76aca34da4db6678cc6282167b0a2258eadb4ea6ead70953377  out/getachew/effectifs_externe_final.csv
+50a8dee960719d12b15e9d479010bac34079490d93b8cfd13b06aa850cd9a324  out/getachew/exclusions.csv
+770ea085e3986db29cfed63ddd442ca44e7efce02f53c76dc69a337d6fd5d6f3  out/getachew/manifeste_externe_final.csv
+c97380d6e538bb74a7ade440ead7fc2822f243c09dad32a6171c442e101aa029  out/getachew/metadata.csv
+827167ace4c548387963d1df2027880843f707cf925ce59175e31b747e07f33e  out/long2023/effectifs.csv
+50a8dee960719d12b15e9d479010bac34079490d93b8cfd13b06aa850cd9a324  out/long2023/exclusions.csv
+ff8fd1d8f3f229a600b9e87209f9f7811dfb965cc0437bb628c77b2bfc232d5e  out/long2023/metadata.csv
+223045a43c0c54ad51c46cc1c3aca2d527ce055894f78a76b7a156a0f313e5b9  out/long2023/rapport_fuites.txt
+1d03f29dbe8d0de0e99fe6fbaa8baf65e40c182ea0c24e378bd2f8604fe18cad  out/long2023/SHA256SUMS
+5f813f5d96e6f1ca723528b6b96213677e23ecbb20026de078e14a883aecb9fc  out/long2023/split_test.csv
+2e4714a6aa8d98956f075ccb02c72b1cc397ff5224454296579f9e301ddfa1fc  out/long2023/split_train.csv
+ae0c0949dc275dee1c2b52e3cd205a25db61db955a087c391d2ae20782770e0a  out/long2023/split_val.csv
+4abf2f1baef6d848959913ac5e997de94f4e0c3f7edc8e1c9c80c56ac32840a5  out/long2023_seances60/effectifs.csv
+50a8dee960719d12b15e9d479010bac34079490d93b8cfd13b06aa850cd9a324  out/long2023_seances60/exclusions.csv
+ab582e6b05cb2daec8294bd6c9841bdfd9110df32b7d12750466ec3e4e6b1096  out/long2023_seances60/metadata.csv
+223045a43c0c54ad51c46cc1c3aca2d527ce055894f78a76b7a156a0f313e5b9  out/long2023_seances60/rapport_fuites.txt
+b01f553dd00b85482e84e7db13eec169b6d938b8c1e3c73c4577348e85f9a4a5  out/long2023_seances60/split_test.csv
+6d8698070d1466d1fd3d4672acbe01f1092943e74d80861fa7bb883e87b78cf8  out/long2023_seances60/split_train.csv
+659f4c19c62e0e936aaf3c8ef7ba6c88e5ea03402dcde4e4bf5625e7024a7dc9  out/long2023_seances60/split_val.csv
+d952efcae82f0047df2c4965142548da1db6991089df09c256a323143ce67027  out/r4/r4_resume.json
+c8ac38757e46a66a4db3724c67bc619d8ba13f21331090f1a2f18299ca624139  out/r4/r4_seuils.csv
+9d157cb50f0b658921d5bd51c488b7b1a9de71178559151e5cd528019f8e9b2d  out/r4/seances_long2023.csv
+cafa30ef6c9bd1381268c6aa1efe42a64fa2bddf531e0ddc11f5353a6f6e9cc1  out/r5/echantillon_inspection.csv
+4584b89c031b6b326b954d80e87dd284723d7cbceb75df0c424ec1cd42026763  out/r5/planche_doublons_getachew.png
+4c074e6c752c9aadd4e5e2c9d24eb73f5a92f407ad1129b06fb99c48ecbd0e6c  out/r5/planche_healthy.png
+bf809d434e88d79ded5f9f08ba579dcc71935d443cc66c1189e25931788b5afc  out/r5/planche_septoria.png
+f632a72eadf5d593a8c750cfba302128fa10b08a89a5993cb545ea8ca01d5782  out/r5/planche_yellow_rust.png
+3929f56f17f077fa7d457ea2315f0af56406679dc2e9ec76a7654ca12b7e2c8c  out/requirements_execution.txt

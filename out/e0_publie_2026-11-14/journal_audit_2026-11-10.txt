@@ -1,0 +1,33 @@
+Journal d'execution PFA 07 | 2026-11-10T11:52:27
+Python 3.11.9 | Windows-10-10.0.26300-SP0 | graine 42
+
+$ C:\Users\the-r\PFA 5 EME ANNE\.venv_repro\Scripts\python.exe -m pip install --quiet pillow numpy
+[notice] A new release of pip is available: 24.0 -> 26.3
+[notice] To update, run: C:\Users\the-r\PFA 5 EME ANNE\.venv_repro\Scripts\python.exe -m pip install --upgrade pip
+$ C:\Users\the-r\PFA 5 EME ANNE\.venv_repro\Scripts\python.exe -m pip freeze
+numpy==2.4.6
+pillow==13.0.0
+$ C:\Users\the-r\PFA 5 EME ANNE\.venv_repro\Scripts\python.exe audit_split.py --root data/long2023 --out out/long2023 --seed 42
+999 fichiers | 999 retenus | 0 exclus | doublons exacts supprimables: 0 | groupes: 998
+$ C:\Users\the-r\PFA 5 EME ANNE\.venv_repro\Scripts\python.exe audit_split.py --root data/getachew --out out/getachew --external
+407 fichiers | 407 retenus | 0 exclus | doublons exacts supprimables: 1 | groupes: 405
+$ C:\Users\the-r\PFA 5 EME ANNE\.venv_repro\Scripts\python.exe manifest_externe.py --dir out/getachew
+images retenues par l'audit: 407 | groupes de plusieurs images: 2 {'exact': 1, 'quasi': 1}
+images retirees: 2 | effectif final du test externe: 405
+effectifs finaux: {'Healthy': 101, 'septoria': 97, 'stripe_rust': 207}
+
+Empreintes sha256 des fichiers produits:
+ba02ea60a6a31df40a4cb5f2397752ce18e7f8050b80df16a741beb8b66fddd0  out/getachew/doublons_externe.csv
+ceb549e4911c79663a05af46048f1dd9c9ab80555951633a22be04a5695334cc  out/getachew/effectifs.csv
+9e85939ee0bdf76aca34da4db6678cc6282167b0a2258eadb4ea6ead70953377  out/getachew/effectifs_externe_final.csv
+50a8dee960719d12b15e9d479010bac34079490d93b8cfd13b06aa850cd9a324  out/getachew/exclusions.csv
+770ea085e3986db29cfed63ddd442ca44e7efce02f53c76dc69a337d6fd5d6f3  out/getachew/manifeste_externe_final.csv
+c97380d6e538bb74a7ade440ead7fc2822f243c09dad32a6171c442e101aa029  out/getachew/metadata.csv
+827167ace4c548387963d1df2027880843f707cf925ce59175e31b747e07f33e  out/long2023/effectifs.csv
+50a8dee960719d12b15e9d479010bac34079490d93b8cfd13b06aa850cd9a324  out/long2023/exclusions.csv
+ff8fd1d8f3f229a600b9e87209f9f7811dfb965cc0437bb628c77b2bfc232d5e  out/long2023/metadata.csv
+223045a43c0c54ad51c46cc1c3aca2d527ce055894f78a76b7a156a0f313e5b9  out/long2023/rapport_fuites.txt
+5f813f5d96e6f1ca723528b6b96213677e23ecbb20026de078e14a883aecb9fc  out/long2023/split_test.csv
+2e4714a6aa8d98956f075ccb02c72b1cc397ff5224454296579f9e301ddfa1fc  out/long2023/split_train.csv
+ae0c0949dc275dee1c2b52e3cd205a25db61db955a087c391d2ae20782770e0a  out/long2023/split_val.csv
+bb6ac7330cd7c4b45dff735068abe762407d4f44f409357febaf3b1e86c676be  out/requirements_freeze.txt

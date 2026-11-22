@@ -1,0 +1,4 @@
+graine=42  seuil_quasi_doublon=4
+groupes partages entre partitions: 0
+hashes identiques entre partitions: 0
+RESULTAT: OK, aucun chevauchement
