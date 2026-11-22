@@ -14,6 +14,7 @@ projet/
 ├── audit_split.py                audit des images + partition par groupes (contrôles bloquants)
 ├── manifest_externe.py           manifeste final du corpus externe Getachew (405 images)
 ├── analyse_independance.py       R4 : séances photo (métadonnées XMP) et risque de fuite
+├── analyse_par_appareil.py       R4 : performances par appareil photo (biais d'appareil, tests de Fisher)
 ├── inspection_visuelle.py        R5 : planches d'inspection Long / Getachew et doublons
 ├── train_cnn_e0.py               E0 : CNN de référence (graine effective, sorties complètes)
 ├── export_tflite.py              export LiteRT float32, parité Keras / TFLite, contrat Android
@@ -109,7 +110,7 @@ python benchmark_pc.py --model out/e0/cnn_e0_float32.tflite --threads 4
 | R1 | Projet d'avenant rédigé (`docs/avenant_R1_changement_culture.md`), à signer |
 | R10 (export, PC) | Parité sur les 153 images de validation (5 classes), résultats par classe ; contrat Android déduit du modèle (taille, type, sorties, sha256) ; `benchmark_pc.py` lit le type d'entrée (testé en INT8), fait des répétitions et écrit les traces brutes en JSON |
 | R2 | Dépôt Git ; `reproduire.py` couvre toute la chaîne ; journal écrit même en cas d'échec ; versions figées ; Dockerfile ; sorties identiques sous Windows et Linux ; répétabilité vérifiée |
-| R4 | Séances photo reconstituées depuis les métadonnées XMP ; risque mesuré ; partition alternative sans séance coupée ; biais d'appareil identifié |
+| R4 | Séances photo reconstituées depuis les métadonnées XMP ; risque mesuré ; partition alternative sans séance coupée ; E0 réentraîné dessus ; **biais d'appareil mesuré** : exactitude septoriose 0,86 (Nikon) contre 0,30 (iPhone 7), p < 0,0001 |
 | R5 | Planches d'inspection et fiche pré-remplie (`docs/fiche_inspection_R5.md`) |
 | `audit_split.py` | Échoue si le dossier est absent ou vide, si une classe est manquante ou inattendue, si une partition est vide ou si une fuite est détectée ; option `--session-gap`. **La partition E0 reste identique, octet pour octet.** |
 | `train_cnn_e0.py` | `--seed` appliqué au mélange ; `PYTHONHASHSEED` effectif ; opérations déterministes ; matrices complètes, logits par image, époque retenue, SHA-256 du modèle et versions dans les sorties ; macro-F1 de validation par époque ; options `--bn-momentum` et `--monitor` |

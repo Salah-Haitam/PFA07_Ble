@@ -1,0 +1,454 @@
+{
+  "out/e0": {
+    "images": 306,
+    "classe_x_appareil": [
+      {
+        "classe": "brown_rust",
+        "appareil": "iPhone 7",
+        "n": 25,
+        "correctes": 18,
+        "exactitude": 0.72
+      },
+      {
+        "classe": "brown_rust",
+        "appareil": "motorola moto g(6)",
+        "n": 15,
+        "correctes": 12,
+        "exactitude": 0.8
+      },
+      {
+        "classe": "healthy",
+        "appareil": "iPhone 7",
+        "n": 38,
+        "correctes": 12,
+        "exactitude": 0.316
+      },
+      {
+        "classe": "powdery_mildew",
+        "appareil": "iPhone 7",
+        "n": 29,
+        "correctes": 6,
+        "exactitude": 0.207
+      },
+      {
+        "classe": "powdery_mildew",
+        "appareil": "inconnu (JPEG)",
+        "n": 7,
+        "correctes": 1,
+        "exactitude": 0.143
+      },
+      {
+        "classe": "powdery_mildew",
+        "appareil": "motorola moto g(6) play",
+        "n": 8,
+        "correctes": 7,
+        "exactitude": 0.875
+      },
+      {
+        "classe": "powdery_mildew",
+        "appareil": "samsung SM-G920F",
+        "n": 6,
+        "correctes": 2,
+        "exactitude": 0.333
+      },
+      {
+        "classe": "septoria",
+        "appareil": "Nikon D3200",
+        "n": 65,
+        "correctes": 56,
+        "exactitude": 0.862
+      },
+      {
+        "classe": "septoria",
+        "appareil": "iPhone 6",
+        "n": 8,
+        "correctes": 3,
+        "exactitude": 0.375
+      },
+      {
+        "classe": "septoria",
+        "appareil": "iPhone 7",
+        "n": 33,
+        "correctes": 10,
+        "exactitude": 0.303
+      },
+      {
+        "classe": "yellow_rust",
+        "appareil": "Nikon D3200",
+        "n": 27,
+        "correctes": 19,
+        "exactitude": 0.704
+      },
+      {
+        "classe": "yellow_rust",
+        "appareil": "iPhone 7",
+        "n": 40,
+        "correctes": 9,
+        "exactitude": 0.225
+      },
+      {
+        "classe": "yellow_rust",
+        "appareil": "iPhone SE",
+        "n": 2,
+        "correctes": 0,
+        "exactitude": 0.0
+      },
+      {
+        "classe": "yellow_rust",
+        "appareil": "samsung SM-G950F",
+        "n": 3,
+        "correctes": 2,
+        "exactitude": 0.667
+      }
+    ],
+    "images_non_septoria_predites_septoria": [
+      {
+        "classe_vraie": "brown_rust",
+        "appareil": "iPhone 7",
+        "n": 25,
+        "predites_septoria": 0,
+        "taux": 0.0
+      },
+      {
+        "classe_vraie": "brown_rust",
+        "appareil": "motorola moto g(6)",
+        "n": 15,
+        "predites_septoria": 1,
+        "taux": 0.067
+      },
+      {
+        "classe_vraie": "healthy",
+        "appareil": "iPhone 7",
+        "n": 38,
+        "predites_septoria": 4,
+        "taux": 0.105
+      },
+      {
+        "classe_vraie": "powdery_mildew",
+        "appareil": "iPhone 7",
+        "n": 29,
+        "predites_septoria": 4,
+        "taux": 0.138
+      },
+      {
+        "classe_vraie": "powdery_mildew",
+        "appareil": "inconnu (JPEG)",
+        "n": 7,
+        "predites_septoria": 4,
+        "taux": 0.571
+      },
+      {
+        "classe_vraie": "powdery_mildew",
+        "appareil": "motorola moto g(6) play",
+        "n": 8,
+        "predites_septoria": 0,
+        "taux": 0.0
+      },
+      {
+        "classe_vraie": "powdery_mildew",
+        "appareil": "samsung SM-G920F",
+        "n": 6,
+        "predites_septoria": 3,
+        "taux": 0.5
+      },
+      {
+        "classe_vraie": "yellow_rust",
+        "appareil": "Nikon D3200",
+        "n": 27,
+        "predites_septoria": 7,
+        "taux": 0.259
+      },
+      {
+        "classe_vraie": "yellow_rust",
+        "appareil": "iPhone 7",
+        "n": 40,
+        "predites_septoria": 0,
+        "taux": 0.0
+      },
+      {
+        "classe_vraie": "yellow_rust",
+        "appareil": "iPhone SE",
+        "n": 2,
+        "predites_septoria": 0,
+        "taux": 0.0
+      },
+      {
+        "classe_vraie": "yellow_rust",
+        "appareil": "samsung SM-G950F",
+        "n": 3,
+        "predites_septoria": 1,
+        "taux": 0.333
+      }
+    ],
+    "yellow_rust_nikon": {
+      "n": 27,
+      "exactitude": 0.704,
+      "taux_predites_septoria": 0.259
+    },
+    "yellow_rust_autres": {
+      "n": 45,
+      "exactitude": 0.244,
+      "taux_predites_septoria": 0.022
+    },
+    "septoria_nikon": {
+      "n": 65,
+      "exactitude": 0.862,
+      "taux_predites_septoria": 0.862
+    },
+    "septoria_autres": {
+      "n": 41,
+      "exactitude": 0.317,
+      "taux_predites_septoria": 0.317
+    },
+    "tests_fisher_nikon_vs_autres": {
+      "yellow_rust:exactitude": {
+        "nikon": "19/27",
+        "autres": "11/45",
+        "p_fisher": 0.00018911206214969852
+      },
+      "yellow_rust:taux_predites_septoria": {
+        "nikon": "7/27",
+        "autres": "1/45",
+        "p_fisher": 0.003524218180019538
+      },
+      "septoria:exactitude": {
+        "nikon": "56/65",
+        "autres": "13/41",
+        "p_fisher": 1.4592544687726877e-08
+      }
+    }
+  },
+  "out/e0_seances60": {
+    "images": 318,
+    "classe_x_appareil": [
+      {
+        "classe": "brown_rust",
+        "appareil": "iPhone 7",
+        "n": 24,
+        "correctes": 10,
+        "exactitude": 0.417
+      },
+      {
+        "classe": "brown_rust",
+        "appareil": "motorola moto g(6)",
+        "n": 16,
+        "correctes": 15,
+        "exactitude": 0.938
+      },
+      {
+        "classe": "healthy",
+        "appareil": "iPhone 7",
+        "n": 43,
+        "correctes": 16,
+        "exactitude": 0.372
+      },
+      {
+        "classe": "healthy",
+        "appareil": "samsung SM-G920F",
+        "n": 2,
+        "correctes": 0,
+        "exactitude": 0.0
+      },
+      {
+        "classe": "powdery_mildew",
+        "appareil": "iPhone 7",
+        "n": 26,
+        "correctes": 21,
+        "exactitude": 0.808
+      },
+      {
+        "classe": "powdery_mildew",
+        "appareil": "inconnu (JPEG)",
+        "n": 4,
+        "correctes": 1,
+        "exactitude": 0.25
+      },
+      {
+        "classe": "powdery_mildew",
+        "appareil": "motorola moto g(6) play",
+        "n": 11,
+        "correctes": 10,
+        "exactitude": 0.909
+      },
+      {
+        "classe": "powdery_mildew",
+        "appareil": "samsung SM-G920F",
+        "n": 14,
+        "correctes": 3,
+        "exactitude": 0.214
+      },
+      {
+        "classe": "septoria",
+        "appareil": "Nikon D3200",
+        "n": 60,
+        "correctes": 57,
+        "exactitude": 0.95
+      },
+      {
+        "classe": "septoria",
+        "appareil": "iPhone 6",
+        "n": 6,
+        "correctes": 3,
+        "exactitude": 0.5
+      },
+      {
+        "classe": "septoria",
+        "appareil": "iPhone 7",
+        "n": 40,
+        "correctes": 27,
+        "exactitude": 0.675
+      },
+      {
+        "classe": "yellow_rust",
+        "appareil": "Nikon D3200",
+        "n": 26,
+        "correctes": 18,
+        "exactitude": 0.692
+      },
+      {
+        "classe": "yellow_rust",
+        "appareil": "iPhone 7",
+        "n": 40,
+        "correctes": 9,
+        "exactitude": 0.225
+      },
+      {
+        "classe": "yellow_rust",
+        "appareil": "iPhone SE",
+        "n": 4,
+        "correctes": 1,
+        "exactitude": 0.25
+      },
+      {
+        "classe": "yellow_rust",
+        "appareil": "samsung SM-G950F",
+        "n": 2,
+        "correctes": 2,
+        "exactitude": 1.0
+      }
+    ],
+    "images_non_septoria_predites_septoria": [
+      {
+        "classe_vraie": "brown_rust",
+        "appareil": "iPhone 7",
+        "n": 24,
+        "predites_septoria": 0,
+        "taux": 0.0
+      },
+      {
+        "classe_vraie": "brown_rust",
+        "appareil": "motorola moto g(6)",
+        "n": 16,
+        "predites_septoria": 0,
+        "taux": 0.0
+      },
+      {
+        "classe_vraie": "healthy",
+        "appareil": "iPhone 7",
+        "n": 43,
+        "predites_septoria": 8,
+        "taux": 0.186
+      },
+      {
+        "classe_vraie": "healthy",
+        "appareil": "samsung SM-G920F",
+        "n": 2,
+        "predites_septoria": 2,
+        "taux": 1.0
+      },
+      {
+        "classe_vraie": "powdery_mildew",
+        "appareil": "iPhone 7",
+        "n": 26,
+        "predites_septoria": 1,
+        "taux": 0.038
+      },
+      {
+        "classe_vraie": "powdery_mildew",
+        "appareil": "inconnu (JPEG)",
+        "n": 4,
+        "predites_septoria": 3,
+        "taux": 0.75
+      },
+      {
+        "classe_vraie": "powdery_mildew",
+        "appareil": "motorola moto g(6) play",
+        "n": 11,
+        "predites_septoria": 0,
+        "taux": 0.0
+      },
+      {
+        "classe_vraie": "powdery_mildew",
+        "appareil": "samsung SM-G920F",
+        "n": 14,
+        "predites_septoria": 6,
+        "taux": 0.429
+      },
+      {
+        "classe_vraie": "yellow_rust",
+        "appareil": "Nikon D3200",
+        "n": 26,
+        "predites_septoria": 8,
+        "taux": 0.308
+      },
+      {
+        "classe_vraie": "yellow_rust",
+        "appareil": "iPhone 7",
+        "n": 40,
+        "predites_septoria": 3,
+        "taux": 0.075
+      },
+      {
+        "classe_vraie": "yellow_rust",
+        "appareil": "iPhone SE",
+        "n": 4,
+        "predites_septoria": 3,
+        "taux": 0.75
+      },
+      {
+        "classe_vraie": "yellow_rust",
+        "appareil": "samsung SM-G950F",
+        "n": 2,
+        "predites_septoria": 0,
+        "taux": 0.0
+      }
+    ],
+    "yellow_rust_nikon": {
+      "n": 26,
+      "exactitude": 0.692,
+      "taux_predites_septoria": 0.308
+    },
+    "yellow_rust_autres": {
+      "n": 46,
+      "exactitude": 0.261,
+      "taux_predites_septoria": 0.13
+    },
+    "septoria_nikon": {
+      "n": 60,
+      "exactitude": 0.95,
+      "taux_predites_septoria": 0.95
+    },
+    "septoria_autres": {
+      "n": 46,
+      "exactitude": 0.652,
+      "taux_predites_septoria": 0.652
+    },
+    "tests_fisher_nikon_vs_autres": {
+      "yellow_rust:exactitude": {
+        "nikon": "18/26",
+        "autres": "12/46",
+        "p_fisher": 0.0005011536955519389
+      },
+      "yellow_rust:taux_predites_septoria": {
+        "nikon": "8/26",
+        "autres": "6/46",
+        "p_fisher": 0.11860764583670229
+      },
+      "septoria:exactitude": {
+        "nikon": "57/60",
+        "autres": "30/46",
+        "p_fisher": 8.778034153055227e-05
+      }
+    }
+  }
+}

@@ -45,7 +45,7 @@ Le Nikon D3200 n'apparaît **que** dans les classes septoriose et rouille jaune,
 2. **Une partition regroupée par séance (seuil 60 s)** est produite dans `out/long2023_seances60/`. Aucune séance n'y est coupée (contrôle indépendant : 0 séance coupée, 0 fuite), et les 999 images sont conservées. Effectifs train / val / test : 681 / 161 / 157.
 3. **Pour comparer E0, E1 et E2 (H1) équitablement, tous les modèles doivent être entraînés sur la même partition.** L'équipe propose d'entraîner E1 et E2 sur la partition par séance. **E0 a déjà été réentraîné sur cette partition** (`out/e0_seances60`, section 6) et constitue la référence de comparaison correspondante.
 4. **Le seuil de 60 s est un compromis.** À 5 s, il ne capte que les rafales. Au-delà de 300 s, les séances deviennent des journées entières (jusqu'à 71 images) et la stratification devient difficile. Le tableau de sensibilité ci-dessus sera joint au rapport.
-5. **Biais d'appareil :** il faut rapporter les performances **par appareil** dès que les prédictions par image sont disponibles (`predictions_*.csv`), et le citer comme limite.
+5. **Biais d'appareil :** il faut rapporter les performances **par appareil** (fait, section 7) et le citer comme limite.
 6. **La limite reste écrite dans le rapport :** une séance n'est pas une plante. Même regroupées par séance, deux photos d'une même plante prises à plus d'une minute d'intervalle peuvent encore se trouver dans deux partitions.
 
 ## 6. Mesure empirique : E0 réentraîné sur la partition par séance
@@ -66,7 +66,44 @@ F1 de test par classe (BR, H, PM, S, YR) : partition E0 : 0,54 ; 0,27 ; 0,33 ; 0
 
 **Conséquence pour la décision :** la partition par séance reste **recommandée par prudence méthodologique**, puisqu'elle supprime un risque mesuré sans coûter de données. Ce n'est pas une correction d'un biais démontré. Pour trancher, il faudrait plusieurs graines par partition (par exemple 5), puis comparer les moyennes et les écarts.
 
-## 7. Validation
+## 7. Performances par appareil photo (biais d'appareil)
+
+**Script :** `analyse_par_appareil.py` (sorties `out/r4/par_appareil.json` et `.csv`). Il utilise les prédictions par image de **validation et de test réunies** (images jamais vues à l'entraînement), auxquelles il associe l'appareil lu dans les métadonnées. Aucun réentraînement.
+
+### Exactitude par classe et par appareil (E0, partition E0, 306 images)
+
+| Classe | Appareil | n | Exactitude |
+|---|---|---|---|
+| septoria | **Nikon D3200** | 65 | **0,86** |
+| septoria | iPhone 7 | 33 | 0,30 |
+| septoria | iPhone 6 | 8 | 0,38 |
+| yellow_rust | **Nikon D3200** | 27 | **0,70** |
+| yellow_rust | iPhone 7 | 40 | 0,23 |
+| brown_rust | Motorola moto g(6) | 15 | 0,80 |
+| brown_rust | iPhone 7 | 25 | 0,72 |
+| powdery_mildew | Motorola moto g(6) play | 8 | 0,88 |
+| powdery_mildew | iPhone 7 | 29 | 0,21 |
+| healthy | iPhone 7 | 38 | 0,32 |
+
+### Tests ciblés : Nikon contre autres appareils, à classe vraie fixée (test exact de Fisher, bilatéral)
+
+| Comparaison | Partition E0 | p | Partition par séance | p |
+|---|---|---|---|---|
+| Exactitude, rouille jaune | Nikon 19/27 contre autres 11/45 | **0,0002** | Nikon 18/26 contre autres 12/46 | **0,0005** |
+| Rouilles jaunes **prédites septoriose** | Nikon **7/27** contre autres **1/45** | **0,004** | Nikon 8/26 contre autres 6/46 | 0,12 |
+| Exactitude, septoriose | Nikon 56/65 contre autres 13/41 | **< 0,0001** | Nikon 57/60 contre autres 30/46 | **0,0001** |
+
+### Lecture
+
+1. **La performance dépend fortement de l'appareil**, et cet écart est statistiquement net sur les deux partitions. Pour une même maladie, le modèle reconnaît bien mieux les photos du Nikon D3200 que celles de l'iPhone 7. En moyenne, les photos iPhone 7 sont mal classées dans presque toutes les classes.
+2. **Signal compatible avec un raccourci « Nikon → septoriose ».** Sur la partition E0, 26 % des rouilles jaunes prises au Nikon sont prédites septoriose, contre 2 % pour les autres appareils (p = 0,004). Le Nikon n'apparaît que dans ces deux classes, et 70 % de ses images sont des septorioses. Sur la partition par séance, la tendance existe toujours (31 % contre 13 %) mais n'est plus significative (p = 0,12).
+3. **Ce n'est pas une preuve que le modèle « regarde l'appareil ».** L'appareil est **confondu** avec d'autres facteurs : le lieu, la date, le stade de la maladie, le cadrage, la distance et la qualité optique. Les photos Nikon sont peut-être simplement plus nettes, ou montrent des symptômes plus marqués. Ces données ne permettent pas de séparer ces causes.
+4. **Conséquences pratiques :**
+   - le macro-F1 global masque des écarts importants : il faut rapporter les scores **par appareil** à côté des scores globaux pour E1 et E2 ;
+   - pour séparer l'appareil de la maladie, on peut tester la robustesse (H2) avec des perturbations de netteté, de couleur et de compression, regarder les cartes Grad-CAM sur les erreurs Nikon, ou faire un test croisé où l'on entraîne sans les images d'un appareil et l'on évalue sur cet appareil ;
+   - le test externe sur Getachew (appareil Canon, absent de Long) mesurera directement la généralisation à un appareil inconnu.
+
+## 8. Validation
 
 | | Nom | Date | Décision (acceptée / modifiée) |
 |---|---|---|---|

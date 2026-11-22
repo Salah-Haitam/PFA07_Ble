@@ -97,6 +97,8 @@ def main():
                  "--out", f"{a.out}/e0", "--seed", a.seed], "E0 : entrainement")
             run([py, "export_tflite.py", "--root", f"{a.data}/long2023", "--splits", f"{a.out}/long2023",
                  "--out", f"{a.out}/e0"], "E0 : export LiteRT et parite")
+            run([py, "analyse_par_appareil.py", "--runs", f"{a.out}/e0", "--appareils", f"{a.out}/r4/seances_long2023.csv",
+                 "--out", f"{a.out}/r4"], "R4 : performances par appareil photo")
             for t in ("1", "4"):
                 run([py, "benchmark_pc.py", "--model", f"{a.out}/e0/cnn_e0_float32.tflite", "--threads", t],
                     f"E0 : benchmark PC {t} thread(s)")

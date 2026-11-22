@@ -1,0 +1,30 @@
+run,classe,appareil,n,correctes,exactitude
+out/e0,brown_rust,iPhone 7,25,18,0.72
+out/e0,brown_rust,motorola moto g(6),15,12,0.8
+out/e0,healthy,iPhone 7,38,12,0.316
+out/e0,powdery_mildew,iPhone 7,29,6,0.207
+out/e0,powdery_mildew,inconnu (JPEG),7,1,0.143
+out/e0,powdery_mildew,motorola moto g(6) play,8,7,0.875
+out/e0,powdery_mildew,samsung SM-G920F,6,2,0.333
+out/e0,septoria,Nikon D3200,65,56,0.862
+out/e0,septoria,iPhone 6,8,3,0.375
+out/e0,septoria,iPhone 7,33,10,0.303
+out/e0,yellow_rust,Nikon D3200,27,19,0.704
+out/e0,yellow_rust,iPhone 7,40,9,0.225
+out/e0,yellow_rust,iPhone SE,2,0,0.0
+out/e0,yellow_rust,samsung SM-G950F,3,2,0.667
+out/e0_seances60,brown_rust,iPhone 7,24,10,0.417
+out/e0_seances60,brown_rust,motorola moto g(6),16,15,0.938
+out/e0_seances60,healthy,iPhone 7,43,16,0.372
+out/e0_seances60,healthy,samsung SM-G920F,2,0,0.0
+out/e0_seances60,powdery_mildew,iPhone 7,26,21,0.808
+out/e0_seances60,powdery_mildew,inconnu (JPEG),4,1,0.25
+out/e0_seances60,powdery_mildew,motorola moto g(6) play,11,10,0.909
+out/e0_seances60,powdery_mildew,samsung SM-G920F,14,3,0.214
+out/e0_seances60,septoria,Nikon D3200,60,57,0.95
+out/e0_seances60,septoria,iPhone 6,6,3,0.5
+out/e0_seances60,septoria,iPhone 7,40,27,0.675
+out/e0_seances60,yellow_rust,Nikon D3200,26,18,0.692
+out/e0_seances60,yellow_rust,iPhone 7,40,9,0.225
+out/e0_seances60,yellow_rust,iPhone SE,4,1,0.25
+out/e0_seances60,yellow_rust,samsung SM-G950F,2,2,1.0
