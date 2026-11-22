@@ -1,0 +1,79 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795360239.089107       9 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795360240.766456       9 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+train 681  val 161  test 157  | seed 42  bn_momentum 0.9  monitor val_loss
+Model: "cnn_e0"
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┓
+┃ Layer (type)                    ┃ Output Shape           ┃       Param # ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━┩
+│ conv2d (Conv2D)                 │ (None, 224, 224, 32)   │           896 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ batch_normalization             │ (None, 224, 224, 32)   │           128 │
+│ (BatchNormalization)            │                        │               │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ max_pooling2d (MaxPooling2D)    │ (None, 112, 112, 32)   │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ conv2d_1 (Conv2D)               │ (None, 112, 112, 64)   │        18,496 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ batch_normalization_1           │ (None, 112, 112, 64)   │           256 │
+│ (BatchNormalization)            │                        │               │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ max_pooling2d_1 (MaxPooling2D)  │ (None, 56, 56, 64)     │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ conv2d_2 (Conv2D)               │ (None, 56, 56, 128)    │        73,856 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ batch_normalization_2           │ (None, 56, 56, 128)    │           512 │
+│ (BatchNormalization)            │                        │               │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ max_pooling2d_2 (MaxPooling2D)  │ (None, 28, 28, 128)    │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ conv2d_3 (Conv2D)               │ (None, 28, 28, 128)    │       147,584 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ batch_normalization_3           │ (None, 28, 28, 128)    │           512 │
+│ (BatchNormalization)            │                        │               │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ global_average_pooling2d        │ (None, 128)            │             0 │
+│ (GlobalAveragePooling2D)        │                        │               │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dropout (Dropout)               │ (None, 128)            │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dense (Dense)                   │ (None, 128)            │        16,512 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dropout_1 (Dropout)             │ (None, 128)            │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dense_1 (Dense)                 │ (None, 5)              │           645 │
+└─────────────────────────────────┴────────────────────────┴───────────────┘
+ Total params: 259,397 (1013.27 KB)
+ Trainable params: 258,693 (1010.52 KB)
+ Non-trainable params: 704 (2.75 KB)
+/usr/local/lib/python3.11/site-packages/keras/src/trainers/epoch_iterator.py:74: UserWarning: `shuffle=True` was passed, but will be ignored since the data `x` was provided as a tf.data.Dataset. The Dataset is expected to already be shuffled (via `.shuffle(buffer_size)`).
+  self.data_adapter = data_adapters.get_data_adapter(
+Epoch 1/30
+22/22 - 19s - 864ms/step - acc: 0.4347 - loss: 1.3831 - val_acc: 0.2236 - val_loss: 3.8297 - val_macro_f1: 0.0731
+Epoch 2/30
+22/22 - 18s - 796ms/step - acc: 0.4772 - loss: 1.2621 - val_acc: 0.2671 - val_loss: 1.8750 - val_macro_f1: 0.1844
+Epoch 3/30
+22/22 - 17s - 795ms/step - acc: 0.5081 - loss: 1.2136 - val_acc: 0.4596 - val_loss: 1.2627 - val_macro_f1: 0.4341
+Epoch 4/30
+22/22 - 18s - 817ms/step - acc: 0.5140 - loss: 1.1893 - val_acc: 0.5901 - val_loss: 1.1369 - val_macro_f1: 0.5518
+Epoch 5/30
+22/22 - 18s - 810ms/step - acc: 0.5565 - loss: 1.1459 - val_acc: 0.6025 - val_loss: 1.0703 - val_macro_f1: 0.5762
+Epoch 6/30
+22/22 - 18s - 837ms/step - acc: 0.5639 - loss: 1.1088 - val_acc: 0.4969 - val_loss: 1.6624 - val_macro_f1: 0.2953
+Epoch 7/30
+22/22 - 18s - 796ms/step - acc: 0.5786 - loss: 1.0960 - val_acc: 0.4783 - val_loss: 1.1813 - val_macro_f1: 0.4566
+Epoch 8/30
+22/22 - 17s - 771ms/step - acc: 0.5903 - loss: 1.0529 - val_acc: 0.5342 - val_loss: 1.1420 - val_macro_f1: 0.4360
+Epoch 9/30
+22/22 - 17s - 762ms/step - acc: 0.6270 - loss: 1.0313 - val_acc: 0.5155 - val_loss: 1.1497 - val_macro_f1: 0.4589
+Epoch 10/30
+22/22 - 17s - 772ms/step - acc: 0.6226 - loss: 1.0031 - val_acc: 0.5031 - val_loss: 1.7318 - val_macro_f1: 0.3128
+Epoch 11/30
+22/22 - 17s - 760ms/step - acc: 0.6270 - loss: 0.9649 - val_acc: 0.5528 - val_loss: 1.0832 - val_macro_f1: 0.4690
+epoque retenue 5 sur 11 (val_loss)
+macro-F1 validation 0.5762138680033416
+macro-F1 test 0.5668299618057597
+macro-F1 test restreint aux 3 classes communes (R6, strict) 0.5918003565062389
+sha256 modele 482a1bdbb3887e71354a0941c862eb01b62e4c6fcc326e3e36ba2d4d3e16a140
+sha256 poids  c71509a8d4ce31e6e2ca3f856bc50c4e05c3ff5c0d2b156ed5f6c3daf728b299
