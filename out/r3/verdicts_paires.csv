@@ -1,0 +1,13 @@
+n,ecart_s,appareil,image_a,classe_a,partition_a,image_b,classe_b,partition_b,proposition (vignettes reduites),verdict equipe (meme feuille / meme plante / plante differente / incertain),membre,date
+1,60.4,Apple iPhone 7,septoria/Septoria6961.png,septoria,train,septoria/Septoria6945.png,septoria,val,"plante differente probable, meme parcelle et meme lumiere",,,
+2,60.4,Apple iPhone 7,yellow_rust/YellowRust227.png,yellow_rust,train,yellow_rust/YellowRust240.png,yellow_rust,test,"plante differente probable, meme parcelle et meme lumiere",,,
+3,60.6,Apple iPhone SE,yellow_rust/YellowRust3518.png,yellow_rust,val,yellow_rust/YellowRust3523.png,yellow_rust,train,"plante differente probable, meme parcelle et meme lumiere",,,
+4,60.7,Apple iPhone 7,healthy/Healthy1280.png,healthy,train,healthy/Healthy1298.png,healthy,val,"plante differente probable, meme parcelle et meme lumiere",,,
+5,61.2,NIKON CORPORATION NIKON D3200,septoria/Septoria2681.png,septoria,train,septoria/Septoria2694.png,septoria,val,"plante differente probable, meme parcelle et meme lumiere",,,
+6,61.6,Apple iPhone 7,brown_rust/BrownRust921.png,brown_rust,test,brown_rust/BrownRust932.png,brown_rust,train,"plante differente probable, meme parcelle et meme lumiere",,,
+7,61.6,NIKON CORPORATION NIKON D3200,septoria/Septoria4969.png,septoria,train,septoria/Septoria4981.png,septoria,test,"plante differente probable, meme parcelle et meme lumiere",,,
+8,62.0,samsung SM-G920F,powdery_mildew/Mildew70.png,powdery_mildew,train,powdery_mildew/Mildew81.png,powdery_mildew,val,"plante differente probable, meme parcelle et meme lumiere",,,
+9,62.0,,powdery_mildew/Mildew2815.jpeg,powdery_mildew,test,powdery_mildew/Mildew2838.jpeg,powdery_mildew,train,"plante differente probable, meme parcelle et meme lumiere",,,
+10,62.0,Apple iPhone SE,yellow_rust/YellowRust3516.png,yellow_rust,test,yellow_rust/YellowRust3518.png,yellow_rust,val,"plante differente probable, meme parcelle et meme lumiere",,,
+11,62.1,Apple iPhone 7,powdery_mildew/Mildew1504.png,powdery_mildew,test,powdery_mildew/Mildew1531.png,powdery_mildew,train,"plante differente probable, meme parcelle et meme lumiere",,,
+12,62.2,Apple iPhone 7,healthy/Healthy2012.png,healthy,train,healthy/Healthy2030.png,healthy,val,"plante differente probable, meme parcelle et meme lumiere",,,
