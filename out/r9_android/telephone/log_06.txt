@@ -1,0 +1,27 @@
+INFO: STARTING!
+INFO: Log parameter values verbosely: [0]
+INFO: Min num runs: [1]
+INFO: Num threads: [4]
+INFO: Min warmup runs: [1]
+INFO: Graph: [modele_float32.tflite]
+INFO: Signature to run: []
+INFO: Input layers: [serving_default_image_0_255:0]
+INFO: Input shapes: [1,224,224,3]
+INFO: Input value files: [serving_default_image_0_255::0:entrees/entree_06.bin]
+INFO: File path to export outputs layer to: [sortie_06.bin]
+INFO: #threads used for CPU inference: [4]
+INFO: Loaded model modele_float32.tflite
+INFO: Initialized TensorFlow Lite runtime.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+VERBOSE: Replacing 120 out of 120 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 1 partitions for subgraph 0.
+INFO: The input model file size (MB): 11.9382
+INFO: Initialized session in 21.888ms.
+INFO: Running benchmark for at least 1 iterations and at least 0.5 seconds but terminate if exceeding 150 seconds.
+INFO: count=40 first=23551 curr=12020 min=11749 max=23551 avg=12431.1 std=1852 p5=11781 median=12076 p95=15095
+
+INFO: Running benchmark for at least 1 iterations and at least 1 seconds but terminate if exceeding 150 seconds.
+INFO: count=84 first=11836 curr=11782 min=11681 max=12288 avg=11918.2 std=129 p5=11710 median=11940 p95=12119
+
+INFO: Inference timings in us: Init: 21888, First inference: 23551, Warmup (avg): 12431.1, Inference (avg): 11918.2
+INFO: Note: as the benchmark tool itself affects memory footprint, the following is only APPROXIMATE to the actual memory footprint of the model at runtime. Take the information at your discretion.
+INFO: Memory footprint delta from the start of the tool (MB): init=30.2734 overall=31.5625

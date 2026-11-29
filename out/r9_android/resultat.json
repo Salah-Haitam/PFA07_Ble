@@ -1,0 +1,194 @@
+{
+  "appareil": "Samsung Galaxy A52 (SM-A525F), Android 14, Snapdragon 720G",
+  "modele": "out/s5s6/e1_mobilenetv3/seed_42/degel/modele_float32.tflite",
+  "sha256_modele": "cfe6d4f82ffd691575040d71a94fbebc07429a16c4bf1035bcee197f772213b8",
+  "images_comparees": 10,
+  "accord_classes_telephone_vs_pc": "10/10",
+  "ecart_max_logits_vs_litert_pc": 1.9415649413545566e-05,
+  "ecart_max_logits_vs_keras": 1.7180664062088624e-05,
+  "latence": {
+    "4_threads": {
+      "mesures": 100,
+      "min_ms": 11.738,
+      "max_ms": 13.516,
+      "moyenne_ms": 12.5959,
+      "ecart_type_ms": 0.498,
+      "mediane_ms": 12.612,
+      "p95_ms": 13.383,
+      "memoire_pic_mo": 37.6641
+    },
+    "1_thread": {
+      "mesures": 100,
+      "min_ms": 25.168,
+      "max_ms": 26.237,
+      "moyenne_ms": 25.561400000000003,
+      "ecart_type_ms": 0.235,
+      "mediane_ms": 25.555,
+      "p95_ms": 26.032,
+      "memoire_pic_mo": 37.6211
+    }
+  },
+  "images": [
+    {
+      "fichier": "entree_00.bin",
+      "classe_vraie": "brown_rust",
+      "classe_pc": "brown_rust",
+      "classe_telephone": "brown_rust",
+      "accord": true,
+      "ecart_max_logits_vs_pc": 8.521362304669822e-06,
+      "ecart_max_logits_vs_keras": 5.521362304694577e-06,
+      "logits_telephone": [
+        2.13885,
+        -6.757297,
+        -5.115336,
+        -3.127913,
+        -0.250265
+      ]
+    },
+    {
+      "fichier": "entree_01.bin",
+      "classe_vraie": "brown_rust",
+      "classe_pc": "yellow_rust",
+      "classe_telephone": "yellow_rust",
+      "accord": true,
+      "ecart_max_logits_vs_pc": 8.240417480820383e-06,
+      "ecart_max_logits_vs_keras": 1.4759582519729975e-05,
+      "logits_telephone": [
+        0.647416,
+        -10.605479,
+        -3.421192,
+        -2.78998,
+        1.140033
+      ]
+    },
+    {
+      "fichier": "entree_02.bin",
+      "classe_vraie": "healthy",
+      "classe_pc": "healthy",
+      "classe_telephone": "healthy",
+      "accord": true,
+      "ecart_max_logits_vs_pc": 3.980163573835682e-06,
+      "ecart_max_logits_vs_keras": 3.827697753866488e-06,
+      "logits_telephone": [
+        -1.788584,
+        3.508956,
+        -6.020175,
+        -1.946397,
+        -3.833892
+      ]
+    },
+    {
+      "fichier": "entree_03.bin",
+      "classe_vraie": "healthy",
+      "classe_pc": "healthy",
+      "classe_telephone": "healthy",
+      "accord": true,
+      "ecart_max_logits_vs_pc": 5.842651367160556e-06,
+      "ecart_max_logits_vs_keras": 1.4333831787283202e-05,
+      "logits_telephone": [
+        -8.417967,
+        2.629537,
+        -0.165834,
+        -4.219868,
+        -6.504073
+      ]
+    },
+    {
+      "fichier": "entree_04.bin",
+      "classe_vraie": "powdery_mildew",
+      "classe_pc": "powdery_mildew",
+      "classe_telephone": "powdery_mildew",
+      "accord": true,
+      "ecart_max_logits_vs_pc": 8.775711059616498e-06,
+      "ecart_max_logits_vs_keras": 1.414315795855714e-05,
+      "logits_telephone": [
+        -11.884195,
+        -3.411366,
+        5.245906,
+        -1.316807,
+        -5.014712
+      ]
+    },
+    {
+      "fichier": "entree_05.bin",
+      "classe_vraie": "powdery_mildew",
+      "classe_pc": "powdery_mildew",
+      "classe_telephone": "powdery_mildew",
+      "accord": true,
+      "ecart_max_logits_vs_pc": 1.9415649413545566e-05,
+      "ecart_max_logits_vs_keras": 1.253430175740533e-05,
+      "logits_telephone": [
+        -8.904715,
+        -6.511442,
+        3.168353,
+        -0.983566,
+        -4.73068
+      ]
+    },
+    {
+      "fichier": "entree_06.bin",
+      "classe_vraie": "septoria",
+      "classe_pc": "septoria",
+      "classe_telephone": "septoria",
+      "accord": true,
+      "ecart_max_logits_vs_pc": 1.494445800709343e-05,
+      "ecart_max_logits_vs_keras": 1.236282348671125e-05,
+      "logits_telephone": [
+        -8.447115,
+        -4.135723,
+        -4.940494,
+        3.544027,
+        -2.283245
+      ]
+    },
+    {
+      "fichier": "entree_07.bin",
+      "classe_vraie": "septoria",
+      "classe_pc": "septoria",
+      "classe_telephone": "septoria",
+      "accord": true,
+      "ecart_max_logits_vs_pc": 9.377319335257539e-06,
+      "ecart_max_logits_vs_keras": 7.576660156161097e-06,
+      "logits_telephone": [
+        -2.213266,
+        -11.220327,
+        -6.836021,
+        2.407353,
+        2.123458
+      ]
+    },
+    {
+      "fichier": "entree_08.bin",
+      "classe_vraie": "yellow_rust",
+      "classe_pc": "yellow_rust",
+      "classe_telephone": "yellow_rust",
+      "accord": true,
+      "ecart_max_logits_vs_pc": 1.210557556152736e-05,
+      "ecart_max_logits_vs_keras": 1.2638519287122563e-05,
+      "logits_telephone": [
+        -1.214577,
+        -3.885471,
+        -1.029585,
+        -6.28892,
+        -0.457661
+      ]
+    },
+    {
+      "fichier": "entree_09.bin",
+      "classe_vraie": "yellow_rust",
+      "classe_pc": "powdery_mildew",
+      "classe_telephone": "powdery_mildew",
+      "accord": true,
+      "ecart_max_logits_vs_pc": 9.072875975846273e-06,
+      "ecart_max_logits_vs_keras": 1.7180664062088624e-05,
+      "logits_telephone": [
+        -9.622034,
+        -4.649185,
+        0.933073,
+        -5.543924,
+        -0.917173
+      ]
+    }
+  ],
+  "limite": "tenseurs d'entree prepares sur PC : la chaine moteur est validee, pas encore le pretraitement d'une application Android"
+}

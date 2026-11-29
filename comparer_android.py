@@ -21,9 +21,9 @@ def latence(txt):
     if m:
         c, mn, mx, av, sd = m[-1]
         r.update({"mesures": int(c), "min_ms": float(mn) / 1000, "max_ms": float(mx) / 1000, "moyenne_ms": float(av) / 1000, "ecart_type_ms": float(sd) / 1000})
-    for cle, motif in (("p50_ms", r"p50[=: ]+([\d.]+)"), ("p95_ms", r"p95[=: ]+([\d.]+)")):
-        mm = re.search(motif, s)
-        if mm: r[cle] = float(mm.group(1)) / 1000
+    for cle, motif in (("mediane_ms", r"median=([\d.]+)"), ("p95_ms", r"p95=([\d.]+)")):
+        mm = re.findall(motif, s)
+        if mm: r[cle] = float(mm[-1]) / 1000   # derniere ligne = les 100 mesures (la premiere = prechauffage)
     mm = re.search(r"[Pp]eak memory footprint \(MB\)[^\n]*?overall=([\d.]+)", s) or re.search(r"[Oo]verall peak memory[^\d]*([\d.]+)", s)
     if mm: r["memoire_pic_mo"] = float(mm.group(1))
     return r or {"brut": s[-600:]}
