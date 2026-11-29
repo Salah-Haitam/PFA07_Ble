@@ -1,0 +1,287 @@
+{
+  "modele": "out/s5s6/e1_mobilenetv3/seed_42/degel/modele_float32.tflite",
+  "sha256_modele": "cfe6d4f82ffd691575040d71a94fbebc07429a16c4bf1035bcee197f772213b8",
+  "entree": {
+    "forme": [
+      1,
+      224,
+      224,
+      3
+    ],
+    "type": "float32",
+    "nom": "serving_default_image_0_255:0",
+    "normalisation": "brut",
+    "ordre": "RGB, NHWC, float32 little-endian"
+  },
+  "sortie": {
+    "forme": [
+      1,
+      5
+    ],
+    "nom": "StatefulPartitionedCall_1:0"
+  },
+  "jeu": "validation (le test interne n'est pas utilise)",
+  "graine": 42,
+  "images": [
+    {
+      "fichier": "entree_00.bin",
+      "id": "img000036",
+      "path": "brown_rust/BrownRust1663.png",
+      "classe_vraie": "brown_rust",
+      "sha256_entree": "cc09c0e5d8de396ba54d727ec427c5448acd7c303263c424080cec1a9feb8cfe",
+      "min_max_entree": [
+        0.7060546875,
+        255.0
+      ],
+      "logits_litert_pc": [
+        2.138851,
+        -6.757293,
+        -5.115339,
+        -3.127904,
+        -0.250264
+      ],
+      "classe_litert_pc": "brown_rust",
+      "logits_keras": [
+        2.138851,
+        -6.7573,
+        -5.115335,
+        -3.127907,
+        -0.250263
+      ]
+    },
+    {
+      "fichier": "entree_01.bin",
+      "id": "img000008",
+      "path": "brown_rust/BrownRust1206.png",
+      "classe_vraie": "brown_rust",
+      "sha256_entree": "2115a0710e619660078e90ceac006e401bfffcae256054dc1f9082a7ef9982a5",
+      "min_max_entree": [
+        0.453125,
+        255.0
+      ],
+      "logits_litert_pc": [
+        0.647418,
+        -10.605471,
+        -3.42119,
+        -2.789983,
+        1.140031
+      ],
+      "classe_litert_pc": "yellow_rust",
+      "logits_keras": [
+        0.647423,
+        -10.605494,
+        -3.421196,
+        -2.789977,
+        1.140036
+      ]
+    },
+    {
+      "fichier": "entree_02.bin",
+      "id": "img000161",
+      "path": "healthy/Healthy1481.png",
+      "classe_vraie": "healthy",
+      "sha256_entree": "10ca0cd940834a658517a9c0a6ac6687599d7c9cef23ab733d6c623ce1441cbe",
+      "min_max_entree": [
+        8.859375,
+        255.0
+      ],
+      "logits_litert_pc": [
+        -1.788586,
+        3.508956,
+        -6.020171,
+        -1.946396,
+        -3.833894
+      ],
+      "classe_litert_pc": "healthy",
+      "logits_keras": [
+        -1.788584,
+        3.508959,
+        -6.020175,
+        -1.946393,
+        -3.83389
+      ]
+    },
+    {
+      "fichier": "entree_03.bin",
+      "id": "img000160",
+      "path": "healthy/Healthy1475.png",
+      "classe_vraie": "healthy",
+      "sha256_entree": "add24bbb1ee354517a1b1ca7638210e0d1c51e842ff17b0ad8c7cf373e661833",
+      "min_max_entree": [
+        0.3369140625,
+        255.0
+      ],
+      "logits_litert_pc": [
+        -8.417961,
+        2.629538,
+        -0.165835,
+        -4.219868,
+        -6.504077
+      ],
+      "classe_litert_pc": "healthy",
+      "logits_keras": [
+        -8.417954,
+        2.62954,
+        -0.165843,
+        -4.219858,
+        -6.504087
+      ]
+    },
+    {
+      "fichier": "entree_04.bin",
+      "id": "img000319",
+      "path": "powdery_mildew/Mildew1962.png",
+      "classe_vraie": "powdery_mildew",
+      "sha256_entree": "4fd884e22721034bf39aa7384079727f8dab202c3fa82eb0a77962a8fc371f32",
+      "min_max_entree": [
+        0.08864402770996094,
+        255.0
+      ],
+      "logits_litert_pc": [
+        -11.884192,
+        -3.411375,
+        5.245911,
+        -1.316803,
+        -5.014712
+      ],
+      "classe_litert_pc": "powdery_mildew",
+      "logits_keras": [
+        -11.884189,
+        -3.411376,
+        5.245904,
+        -1.316795,
+        -5.014726
+      ]
+    },
+    {
+      "fichier": "entree_05.bin",
+      "id": "img000307",
+      "path": "powdery_mildew/Mildew181.png",
+      "classe_vraie": "powdery_mildew",
+      "sha256_entree": "903ee1c775e672d250d2a766e01625c5cc851bf0053a257db1a7d5dc571a61dc",
+      "min_max_entree": [
+        0.6690739393234253,
+        255.0
+      ],
+      "logits_litert_pc": [
+        -8.904734,
+        -6.51145,
+        3.168357,
+        -0.983571,
+        -4.730686
+      ],
+      "classe_litert_pc": "powdery_mildew",
+      "logits_keras": [
+        -8.904715,
+        -6.51145,
+        3.168354,
+        -0.983571,
+        -4.730693
+      ]
+    },
+    {
+      "fichier": "entree_06.bin",
+      "id": "img000742",
+      "path": "septoria/Septoria6881.png",
+      "classe_vraie": "septoria",
+      "sha256_entree": "8a85a0840b80f5010049f3e35477a93570689b24dd6f7bf60386070c19f7455d",
+      "min_max_entree": [
+        5.401165008544922,
+        255.0
+      ],
+      "logits_litert_pc": [
+        -8.4471,
+        -4.135728,
+        -4.940493,
+        3.544022,
+        -2.283246
+      ],
+      "classe_litert_pc": "septoria",
+      "logits_keras": [
+        -8.447107,
+        -4.135735,
+        -4.940502,
+        3.544029,
+        -2.283253
+      ]
+    },
+    {
+      "fichier": "entree_07.bin",
+      "id": "img000515",
+      "path": "septoria/Septoria2700.png",
+      "classe_vraie": "septoria",
+      "sha256_entree": "59a8cf0bce3ec0a632fe0ad338eac7e5043a2dfdb2b24fc104a43ecdb261dc74",
+      "min_max_entree": [
+        1.4158134460449219,
+        224.20372009277344
+      ],
+      "logits_litert_pc": [
+        -2.213273,
+        -11.220318,
+        -6.836025,
+        2.407349,
+        2.123458
+      ],
+      "classe_litert_pc": "septoria",
+      "logits_keras": [
+        -2.213261,
+        -11.220327,
+        -6.836029,
+        2.407351,
+        2.123461
+      ]
+    },
+    {
+      "fichier": "entree_08.bin",
+      "id": "img000996",
+      "path": "yellow_rust/YellowRust957.png",
+      "classe_vraie": "yellow_rust",
+      "sha256_entree": "b04a2a5e6c9ed0b01648ba4e6a5b6d46f10cb3cc74e84e3a77bcb60810b102ff",
+      "min_max_entree": [
+        2.947986602783203,
+        255.0
+      ],
+      "logits_litert_pc": [
+        -1.214582,
+        -3.885459,
+        -1.02959,
+        -6.288908,
+        -0.457653
+      ],
+      "classe_litert_pc": "yellow_rust",
+      "logits_keras": [
+        -1.214575,
+        -3.885462,
+        -1.029598,
+        -6.288919,
+        -0.457665
+      ]
+    },
+    {
+      "fichier": "entree_09.bin",
+      "id": "img000801",
+      "path": "yellow_rust/YellowRust173.png",
+      "classe_vraie": "yellow_rust",
+      "sha256_entree": "1858fad6a89b9c12e7a4f3ee18f92c149a3ab453ff75a56a2f8e63886a2957e2",
+      "min_max_entree": [
+        0.0,
+        255.0
+      ],
+      "logits_litert_pc": [
+        -9.622025,
+        -4.649186,
+        0.933072,
+        -5.543916,
+        -0.917177
+      ],
+      "classe_litert_pc": "powdery_mildew",
+      "logits_keras": [
+        -9.622032,
+        -4.649168,
+        0.933077,
+        -5.543931,
+        -0.917178
+      ]
+    }
+  ]
+}

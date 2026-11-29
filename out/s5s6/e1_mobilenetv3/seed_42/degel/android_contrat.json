@@ -1,0 +1,21 @@
+{
+  "taille_entree": [
+    224,
+    224,
+    3
+  ],
+  "dtype": "float32",
+  "ordre_canaux": "RGB",
+  "normalisation": "AUCUNE : pixels bruts [0, 255] en float32, NHWC (la normalisation est integree au modele)",
+  "classes_ordre_fixe": [
+    "brown_rust",
+    "healthy",
+    "powdery_mildew",
+    "septoria",
+    "yellow_rust"
+  ],
+  "fichier_modele": "modele_float32.tflite",
+  "sha256_modele": "cfe6d4f82ffd691575040d71a94fbebc07429a16c4bf1035bcee197f772213b8",
+  "sortie_type": "5 logits (pas softmax) ; appliquer softmax cote Android pour afficher un pourcentage",
+  "redimensionnement": "tf.image.resize bilineaire sans antialias, image entiere en 224x224, pas de recadrage ni de letterbox"
+}

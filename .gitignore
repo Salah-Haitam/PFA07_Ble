@@ -20,3 +20,6 @@ out/s5s6/**/*.keras
 
 # fichiers de verrouillage de Word
 ~$*
+
+# outil binaire Google (benchmark_model Android), telecharge, non versionne
+.outils_android/
