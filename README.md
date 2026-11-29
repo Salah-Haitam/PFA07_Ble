@@ -15,6 +15,8 @@ projet/
 ├── manifest_externe.py           manifeste final du corpus externe Getachew (405 images)
 ├── analyse_independance.py       R4 : séances photo (métadonnées XMP) et risque de fuite
 ├── analyse_par_appareil.py       R4 : performances par appareil photo (biais d'appareil, tests de Fisher)
+├── sensibilite_seances.py        R3 (S7) : sensibilité du seuil de séance, paires limites à inspecter
+├── incertitude_par_seance.py     R4 (S7) : écarts par graine, bootstrap par séance
 ├── inspection_visuelle.py        R5 : planches d'inspection Long / Getachew et doublons
 ├── train_cnn_e0.py               E0 : CNN de référence (graine effective, sorties complètes)
 ├── export_tflite.py              export LiteRT float32, parité Keras / TFLite, contrat Android
@@ -101,7 +103,7 @@ python benchmark_pc.py --model out/e0/cnn_e0_float32.tflite --threads 4
 - **Contrôle BatchNorm :** avec momentum 0,99, toutes les images de validation sont prédites yellow_rust (macro-F1 0,076), contre 0,449 avec 0,9, à mélange et graine identiques. La cause est démontrée.
 - L'E0 reproductible sert de **référence de comparaison pour E1 et E2**. Détails dans `docs/methodes_E0.md`.
 
-**R4 :** 46 % des images de validation et de test de la partition E0 ont une « sœur » de la même séance photo dans le train. **E0 réentraîné sur la partition par séance** (`out/e0_seances60`), où aucune séance n'est coupée, obtient un macro-F1 de **0,576 en validation** et **0,567 en test**. Le risque de fuite ne se traduit donc pas par des scores gonflés sur cette exécution, qui reste unique (voir `docs/decision_R4_independance.md`, section 6).
+**R4 :** 46 % des images de validation et de test de la partition E0 ont une « sœur » de la même séance photo dans le train. **E0 réentraîné sur la partition par séance** (`out/e0_seances60`), où aucune séance n'est coupée, obtient un macro-F1 de **0,576 en validation** et **0,567 en test**. **Le score ne diminue pas dans cette expérience** ; comme les images de test ont changé en même temps et qu'il n'y a qu'une exécution par partition, cela **ne prouve pas** l'absence d'effet de la fuite (voir `docs/decision_R4_independance.md`, section 6).
 
 ## Corrections apportées dans cette version
 

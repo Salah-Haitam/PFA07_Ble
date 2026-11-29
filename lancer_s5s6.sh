@@ -24,6 +24,7 @@ for s in $GRAINES; do
   python comparer_modeles.py --dir $OUT > /dev/null 2>&1 && journal "comparaison partielle mise a jour (graines jusqu'a $s)"
 done
 python comparer_modeles.py --dir $OUT > $OUT/comparaison_console.txt 2>&1; journal "comparaison finale code=$?"
+python incertitude_par_seance.py --dir $OUT --metadata $SPL/metadata.csv --out out/r4_incertitude > /dev/null 2>&1; journal "R4 (S7) ecarts par graine et bootstrap par seance code=$?"
 # export LiteRT + parite + benchmark (graine 42) : la taille et la latence ne dependent que de l'architecture
 mkdir -p $OUT/export
 for cfg in "e0/seed_42 cnn_e0_best.keras div255" "e1_mobilenetv3/seed_42/gel modele.keras brut" "e2_efficientnetb0/seed_42/gel modele.keras brut"; do

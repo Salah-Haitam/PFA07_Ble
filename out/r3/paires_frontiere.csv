@@ -1,0 +1,245 @@
+ecart_s,appareil,id_a,path_a,classe_a,partition_a,id_b,path_b,classe_b,partition_b
+60.4,Apple iPhone 7,img000749,septoria/Septoria6961.png,septoria,train,img000748,septoria/Septoria6945.png,septoria,val
+60.4,Apple iPhone 7,img000838,yellow_rust/YellowRust227.png,yellow_rust,train,img000846,yellow_rust/YellowRust240.png,yellow_rust,test
+60.6,Apple iPhone SE,img000916,yellow_rust/YellowRust3518.png,yellow_rust,val,img000917,yellow_rust/YellowRust3523.png,yellow_rust,train
+60.7,Apple iPhone 7,img000142,healthy/Healthy1280.png,healthy,train,img000143,healthy/Healthy1298.png,healthy,val
+61.2,NIKON CORPORATION NIKON D3200,img000513,septoria/Septoria2681.png,septoria,train,img000514,septoria/Septoria2694.png,septoria,val
+61.6,Apple iPhone 7,img000121,brown_rust/BrownRust921.png,brown_rust,test,img000122,brown_rust/BrownRust932.png,brown_rust,train
+61.6,NIKON CORPORATION NIKON D3200,img000638,septoria/Septoria4969.png,septoria,train,img000639,septoria/Septoria4981.png,septoria,test
+62.0,samsung SM-G920F,img000399,powdery_mildew/Mildew70.png,powdery_mildew,train,img000404,powdery_mildew/Mildew81.png,powdery_mildew,val
+62.0,,img000366,powdery_mildew/Mildew2815.jpeg,powdery_mildew,test,img000367,powdery_mildew/Mildew2838.jpeg,powdery_mildew,train
+62.0,Apple iPhone SE,img000915,yellow_rust/YellowRust3516.png,yellow_rust,test,img000916,yellow_rust/YellowRust3518.png,yellow_rust,val
+62.1,Apple iPhone 7,img000288,powdery_mildew/Mildew1504.png,powdery_mildew,test,img000290,powdery_mildew/Mildew1531.png,powdery_mildew,train
+62.2,Apple iPhone 7,img000192,healthy/Healthy2012.png,healthy,train,img000193,healthy/Healthy2030.png,healthy,val
+62.9,Apple iPhone 7,img000094,brown_rust/BrownRust501.png,brown_rust,train,img000095,brown_rust/BrownRust511.png,brown_rust,test
+63.1,NIKON CORPORATION NIKON D3200,img000848,yellow_rust/YellowRust2430.png,yellow_rust,test,img000849,yellow_rust/YellowRust2440.png,yellow_rust,train
+63.9,Apple iPhone 7,img000949,yellow_rust/YellowRust4014.png,yellow_rust,val,img000950,yellow_rust/YellowRust4019.png,yellow_rust,test
+64.0,,img000353,powdery_mildew/Mildew2628.jpeg,powdery_mildew,train,img000355,powdery_mildew/Mildew2653.jpeg,powdery_mildew,test
+64.6,Apple iPhone 7,img000084,brown_rust/BrownRust324.png,brown_rust,test,img000085,brown_rust/BrownRust335.png,brown_rust,train
+65.3,Apple iPhone 7,img000234,healthy/Healthy629.png,healthy,train,img000235,healthy/Healthy642.png,healthy,test
+65.5,NIKON CORPORATION NIKON D3200,img000515,septoria/Septoria2700.png,septoria,val,img000516,septoria/Septoria2709.png,septoria,train
+66.4,Apple iPhone 6,img000414,septoria/Septoria1053.png,septoria,test,img000415,septoria/Septoria1061.png,septoria,train
+66.5,Apple iPhone 7,img000760,yellow_rust/YellowRust1003.png,yellow_rust,train,img000761,yellow_rust/YellowRust1010.png,yellow_rust,test
+67.7,Apple iPhone 7,img000720,septoria/Septoria6465.png,septoria,test,img000719,septoria/Septoria6447.png,septoria,train
+67.9,Apple iPhone 7,img000821,yellow_rust/YellowRust2026.png,yellow_rust,val,img000822,yellow_rust/YellowRust2042.png,yellow_rust,train
+68.0,NIKON CORPORATION NIKON D3200,img000652,septoria/Septoria5201.png,septoria,val,img000653,septoria/Septoria5224.png,septoria,test
+68.1,NIKON CORPORATION NIKON D3200,img000626,septoria/Septoria4796.png,septoria,train,img000627,septoria/Septoria4808.png,septoria,val
+68.6,,img000346,powdery_mildew/Mildew2480.jpeg,powdery_mildew,test,img000347,powdery_mildew/Mildew2505.jpeg,powdery_mildew,train
+69.1,Apple iPhone 7,img000159,healthy/Healthy1453.png,healthy,train,img000160,healthy/Healthy1475.png,healthy,val
+69.2,Apple iPhone 7,img000082,brown_rust/BrownRust288.png,brown_rust,train,img000083,brown_rust/BrownRust298.png,brown_rust,val
+70.0,samsung SM-G920F,img000344,powdery_mildew/Mildew243.png,powdery_mildew,train,img000351,powdery_mildew/Mildew257.png,powdery_mildew,test
+71.3,NIKON CORPORATION NIKON D3200,img000488,septoria/Septoria2168.png,septoria,train,img000489,septoria/Septoria2183.png,septoria,val
+71.4,Apple iPhone 7,img000395,powdery_mildew/Mildew646.png,powdery_mildew,val,img000396,powdery_mildew/Mildew676.png,powdery_mildew,train
+71.7,Apple iPhone 7,img000690,septoria/Septoria5886.png,septoria,train,img000691,septoria/Septoria5899.png,septoria,test
+71.7,Apple iPhone 7,img000182,healthy/Healthy1756.png,healthy,test,img000183,healthy/Healthy1784.png,healthy,train
+72.6,Apple iPhone 7,img000191,healthy/Healthy1961.png,healthy,test,img000204,healthy/Healthy2201.png,healthy,train
+72.7,Apple iPhone 7,img000001,brown_rust/BrownRust1055.png,brown_rust,test,img000003,brown_rust/BrownRust1080.png,brown_rust,train
+72.7,Apple iPhone 7,img000441,septoria/Septoria1363.png,septoria,train,img000388,powdery_mildew/Mildew529.png,powdery_mildew,val
+72.7,motorola moto g(6),img000073,brown_rust/BrownRust2357.png,brown_rust,val,img000074,brown_rust/BrownRust2361.png,brown_rust,train
+73.3,Apple iPhone 7,img000674,septoria/Septoria5580.png,septoria,train,img000675,septoria/Septoria5601.png,septoria,test
+73.5,,img000355,powdery_mildew/Mildew2653.jpeg,powdery_mildew,test,img000356,powdery_mildew/Mildew2662.jpeg,powdery_mildew,train
+74.7,Apple iPhone 7,img000117,brown_rust/BrownRust862.png,brown_rust,train,img000118,brown_rust/BrownRust876.png,brown_rust,val
+75.0,motorola moto g(6) play,img000318,powdery_mildew/Mildew1948.png,powdery_mildew,train,img000319,powdery_mildew/Mildew1962.png,powdery_mildew,val
+75.5,Apple iPhone 7,img000937,yellow_rust/YellowRust3821.png,yellow_rust,train,img000938,yellow_rust/YellowRust3835.png,yellow_rust,val
+75.8,Apple iPhone 7,img000024,brown_rust/BrownRust145.png,brown_rust,train,img000030,brown_rust/BrownRust156.png,brown_rust,val
+77.4,NIKON CORPORATION NIKON D3200,img000782,yellow_rust/YellowRust1386.png,yellow_rust,train,img000783,yellow_rust/YellowRust1395.png,yellow_rust,test
+77.5,Apple iPhone 7,img000035,brown_rust/BrownRust1655.png,brown_rust,train,img000036,brown_rust/BrownRust1663.png,brown_rust,val
+77.7,NIKON CORPORATION NIKON D3200,img000655,septoria/Septoria5259.png,septoria,val,img000656,septoria/Septoria5279.png,septoria,train
+78.8,NIKON CORPORATION NIKON D3200,img000607,septoria/Septoria4488.png,septoria,val,img000608,septoria/Septoria4507.png,septoria,train
+81.0,Apple iPhone 7,img000185,healthy/Healthy1850.png,healthy,test,img000186,healthy/Healthy1878.png,healthy,train
+81.0,NIKON CORPORATION NIKON D3200,img000462,septoria/Septoria17.png,septoria,val,img000484,septoria/Septoria21.png,septoria,train
+81.2,Apple iPhone 7,img000140,healthy/Healthy124.png,healthy,train,img000148,healthy/Healthy134.png,healthy,val
+81.4,Apple iPhone 7,img000037,brown_rust/BrownRust1682.png,brown_rust,train,img000038,brown_rust/BrownRust1696.png,brown_rust,val
+82.5,Apple iPhone 7,img000923,yellow_rust/YellowRust3610.png,yellow_rust,train,img000924,yellow_rust/YellowRust3621.png,yellow_rust,val
+82.8,NIKON CORPORATION NIKON D3200,img000568,septoria/Septoria3728.png,septoria,val,img000569,septoria/Septoria3751.png,septoria,train
+82.8,NIKON CORPORATION NIKON D3200,img000520,septoria/Septoria2780.png,septoria,test,img000521,septoria/Septoria2798.png,septoria,val
+83.0,Apple iPhone 7,img000929,yellow_rust/YellowRust3716.png,yellow_rust,test,img000930,yellow_rust/YellowRust3742.png,yellow_rust,train
+83.1,Apple iPhone 7,img000973,yellow_rust/YellowRust464.png,yellow_rust,test,img000974,yellow_rust/YellowRust476.png,yellow_rust,train
+83.2,Apple iPhone 7,img000680,septoria/Septoria5712.png,septoria,val,img000681,septoria/Septoria5727.png,septoria,test
+83.4,Apple iPhone 7,img000471,septoria/Septoria1870.png,septoria,test,img000472,septoria/Septoria1886.png,septoria,train
+85.7,Apple iPhone 7,img000986,yellow_rust/YellowRust679.png,yellow_rust,val,img000987,yellow_rust/YellowRust693.png,yellow_rust,train
+86.2,Apple iPhone 7,img000275,powdery_mildew/Mildew1289.png,powdery_mildew,train,img000276,powdery_mildew/Mildew1324.png,powdery_mildew,test
+87.1,NIKON CORPORATION NIKON D3200,img000661,septoria/Septoria5367.png,septoria,test,img000662,septoria/Septoria5387.png,septoria,train
+87.3,NIKON CORPORATION NIKON D3200,img000658,septoria/Septoria5319.png,septoria,test,img000659,septoria/Septoria5339.png,septoria,train
+87.8,NIKON CORPORATION NIKON D3200,img000523,septoria/Septoria2847.png,septoria,train,img000524,septoria/Septoria2865.png,septoria,val
+87.9,Apple iPhone 7,img000939,yellow_rust/YellowRust3841.png,yellow_rust,train,img000940,yellow_rust/YellowRust3856.png,yellow_rust,test
+88.7,Apple iPhone 7,img000967,yellow_rust/YellowRust4336.png,yellow_rust,val,img000968,yellow_rust/YellowRust4353.png,yellow_rust,train
+89.2,Apple iPhone 7,img000997,yellow_rust/YellowRust972.png,yellow_rust,val,img000998,yellow_rust/YellowRust989.png,yellow_rust,train
+90.2,Apple iPhone 7,img000822,yellow_rust/YellowRust2042.png,yellow_rust,train,img000823,yellow_rust/YellowRust2058.png,yellow_rust,test
+90.9,NIKON CORPORATION NIKON D3200,img000506,septoria/Septoria2517.png,septoria,val,img000507,septoria/Septoria2533.png,septoria,train
+91.0,motorola moto g(6) play,img000320,powdery_mildew/Mildew1966.png,powdery_mildew,val,img000321,powdery_mildew/Mildew1981.png,powdery_mildew,train
+91.6,Apple iPhone 7,img000711,septoria/Septoria6270.png,septoria,val,img000710,septoria/Septoria6254.png,septoria,train
+92.8,NIKON CORPORATION NIKON D3200,img000550,septoria/Septoria3392.png,septoria,test,img000551,septoria/Septoria3403.png,septoria,train
+93.3,Apple iPhone 7,img000809,yellow_rust/YellowRust1878.png,yellow_rust,test,img000810,yellow_rust/YellowRust1897.png,yellow_rust,train
+94.4,NIKON CORPORATION NIKON D3200,img000575,septoria/Septoria3865.png,septoria,train,img000576,septoria/Septoria3882.png,septoria,val
+95.4,,img000364,powdery_mildew/Mildew2790.jpeg,powdery_mildew,train,img000365,powdery_mildew/Mildew2811.jpeg,powdery_mildew,test
+95.8,Apple iPhone 7,img000770,yellow_rust/YellowRust114.png,yellow_rust,train,img000775,yellow_rust/YellowRust127.png,yellow_rust,test
+96.0,motorola moto g(6),img000007,brown_rust/BrownRust1166.png,brown_rust,train,img000076,brown_rust/BrownRust2418.png,brown_rust,test
+96.8,NIKON CORPORATION NIKON D3200,img000525,septoria/Septoria2884.png,septoria,val,img000526,septoria/Septoria2900.png,septoria,train
+97.0,NIKON CORPORATION NIKON D3200,img000600,septoria/Septoria4372.png,septoria,test,img000601,septoria/Septoria4382.png,septoria,train
+97.8,Apple iPhone 7,img000091,brown_rust/BrownRust429.png,brown_rust,val,img000092,brown_rust/BrownRust442.png,brown_rust,train
+98.5,NIKON CORPORATION NIKON D3200,img000653,septoria/Septoria5224.png,septoria,test,img000654,septoria/Septoria5252.png,septoria,val
+98.6,Apple iPhone 7,img000053,brown_rust/BrownRust1935.png,brown_rust,train,img000054,brown_rust/BrownRust1953.png,brown_rust,val
+98.6,NIKON CORPORATION NIKON D3200,img000578,septoria/Septoria393.png,septoria,val,img000582,septoria/Septoria403.png,septoria,test
+98.9,NIKON CORPORATION NIKON D3200,img000485,septoria/Septoria2118.png,septoria,val,img000486,septoria/Septoria2134.png,septoria,train
+99.3,Apple iPhone 7,img000938,yellow_rust/YellowRust3835.png,yellow_rust,val,img000939,yellow_rust/YellowRust3841.png,yellow_rust,train
+99.4,Apple iPhone 7,img000836,yellow_rust/YellowRust2226.png,yellow_rust,train,img000837,yellow_rust/YellowRust2249.png,yellow_rust,test
+100.3,NIKON CORPORATION NIKON D3200,img000547,septoria/Septoria3319.png,septoria,train,img000548,septoria/Septoria3346.png,septoria,val
+103.3,Apple iPhone 7,img000146,healthy/Healthy1318.png,healthy,val,img000147,healthy/Healthy1339.png,healthy,train
+103.4,Apple iPhone 7,img000396,powdery_mildew/Mildew676.png,powdery_mildew,train,img000400,powdery_mildew/Mildew703.png,powdery_mildew,test
+105.0,NIKON CORPORATION NIKON D3200,img000482,septoria/Septoria2067.png,septoria,test,img000483,septoria/Septoria2081.png,septoria,train
+105.3,Apple iPhone 7,img000670,septoria/Septoria5513.png,septoria,val,img000671,septoria/Septoria5539.png,septoria,test
+105.6,NIKON CORPORATION NIKON D3200,img000616,septoria/Septoria4631.png,septoria,test,img000617,septoria/Septoria4658.png,septoria,val
+106.0,NIKON CORPORATION NIKON D3200,img000634,septoria/Septoria490.png,septoria,train,img000640,septoria/Septoria500.png,septoria,test
+106.3,NIKON CORPORATION NIKON D3200,img000528,septoria/Septoria2953.png,septoria,train,img000529,septoria/Septoria2975.png,septoria,test
+107.6,Apple iPhone 7,img000703,septoria/Septoria6126.png,septoria,val,img000704,septoria/Septoria6144.png,septoria,train
+108.0,Apple iPhone 7,img000830,yellow_rust/YellowRust2167.png,yellow_rust,train,img000831,yellow_rust/YellowRust2187.png,yellow_rust,val
+108.5,Apple iPhone 6,img000427,septoria/Septoria1135.png,septoria,test,img000428,septoria/Septoria1149.png,septoria,train
+110.4,Apple iPhone 7,img000775,yellow_rust/YellowRust127.png,yellow_rust,test,img000778,yellow_rust/YellowRust132.png,yellow_rust,val
+110.5,Apple iPhone 7,img000695,septoria/Septoria5972.png,septoria,test,img000696,septoria/Septoria5981.png,septoria,train
+113.7,Apple iPhone 7,img000980,yellow_rust/YellowRust535.png,yellow_rust,train,img000981,yellow_rust/YellowRust561.png,yellow_rust,test
+114.9,Apple iPhone 7,img000701,septoria/Septoria6079.png,septoria,train,img000702,septoria/Septoria6106.png,septoria,val
+115.0,Apple iPhone 7,img000119,brown_rust/BrownRust890.png,brown_rust,val,img000121,brown_rust/BrownRust921.png,brown_rust,test
+116.3,Apple iPhone 7,img000677,septoria/Septoria5643.png,septoria,train,img000678,septoria/Septoria5675.png,septoria,test
+116.3,NIKON CORPORATION NIKON D3200,img000573,septoria/Septoria382.png,septoria,train,img000578,septoria/Septoria393.png,septoria,val
+117.4,NIKON CORPORATION NIKON D3200,img000549,septoria/Septoria3372.png,septoria,train,img000550,septoria/Septoria3392.png,septoria,test
+117.8,Apple iPhone 7,img000139,healthy/Healthy1237.png,healthy,test,img000141,healthy/Healthy1270.png,healthy,train
+117.9,Apple iPhone 7,img000197,healthy/Healthy2083.png,healthy,train,img000198,healthy/Healthy2137.png,healthy,test
+118.2,motorola moto g(6),img000008,brown_rust/BrownRust1206.png,brown_rust,val,img000009,brown_rust/BrownRust1215.png,brown_rust,test
+119.2,NIKON CORPORATION NIKON D3200,img000875,yellow_rust/YellowRust2912.png,yellow_rust,train,img000876,yellow_rust/YellowRust2938.png,yellow_rust,test
+119.3,NIKON CORPORATION NIKON D3200,img000566,septoria/Septoria3692.png,septoria,train,img000568,septoria/Septoria3728.png,septoria,val
+119.9,Apple iPhone 6,img000413,septoria/Septoria1045.png,septoria,train,img000414,septoria/Septoria1053.png,septoria,test
+120.1,Apple iPhone 7,img000672,septoria/Septoria5553.png,septoria,test,img000718,septoria/Septoria6396.png,septoria,train
+120.4,NIKON CORPORATION NIKON D3200,img000641,septoria/Septoria5024.png,septoria,train,img000642,septoria/Septoria5047.png,septoria,val
+120.8,NIKON CORPORATION NIKON D3200,img000660,septoria/Septoria5340.png,septoria,train,img000661,septoria/Septoria5367.png,septoria,test
+121.1,NIKON CORPORATION NIKON D3200,img000642,septoria/Septoria5047.png,septoria,val,img000643,septoria/Septoria5067.png,septoria,test
+121.7,Apple iPhone 7,img000221,healthy/Healthy446.png,healthy,val,img000222,healthy/Healthy463.png,healthy,train
+122.0,NIKON CORPORATION NIKON D3200,img000522,septoria/Septoria2820.png,septoria,val,img000523,septoria/Septoria2847.png,septoria,train
+123.9,NIKON CORPORATION NIKON D3200,img000548,septoria/Septoria3346.png,septoria,val,img000549,septoria/Septoria3372.png,septoria,train
+124.1,NIKON CORPORATION NIKON D3200,img000886,yellow_rust/YellowRust3042.png,yellow_rust,test,img000887,yellow_rust/YellowRust3061.png,yellow_rust,train
+125.3,Apple iPhone 7,img000713,septoria/Septoria6308.png,septoria,train,img000711,septoria/Septoria6270.png,septoria,val
+125.4,NIKON CORPORATION NIKON D3200,img000610,septoria/Septoria4525.png,septoria,train,img000611,septoria/Septoria4546.png,septoria,test
+125.6,NIKON CORPORATION NIKON D3200,img000586,septoria/Septoria4088.png,septoria,train,img000587,septoria/Septoria4109.png,septoria,val
+126.7,Apple iPhone 7,img000400,powdery_mildew/Mildew703.png,powdery_mildew,test,img000401,powdery_mildew/Mildew731.png,powdery_mildew,train
+127.3,Apple iPhone 7,img000249,healthy/Healthy972.png,healthy,train,img000129,healthy/Healthy1019.png,healthy,val
+127.3,NIKON CORPORATION NIKON D3200,img000857,yellow_rust/YellowRust2593.png,yellow_rust,train,img000858,yellow_rust/YellowRust2606.png,yellow_rust,val
+127.5,Apple iPhone SE,img000919,yellow_rust/YellowRust3539.png,yellow_rust,val,img000920,yellow_rust/YellowRust3541.png,yellow_rust,train
+127.6,Apple iPhone 7,img000136,healthy/Healthy1177.png,healthy,train,img000137,healthy/Healthy1201.png,healthy,test
+129.4,Apple iPhone 7,img000698,septoria/Septoria6018.png,septoria,test,img000699,septoria/Septoria6039.png,septoria,train
+132.9,Apple iPhone 7,img000452,septoria/Septoria1570.png,septoria,test,img000453,septoria/Septoria1581.png,septoria,train
+133.1,NIKON CORPORATION NIKON D3200,img000644,septoria/Septoria5073.png,septoria,test,img000645,septoria/Septoria5096.png,septoria,val
+133.6,Apple iPhone 7,img000165,healthy/Healthy1534.png,healthy,val,img000166,healthy/Healthy1564.png,healthy,train
+134.0,NIKON CORPORATION NIKON D3200,img000530,septoria/Septoria2990.png,septoria,test,img000531,septoria/Septoria3020.png,septoria,train
+134.3,Apple iPhone 7,img000089,brown_rust/BrownRust398.png,brown_rust,test,img000090,brown_rust/BrownRust407.png,brown_rust,train
+135.0,samsung SM-G950F,img000905,yellow_rust/YellowRust3359.png,yellow_rust,val,img000906,yellow_rust/YellowRust3383.png,yellow_rust,train
+135.7,Apple iPhone 7,img000470,septoria/Septoria1848.png,septoria,train,img000471,septoria/Septoria1870.png,septoria,test
+138.3,Apple iPhone 7,img000046,brown_rust/BrownRust1814.png,brown_rust,val,img000047,brown_rust/BrownRust1823.png,brown_rust,train
+138.7,NIKON CORPORATION NIKON D3200,img000903,yellow_rust/YellowRust3325.png,yellow_rust,test,img000802,yellow_rust/YellowRust1744.png,yellow_rust,val
+139.6,NIKON CORPORATION NIKON D3200,img000606,septoria/Septoria4456.png,septoria,train,img000607,septoria/Septoria4488.png,septoria,val
+139.8,Apple iPhone 7,img000942,yellow_rust/YellowRust3896.png,yellow_rust,train,img000943,yellow_rust/YellowRust3917.png,yellow_rust,test
+140.9,Apple iPhone 7,img000444,septoria/Septoria1425.png,septoria,test,img000445,septoria/Septoria1443.png,septoria,val
+142.1,Apple iPhone 7,img000090,brown_rust/BrownRust407.png,brown_rust,train,img000091,brown_rust/BrownRust429.png,brown_rust,val
+143.9,NIKON CORPORATION NIKON D3200,img000527,septoria/Septoria292.png,septoria,test,img000534,septoria/Septoria308.png,septoria,val
+144.9,NIKON CORPORATION NIKON D3200,img000785,yellow_rust/YellowRust1423.png,yellow_rust,val,img000866,yellow_rust/YellowRust2744.png,yellow_rust,train
+145.3,,img000345,powdery_mildew/Mildew2450.jpeg,powdery_mildew,train,img000346,powdery_mildew/Mildew2480.jpeg,powdery_mildew,test
+145.9,Apple iPhone 7,img000676,septoria/Septoria5609.png,septoria,test,img000677,septoria/Septoria5643.png,septoria,train
+146.8,Apple iPhone 7,img000681,septoria/Septoria5727.png,septoria,test,img000682,septoria/Septoria5759.png,septoria,train
+147.0,NIKON CORPORATION NIKON D3200,img000647,septoria/Septoria5107.png,septoria,val,img000648,septoria/Septoria5138.png,septoria,train
+148.3,Apple iPhone 7,img000220,healthy/Healthy420.png,healthy,train,img000221,healthy/Healthy446.png,healthy,val
+148.5,motorola moto g(6),img000066,brown_rust/BrownRust2213.png,brown_rust,test,img000067,brown_rust/BrownRust2220.png,brown_rust,train
+149.3,motorola moto g(6),img000070,brown_rust/BrownRust2301.png,brown_rust,val,img000071,brown_rust/BrownRust2318.png,brown_rust,train
+150.5,NIKON CORPORATION NIKON D3200,img000656,septoria/Septoria5279.png,septoria,train,img000657,septoria/Septoria5311.png,septoria,test
+152.7,Apple iPhone 7,img000304,powdery_mildew/Mildew1768.png,powdery_mildew,train,img000305,powdery_mildew/Mildew1786.png,powdery_mildew,val
+155.2,Apple iPhone 7,img000846,yellow_rust/YellowRust240.png,yellow_rust,test,img000854,yellow_rust/YellowRust253.png,yellow_rust,val
+155.5,Apple iPhone 7,img000443,septoria/Septoria1406.png,septoria,train,img000444,septoria/Septoria1425.png,septoria,test
+155.8,NIKON CORPORATION NIKON D3200,img000776,yellow_rust/YellowRust1287.png,yellow_rust,test,img000777,yellow_rust/YellowRust1295.png,yellow_rust,train
+156.9,Apple iPhone 7,img000987,yellow_rust/YellowRust693.png,yellow_rust,train,img000989,yellow_rust/YellowRust738.png,yellow_rust,val
+157.8,motorola moto g(6),img000015,brown_rust/BrownRust1317.png,brown_rust,test,img000016,brown_rust/BrownRust1325.png,brown_rust,train
+158.8,NIKON CORPORATION NIKON D3200,img000518,septoria/Septoria2744.png,septoria,train,img000520,septoria/Septoria2780.png,septoria,test
+158.9,Apple iPhone 7,img000021,brown_rust/BrownRust1393.png,brown_rust,train,img000023,brown_rust/BrownRust1432.png,brown_rust,val
+159.4,Apple iPhone 7,img000943,yellow_rust/YellowRust3917.png,yellow_rust,test,img000944,yellow_rust/YellowRust3947.png,yellow_rust,train
+160.5,Apple iPhone 7,img000823,yellow_rust/YellowRust2058.png,yellow_rust,test,img000824,yellow_rust/YellowRust2083.png,yellow_rust,val
+161.9,Apple iPhone 7,img000440,septoria/Septoria1346.png,septoria,train,img000386,powdery_mildew/Mildew477.png,powdery_mildew,val
+162.9,Apple iPhone 7,img000764,yellow_rust/YellowRust1068.png,yellow_rust,train,img000765,yellow_rust/YellowRust1089.png,yellow_rust,test
+163.4,Apple iPhone 7,img000801,yellow_rust/YellowRust173.png,yellow_rust,val,img000816,yellow_rust/YellowRust196.png,yellow_rust,train
+163.4,motorola moto g(6),img000071,brown_rust/BrownRust2318.png,brown_rust,train,img000072,brown_rust/BrownRust2331.png,brown_rust,val
+164.8,Apple iPhone 7,img000464,septoria/Septoria1729.png,septoria,train,img000466,septoria/Septoria1761.png,septoria,test
+165.3,Apple iPhone 7,img000450,septoria/Septoria1531.png,septoria,train,img000451,septoria/Septoria1545.png,septoria,test
+166.3,NIKON CORPORATION NIKON D3200,img000844,yellow_rust/YellowRust2370.png,yellow_rust,train,img000845,yellow_rust/YellowRust2385.png,yellow_rust,test
+166.4,Apple iPhone 7,img000083,brown_rust/BrownRust298.png,brown_rust,val,img000084,brown_rust/BrownRust324.png,brown_rust,test
+167.0,motorola moto g(6) play,img000339,powdery_mildew/Mildew2347.png,powdery_mildew,val,img000341,powdery_mildew/Mildew2378.png,powdery_mildew,test
+168.0,samsung SM-G920F,img000289,powdery_mildew/Mildew152.png,powdery_mildew,train,img000307,powdery_mildew/Mildew181.png,powdery_mildew,val
+168.4,Apple iPhone SE,img000918,yellow_rust/YellowRust3531.png,yellow_rust,train,img000919,yellow_rust/YellowRust3539.png,yellow_rust,val
+168.9,Apple iPhone 7,img000236,healthy/Healthy657.png,healthy,test,img000237,healthy/Healthy692.png,healthy,train
+169.0,Apple iPhone 7,img000922,yellow_rust/YellowRust3575.png,yellow_rust,test,img000923,yellow_rust/YellowRust3610.png,yellow_rust,train
+171.5,NIKON CORPORATION NIKON D3200,img000618,septoria/Septoria4671.png,septoria,val,img000620,septoria/Septoria4713.png,septoria,train
+172.5,Apple iPhone 7,img000039,brown_rust/BrownRust1704.png,brown_rust,val,img000040,brown_rust/BrownRust1719.png,brown_rust,test
+173.8,Apple iPhone 7,img000927,yellow_rust/YellowRust3665.png,yellow_rust,val,img000928,yellow_rust/YellowRust3703.png,yellow_rust,test
+175.5,Apple iPhone 7,img000832,yellow_rust/YellowRust2201.png,yellow_rust,val,img000833,yellow_rust/YellowRust2215.png,yellow_rust,train
+178.0,samsung SM-G920F,img000317,powdery_mildew/Mildew190.png,powdery_mildew,val,img000327,powdery_mildew/Mildew213.png,powdery_mildew,train
+178.9,samsung SM-G950F,img000904,yellow_rust/YellowRust3333.png,yellow_rust,train,img000905,yellow_rust/YellowRust3359.png,yellow_rust,val
+180.1,Apple iPhone 7,img000691,septoria/Septoria5899.png,septoria,test,img000692,septoria/Septoria5918.png,septoria,train
+180.1,NIKON CORPORATION NIKON D3200,img000869,yellow_rust/YellowRust2786.png,yellow_rust,train,img000789,yellow_rust/YellowRust1464.png,yellow_rust,val
+181.0,motorola moto g(6) play,img000328,powdery_mildew/Mildew2152.png,powdery_mildew,val,img000329,powdery_mildew/Mildew2181.png,powdery_mildew,train
+181.6,Apple iPhone 7,img000148,healthy/Healthy134.png,healthy,val,img000169,healthy/Healthy159.png,healthy,train
+183.7,Apple iPhone 7,img000388,powdery_mildew/Mildew529.png,powdery_mildew,val,img000389,powdery_mildew/Mildew548.png,powdery_mildew,train
+185.4,motorola moto g(6),img000010,brown_rust/BrownRust1238.png,brown_rust,test,img000011,brown_rust/BrownRust1248.png,brown_rust,train
+186.3,NIKON CORPORATION NIKON D3200,img000497,septoria/Septoria2344.png,septoria,test,img000498,septoria/Septoria2361.png,septoria,train
+186.5,Apple iPhone 7,img000183,healthy/Healthy1784.png,healthy,train,img000184,healthy/Healthy1843.png,healthy,test
+188.0,motorola moto g(6) play,img000334,powdery_mildew/Mildew2276.png,powdery_mildew,test,img000335,powdery_mildew/Mildew2297.png,powdery_mildew,train
+188.2,Apple iPhone 7,img000023,brown_rust/BrownRust1432.png,brown_rust,val,img000025,brown_rust/BrownRust1470.png,brown_rust,train
+189.3,NIKON CORPORATION NIKON D3200,img000877,yellow_rust/YellowRust2940.png,yellow_rust,test,img000878,yellow_rust/YellowRust2962.png,yellow_rust,train
+193.6,Apple iPhone 7,img000030,brown_rust/BrownRust156.png,brown_rust,val,img000041,brown_rust/BrownRust173.png,brown_rust,train
+197.1,motorola moto g(6),img000075,brown_rust/BrownRust2378.png,brown_rust,test,img000004,brown_rust/BrownRust1119.png,brown_rust,train
+203.1,Apple iPhone 7,img000940,yellow_rust/YellowRust3856.png,yellow_rust,test,img000941,yellow_rust/YellowRust3885.png,yellow_rust,train
+203.9,NIKON CORPORATION NIKON D3200,img000639,septoria/Septoria4981.png,septoria,test,img000641,septoria/Septoria5024.png,septoria,train
+205.2,NIKON CORPORATION NIKON D3200,img000883,yellow_rust/YellowRust3011.png,yellow_rust,train,img000790,yellow_rust/YellowRust1493.png,yellow_rust,test
+210.7,Apple iPhone 7,img000762,yellow_rust/YellowRust1046.png,yellow_rust,test,img000763,yellow_rust/YellowRust1067.png,yellow_rust,train
+210.9,NIKON CORPORATION NIKON D3200,img000577,septoria/Septoria3907.png,septoria,val,img000579,septoria/Septoria3939.png,septoria,train
+212.6,motorola moto g(6),img000017,brown_rust/BrownRust1339.png,brown_rust,train,img000078,brown_rust/BrownRust2453.png,brown_rust,val
+213.5,Apple iPhone 7,img000036,brown_rust/BrownRust1663.png,brown_rust,val,img000037,brown_rust/BrownRust1682.png,brown_rust,train
+216.0,motorola moto g(6) play,img000332,powdery_mildew/Mildew2235.png,powdery_mildew,train,img000334,powdery_mildew/Mildew2276.png,powdery_mildew,test
+216.4,Apple iPhone 7,img000386,powdery_mildew/Mildew477.png,powdery_mildew,val,img000934,yellow_rust/YellowRust38.png,yellow_rust,train
+218.3,Apple iPhone 7,img000693,septoria/Septoria5941.png,septoria,train,img000695,septoria/Septoria5972.png,septoria,test
+220.9,Apple iPhone 7,img000697,septoria/Septoria5985.png,septoria,train,img000698,septoria/Septoria6018.png,septoria,test
+223.2,Apple iPhone 7,img000989,yellow_rust/YellowRust738.png,yellow_rust,val,img000991,yellow_rust/YellowRust782.png,yellow_rust,train
+223.6,Apple iPhone 7,img000950,yellow_rust/YellowRust4019.png,yellow_rust,test,img000951,yellow_rust/YellowRust4053.png,yellow_rust,train
+224.2,Apple iPhone 7,img000407,powdery_mildew/Mildew943.png,powdery_mildew,val,img000409,powdery_mildew/Mildew984.png,powdery_mildew,train
+227.0,samsung SM-G920F,img000380,powdery_mildew/Mildew39.png,powdery_mildew,val,img000144,healthy/Healthy13.png,healthy,train
+228.0,motorola moto g(6) play,img000337,powdery_mildew/Mildew2307.png,powdery_mildew,train,img000338,powdery_mildew/Mildew2334.png,powdery_mildew,val
+229.4,Apple iPhone 7,img000306,powdery_mildew/Mildew1798.png,powdery_mildew,val,img000308,powdery_mildew/Mildew1818.png,powdery_mildew,train
+230.9,NIKON CORPORATION NIKON D3200,img000845,yellow_rust/YellowRust2385.png,yellow_rust,test,img000847,yellow_rust/YellowRust2405.png,yellow_rust,train
+234.1,NIKON CORPORATION NIKON D3200,img000615,septoria/Septoria462.png,septoria,val,img000634,septoria/Septoria490.png,septoria,train
+234.2,NIKON CORPORATION NIKON D3200,img000579,septoria/Septoria3939.png,septoria,train,img000580,septoria/Septoria3968.png,septoria,test
+234.7,Apple iPhone 7,img000088,brown_rust/BrownRust360.png,brown_rust,train,img000089,brown_rust/BrownRust398.png,brown_rust,test
+235.1,Apple iPhone 7,img000248,healthy/Healthy936.png,healthy,test,img000249,healthy/Healthy972.png,healthy,train
+235.4,Apple iPhone 7,img000825,yellow_rust/YellowRust2087.png,yellow_rust,val,img000826,yellow_rust/YellowRust2114.png,yellow_rust,train
+237.9,Apple iPhone 7,img000837,yellow_rust/YellowRust2249.png,yellow_rust,test,img000839,yellow_rust/YellowRust2280.png,yellow_rust,train
+238.8,Apple iPhone 7,img000981,yellow_rust/YellowRust561.png,yellow_rust,test,img000983,yellow_rust/YellowRust621.png,yellow_rust,val
+239.6,Apple iPhone 7,img000292,powdery_mildew/Mildew1561.png,powdery_mildew,test,img000293,powdery_mildew/Mildew1582.png,powdery_mildew,train
+241.6,Apple iPhone 7,img000173,healthy/Healthy1640.png,healthy,train,img000175,healthy/Healthy1688.png,healthy,test
+246.4,Apple iPhone 7,img000405,powdery_mildew/Mildew828.png,powdery_mildew,train,img000407,powdery_mildew/Mildew943.png,powdery_mildew,val
+249.3,Apple iPhone 7,img000736,septoria/Septoria6757.png,septoria,val,img000735,septoria/Septoria6748.png,septoria,train
+250.0,motorola moto g(6) play,img000323,powdery_mildew/Mildew1997.png,powdery_mildew,train,img000324,powdery_mildew/Mildew2038.png,powdery_mildew,val
+250.7,Apple iPhone 7,img000093,brown_rust/BrownRust476.png,brown_rust,test,img000094,brown_rust/BrownRust501.png,brown_rust,train
+251.3,Apple iPhone 7,img000000,brown_rust/BrownRust1018.png,brown_rust,train,img000001,brown_rust/BrownRust1055.png,brown_rust,test
+253.0,NIKON CORPORATION NIKON D3200,img000897,yellow_rust/YellowRust3203.png,yellow_rust,test,img000898,yellow_rust/YellowRust3210.png,yellow_rust,train
+253.1,NIKON CORPORATION NIKON D3200,img000804,yellow_rust/YellowRust1769.png,yellow_rust,val,img000805,yellow_rust/YellowRust1798.png,yellow_rust,train
+256.7,NIKON CORPORATION NIKON D3200,img000650,septoria/Septoria5166.png,septoria,train,img000651,septoria/Septoria5192.png,septoria,val
+256.9,NIKON CORPORATION NIKON D3200,img000800,yellow_rust/YellowRust1721.png,yellow_rust,val,img000903,yellow_rust/YellowRust3325.png,yellow_rust,test
+257.8,Apple iPhone 7,img000725,septoria/Septoria6551.png,septoria,val,img000724,septoria/Septoria6535.png,septoria,train
+257.8,motorola moto g(6),img000014,brown_rust/BrownRust1301.png,brown_rust,train,img000015,brown_rust/BrownRust1317.png,brown_rust,test
+258.4,Apple iPhone 7,img000842,yellow_rust/YellowRust2324.png,yellow_rust,train,img000247,healthy/Healthy914.png,healthy,test
+259.9,motorola moto g(6),img000078,brown_rust/BrownRust2453.png,brown_rust,val,img000018,brown_rust/BrownRust1353.png,brown_rust,train
+261.6,motorola moto g(6),img000077,brown_rust/BrownRust2431.png,brown_rust,test,img000014,brown_rust/BrownRust1301.png,brown_rust,train
+263.9,NIKON CORPORATION NIKON D3200,img000599,septoria/Septoria4358.png,septoria,val,img000600,septoria/Septoria4372.png,septoria,test
+266.9,Apple iPhone 7,img000478,septoria/Septoria1962.png,septoria,train,img000481,septoria/Septoria2015.png,septoria,test
+275.1,Apple iPhone 7,img000217,healthy/Healthy34.png,healthy,test,img000230,healthy/Healthy57.png,healthy,train
+276.1,NIKON CORPORATION NIKON D3200,img000534,septoria/Septoria308.png,septoria,val,img000588,septoria/Septoria4125.png,septoria,train
+276.8,Apple iPhone 7,img000445,septoria/Septoria1443.png,septoria,val,img000446,septoria/Septoria1464.png,septoria,train
+277.4,NIKON CORPORATION NIKON D3200,img000784,yellow_rust/YellowRust1402.png,yellow_rust,test,img000785,yellow_rust/YellowRust1423.png,yellow_rust,val
+277.6,motorola moto g(6),img000061,brown_rust/BrownRust2110.png,brown_rust,train,img000062,brown_rust/BrownRust2130.png,brown_rust,test
+278.2,NIKON CORPORATION NIKON D3200,img000714,septoria/Septoria634.png,septoria,train,img000733,septoria/Septoria672.png,septoria,test
+287.8,Apple iPhone 7,img000808,yellow_rust/YellowRust1834.png,yellow_rust,train,img000809,yellow_rust/YellowRust1878.png,yellow_rust,test
+288.6,Apple iPhone 7,img000097,brown_rust/BrownRust550.png,brown_rust,val,img000098,brown_rust/BrownRust592.png,brown_rust,train
+289.6,Apple iPhone 7,img000854,yellow_rust/YellowRust253.png,yellow_rust,val,img000879,yellow_rust/YellowRust297.png,yellow_rust,train

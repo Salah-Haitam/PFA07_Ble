@@ -92,6 +92,11 @@ def main():
              "--classes", CLASSES_LONG, "--session-gap", "60"], "R4 : partition alternative regroupee par seance")
         run([py, "inspection_visuelle.py", "--long", f"{a.data}/long2023", "--getachew", f"{a.data}/getachew",
              "--dir-getachew", f"{a.out}/getachew", "--out", f"{a.out}/r5"], "R5 : planches d'inspection")
+        run([py, "sensibilite_seances.py", "--root", f"{a.data}/long2023", "--splits", f"{a.out}/long2023_seances60",
+             "--out", f"{a.out}/r3"], "R3 (S7) : sensibilite du seuil de seance")
+        if (out / "s5s6" / "e0").is_dir():
+            run([py, "incertitude_par_seance.py", "--dir", f"{a.out}/s5s6", "--metadata", f"{a.out}/long2023_seances60/metadata.csv",
+                 "--out", f"{a.out}/r4_incertitude"], "R4 (S7) : ecarts par graine et bootstrap par seance")
         if not a.sans_entrainement:
             run([py, "train_cnn_e0.py", "--root", f"{a.data}/long2023", "--splits", f"{a.out}/long2023",
                  "--out", f"{a.out}/e0", "--seed", a.seed], "E0 : entrainement")

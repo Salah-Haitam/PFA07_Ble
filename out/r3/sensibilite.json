@@ -1,0 +1,61 @@
+{
+  "partition_analysee": "out/long2023_seances60",
+  "images": 999,
+  "images_val_test": 318,
+  "seuil_retenu_s": 60,
+  "sensibilite": [
+    {
+      "seuil_s": 30.0,
+      "seances": 817,
+      "seances_multi_images": 128,
+      "taille_moyenne_seances_multi": 2.42,
+      "taille_max": 11,
+      "seances_multi_classes": 2,
+      "seances_coupees": 0,
+      "images_val_test_exposees": 0,
+      "part_val_test_exposee": 0.0
+    },
+    {
+      "seuil_s": 60.0,
+      "seances": 655,
+      "seances_multi_images": 190,
+      "taille_moyenne_seances_multi": 2.81,
+      "taille_max": 14,
+      "seances_multi_classes": 4,
+      "seances_coupees": 0,
+      "images_val_test_exposees": 0,
+      "part_val_test_exposee": 0.0
+    },
+    {
+      "seuil_s": 120.0,
+      "seances": 434,
+      "seances_multi_images": 195,
+      "taille_moyenne_seances_multi": 3.9,
+      "taille_max": 39,
+      "seances_multi_classes": 7,
+      "seances_coupees": 80,
+      "images_val_test_exposees": 177,
+      "part_val_test_exposee": 0.557
+    },
+    {
+      "seuil_s": 300.0,
+      "seances": 169,
+      "seances_multi_images": 119,
+      "taille_moyenne_seances_multi": 7.97,
+      "taille_max": 71,
+      "seances_multi_classes": 7,
+      "seances_coupees": 81,
+      "images_val_test_exposees": 293,
+      "part_val_test_exposee": 0.921
+    }
+  ],
+  "paires_frontiere": {
+    "n": 244,
+    "intervalle_s": [
+      60,
+      300
+    ],
+    "meme_classe": 239,
+    "dont_train_vers_val_test": 217
+  }
+}

@@ -25,7 +25,7 @@ Les 998 groupes de l'audit (doublons exacts et quasi-doublons) ne prouvent pas q
 | 300 s | 169 | 119 | 88 | 284 / 306 (93 %) |
 | 1 800 s | 48 | 47 | 45 | 303 / 306 (99 %) |
 
-**Lecture.** Au seuil de 60 s, **46 % des images de validation et de test ont été prises moins d'une minute avant ou après une image d'entraînement, avec le même appareil.** Cela ne prouve pas qu'il s'agit de la même plante, mais le risque de fuite est **réel et quantifié**. La mesure empirique de son effet sur les scores est en section 6 : elle **ne montre pas** de gonflement des scores de E0.
+**Lecture.** Au seuil de 60 s, **46 % des images de validation et de test ont été prises moins d'une minute avant ou après une image d'entraînement, avec le même appareil.** Cela ne prouve pas qu'il s'agit de la même plante, mais le risque de fuite est **réel et quantifié**. La mesure empirique est en section 6 : **le score d'E0 ne diminue pas** après regroupement par séance, ce qui **ne permet pas** de conclure à l'absence d'effet de contamination.
 
 ## 4. Second constat : un biais lié à l'appareil photo
 
@@ -60,7 +60,7 @@ Même code, même graine (42), même environnement Docker (commit `96868e3`). Se
 F1 de test par classe (BR, H, PM, S, YR) : partition E0 : 0,54 ; 0,27 ; 0,33 ; 0,72 ; 0,56. Partition par séance : 0,59 ; 0,37 ; 0,59 ; 0,75 ; 0,54.
 
 **Lecture :**
-- L'hypothèse « les séances coupées gonflent les scores » **n'est pas confirmée**. Sans aucune séance coupée, les scores sont même **plus élevés** (+0,08 en macro-F1 de test).
+- **Le score ne diminue pas dans cette expérience** : sans aucune séance coupée, il est même plus élevé (+0,08 en macro-F1 de test). Mais les images d'entraînement, de validation et de test ont changé en même temps : cela **ne démontre pas** que les séances coupées n'avantageaient pas le premier modèle (correction demandée par l'expertise S5–S6, § 3.2).
 - **On ne peut pas pour autant conclure que la partition par séance « rend le modèle meilleur ».** Les deux tests ne contiennent pas les mêmes images (comparaison non appariée), il n'y a qu'**un seul entraînement par partition**, et la variabilité d'un entraînement à l'autre est du même ordre (0,06 en validation entre deux recettes E0 proches). L'écart observé est compatible avec le hasard du tirage des partitions.
 - Un E0 de ce niveau (macro-F1 autour de 0,5) exploite peut-être trop peu les détails d'une plante pour profiter d'une « sœur » dans le train. L'effet de fuite pourrait devenir visible avec des modèles plus puissants (E1, E2), ce qui justifie de garder la partition par séance.
 
