@@ -1,0 +1,12 @@
+# Journal des consultations du test interne et de Getachew (R5)
+
+Chaque ligne indique quand un jeu d'évaluation a été regardé, pourquoi, et si un choix a pu en dépendre. Ce journal est rempli **avant** chaque nouvelle consultation.
+
+| Date | Jeu | Commit | Raison | Un choix en a-t-il dépendu ? |
+|---|---|---|---|---|
+| 14/11/2026 | test interne, ancienne partition (153 images) | — (livrable S3–S4) | évaluation finale d'E0 | non |
+| 22/11/2026 | test interne, ancienne partition | 7eadea6 | E0 reproductible, répétition, contrôle BatchNorm | non (le contrôle BatchNorm a été décidé sur la validation) |
+| 22/11/2026 | test interne, partition par séance (157 images) | 96868e3 | E0 réentraîné sur la partition par séance (R4) | non |
+| 22/11/2026 | test interne, partition par séance | b2045ab | campagne S5–S6 : évaluation finale d'E0, E1, E2 après choix sur la validation | non : E1 choisi sur la validation (E2 meilleur sur le test, non retenu) |
+| 29/11/2026 | test interne, partition par séance | (ce commit et suivants) | R4 : ré-analyse descriptive des prédictions S5–S6 déjà calculées (écarts par graine, bootstrap par séance) | non (aucun nouveau modèle, aucun choix) |
+| — | **Getachew** | — | **jamais consulté** | — |
