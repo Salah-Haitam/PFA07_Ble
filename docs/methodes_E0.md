@@ -44,7 +44,7 @@ docker run --rm -e GIT_COMMIT=<commit> -v "<chemin>/projet:/work" pfa07 python r
 | `PYTHONHASHSEED` était fixé **après** le démarrage de Python, donc sans effet | Si la variable ne vaut pas la graine, le script **se relance lui-même une fois** avec la bonne valeur (sous-processus). La valeur effective est enregistrée dans le JSON. |
 | Les opérations TensorFlow n'étaient pas déterministes | `keras.utils.set_random_seed(seed)` et `tf.config.experimental.enable_op_determinism()` ; lectures `tf.data` en mode déterministe |
 
-**Vérification de répétabilité (faite le 22 novembre 2026, Docker, commit `06a6b16`) :** E0 a été entraîné deux fois avec `--seed 42` (`out/e0` et `out/e0_repetition`). Résultat :
+**Vérification de répétabilité (faite le 22 novembre 2026, Docker, commit `7eadea6`) :** E0 a été entraîné deux fois avec `--seed 42` (`out/e0` et `out/e0_repetition`). Résultat :
 
 - `historique.csv`, `predictions_val.csv` et `predictions_test.csv` sont **identiques octet pour octet**, logits compris ;
 - les 28 tenseurs de poids sont **identiques bit à bit** (`sha256_poids` = `ea03ff2de6978f61…` dans les deux cas) ;
@@ -103,7 +103,7 @@ python train_cnn_e0.py --root data/long2023 --splits out/long2023 --out out/cont
 
 **Observation déjà faite (14 novembre, essai de 6 époques, mélange actif, momentum 0,99) :** en mode évaluation, le modèle prédisait `yellow_rust` pour **toutes** les images, y compris celles du train, alors qu'en mode entraînement les prédictions étaient variées. Ce constat est compatible avec l'hypothèse BatchNorm, mais ne la démontre pas sur un entraînement complet.
 
-**Exécutée le 22 novembre 2026** (Docker, commit `06a6b16`). Résultats :
+**Exécutée le 22 novembre 2026** (Docker, commit `7eadea6`). Résultats :
 
 | Momentum | Époques | Époque retenue | val_loss retenue | Macro-F1 val | Macro-F1 test | Prédictions val par classe (BR, H, PM, S, YR) |
 |---|---|---|---|---|---|---|
@@ -122,7 +122,7 @@ Effectifs réels de validation : [20, 19, 25, 53, 36].
 
 ## 6. Export LiteRT et benchmark PC (R10)
 
-**Exécution :** Docker, commit `04421ad`, sorties dans `out/e0/`.
+**Exécution :** Docker, commit `80a9995`, sorties dans `out/e0/`.
 
 ### Parité Keras / LiteRT (`rapport_parite.json`)
 

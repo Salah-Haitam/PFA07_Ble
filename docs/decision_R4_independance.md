@@ -50,7 +50,7 @@ Le Nikon D3200 n'apparaît **que** dans les classes septoriose et rouille jaune,
 
 ## 6. Mesure empirique : E0 réentraîné sur la partition par séance
 
-Même code, même graine (42), même environnement Docker (commit `ed2d79f`). Seule la partition change. Sorties dans `out/e0_seances60/`.
+Même code, même graine (42), même environnement Docker (commit `96868e3`). Seule la partition change. Sorties dans `out/e0_seances60/`.
 
 | E0 | Effectifs train / val / test | Époque retenue | Macro-F1 val | Macro-F1 test | Accuracy test | R6 strict |
 |---|---|---|---|---|---|---|
