@@ -9,4 +9,5 @@ Chaque ligne indique quand un jeu d'évaluation a été regardé, pourquoi, et s
 | 22/11/2026 | test interne, partition par séance (157 images) | 96868e3 | E0 réentraîné sur la partition par séance (R4) | non |
 | 22/11/2026 | test interne, partition par séance | b2045ab | campagne S5–S6 : évaluation finale d'E0, E1, E2 après choix sur la validation | non : E1 choisi sur la validation (E2 meilleur sur le test, non retenu) |
 | 29/11/2026 | test interne, partition par séance | (ce commit et suivants) | R4 : ré-analyse descriptive des prédictions S5–S6 déjà calculées (écarts par graine, bootstrap par séance) | non (aucun nouveau modèle, aucun choix) |
+| 04/12/2026 | test interne et validation, partition par séance : **images seules**, sans aucune prédiction | (commit de `docs/methode_R3_inspection.md`) | R3 : inspection visuelle des 244 paires limites (même feuille ? même plante ?), à l'aveugle de la partition | non : la partition est gelée (protocole S7 § 2), aucun modèle n'est concerné |
 | — | **Getachew** | — | **jamais consulté** | — |
