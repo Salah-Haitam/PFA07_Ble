@@ -16,14 +16,14 @@ python verifier_gel.py
 | D06 | `docs/fiche_inspection_R5.md` | `450c13b39400df5cb05f8e09aafab75f46439a2d891396b3d72c95892e9101af` | équipe |
 | D09 | `docs/decision_R4_independance.md` | `3387fb280cfd2107852f467c8b9a0192d143590edc1cf61d0aca08f94e8ce158` | équipe **et encadrant** |
 | D13 | `docs/protocole_S7.md` | `be64de9e0ede8afa48696aaa18173154fc60105a0b38619c61e8d0b9a15910e6` | équipe |
-| D17 | `docs/methode_R3_inspection.md` | `d3177778c8ffa369d04c60cc5b329e99f521e00510451d57e81f6a0a76780d5d` | équipe |
-| REG | `docs/registre_decisions.md` (version du 04/12/2026) | `ad7b407e0fde23ba2c362f825ac20e7b542d90202fd16ec2c08d2cafdf0b325d` | équipe **et encadrant** |
+| D19 | `docs/methode_R3_inspection.md` (version du 05/12/2026) | `78be2692783ab2363d8125707792a7be7211c76d473d8867f2b71a4f8d442087` | équipe |
+| REG | `docs/registre_decisions.md` (version du 05/12/2026) | `97188a50912247be9626f21f94691188088e972e8239c09b516fa3dce6406aec` | équipe **et encadrant** |
 
 ## 2. Signatures de l'équipe
 
 En signant, chaque membre atteste avoir relu les six documents ci-dessus dans la version identifiée par leur empreinte, et en approuver le contenu.
 
-| Membre | D01 | D06 | D09 | D13 | D17 | REG | Date | Signature |
+| Membre | D01 | D06 | D09 | D13 | D19 | REG | Date | Signature |
 |---|---|---|---|---|---|---|---|---|
 | IKTACHE Chouaib | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | | |
 | ZAKI Rim | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | | |

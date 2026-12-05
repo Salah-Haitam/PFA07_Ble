@@ -34,8 +34,9 @@ Statut : **gelée** (ne change plus), **appliquée** (en vigueur, validée par l
 | D14 | 29/11 | La partition 60 s **ne change plus**, quels que soient les résultats de R3 | aucune | `docs/protocole_S7.md` § 2 | gelée |
 | D15 | 29/11 | Règle d'adoption des ablations R7/R8 : gain de validation ≥ **0,012** (un écart-type entre graines d'E1). **Précision (expertise S7) :** c'est un **seuil pratique** fixé à l'avance, **pas un test statistique** ; il ne garantit rien sur de nouvelles parcelles | validation S5–S6 | `docs/protocole_S7.md` § 4 | appliquée |
 | D16 | 29/11 | Essai R9 sur l'A52 : 10 tenseurs fixes de **validation**, 2 par classe | validation | `out/r9_android/` | gelée |
-| D17 | 04/12 | Inspection R3 **exhaustive** (244 paires), **2 annotateurs anonymes** et un arbitre pour les désaccords, à l'aveugle de la partition ; critères, arbitrage et conséquences fixés avant l'annotation | aucune (images sans prédiction) | `docs/methode_R3_inspection.md` | appliquée |
+| D17 | 04/12 | Inspection R3 **exhaustive** (244 paires), **2 annotateurs anonymes** et un arbitre pour les désaccords, à l'aveugle de la partition ; critères, arbitrage et conséquences fixés avant l'annotation | aucune (images sans prédiction) | `docs/methode_R3_inspection.md`, commit `80102b3` | **remplacée par D19** (aucun verdict produit) |
 | D18 | 04/12 | Les 12 « verdicts » R3 du 29/11 sont requalifiés en **propositions** (une personne, vignettes réduites) ; ils ne comptent pas comme verdicts | — | `docs/methode_R3_inspection.md` § 1 | gelée |
+| D19 | 05/12 | **Écart à D17**, avant toute annotation : R3 porte sur **60 paires tirées au hasard** parmi les 244 (stratifiées par écart de temps, graine 20261205) ; 2 annotateurs anonymes jugent seuls, puis règlent leurs désaccords **par consensus**, sans arbitre ; critères et conséquences inchangés | aucune (tirage sur l'écart de temps seul) | `docs/methode_R3_inspection.md` § 2 et § 7, `out/r3/inspection/echantillon.csv` | appliquée |
 
 ## 3. Décisions à prendre avant S8 (réponses de l'encadrant aux questions Q1–Q7 du livrable S7)
 
@@ -56,3 +57,4 @@ Elles seront **écrites dans `docs/protocole_S8.md` et commitées avant tout ess
 | Date | Modification |
 |---|---|
 | 04/12/2026 | Création : D01 à D18, règles de modification, décisions à prendre avant S8 |
+| 05/12/2026 | Ajout de D19 (écart R3 : échantillon aléatoire de 60 paires, consensus) ; D17 marquée remplacée |
