@@ -35,6 +35,7 @@ En signant, chaque membre atteste avoir relu les six documents ci-dessus dans la
 |---|---|---|---|---|
 | D01 Avenant : changement de culture tomate → blé | | | | |
 | D09 Partition principale par séance photo (60 s) | | | | |
+| D20 Inspection R3 jugée par un assistant IA et un contrôle automatique (et non par l'équipe) | | | | |
 | REG Registre des décisions et règles de modification | | | | |
 
 Pr. Mohammed MESTARI
