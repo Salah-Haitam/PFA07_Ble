@@ -1,0 +1,61 @@
+id_paire,ecart_s,appareil,id_a,classe_a,partition_a,id_b,classe_b,partition_b,verdict_ia,signal_automatique,inliers,verdict_final,mode,contexte_identique
+P002,60.4,Apple iPhone 7,img000838,yellow_rust,train,img000846,yellow_rust,test,PD,non,7,PD,concordance,oui
+P003,60.6,Apple iPhone SE,img000916,yellow_rust,val,img000917,yellow_rust,train,PD,non,7,PD,concordance,oui
+P004,60.7,Apple iPhone 7,img000142,healthy,train,img000143,healthy,val,PD,non,10,PD,concordance,oui
+P010,62.0,Apple iPhone SE,img000915,yellow_rust,test,img000916,yellow_rust,val,PD,non,7,PD,concordance,oui
+P014,63.1,NIKON CORPORATION NIKON D3200,img000848,yellow_rust,test,img000849,yellow_rust,train,PD,non,10,PD,concordance,oui
+P019,65.5,NIKON CORPORATION NIKON D3200,img000515,septoria,val,img000516,septoria,train,PD,non,9,PD,concordance,oui
+P024,68.0,NIKON CORPORATION NIKON D3200,img000652,septoria,val,img000653,septoria,test,PD,non,0,PD,concordance,oui
+P034,72.6,Apple iPhone 7,img000191,healthy,test,img000204,healthy,train,PD,non,9,PD,concordance,oui
+P051,81.4,Apple iPhone 7,img000037,brown_rust,train,img000038,brown_rust,val,PD,non,9,PD,concordance,oui
+P052,82.5,Apple iPhone 7,img000923,yellow_rust,train,img000924,yellow_rust,val,PD,non,11,PD,concordance,oui
+P053,82.8,NIKON CORPORATION NIKON D3200,img000520,septoria,test,img000521,septoria,val,PD,non,9,PD,concordance,oui
+P054,82.8,NIKON CORPORATION NIKON D3200,img000568,septoria,val,img000569,septoria,train,PD,non,8,PD,concordance,oui
+P056,83.1,Apple iPhone 7,img000973,yellow_rust,test,img000974,yellow_rust,train,PD,non,9,PD,concordance,oui
+P057,83.2,Apple iPhone 7,img000680,septoria,val,img000681,septoria,test,PD,non,13,PD,concordance,oui
+P068,90.9,NIKON CORPORATION NIKON D3200,img000506,septoria,val,img000507,septoria,train,PD,non,8,PD,concordance,oui
+P071,92.8,NIKON CORPORATION NIKON D3200,img000550,septoria,test,img000551,septoria,train,PD,non,9,PD,concordance,oui
+P072,93.3,Apple iPhone 7,img000809,yellow_rust,test,img000810,yellow_rust,train,PD,non,10,PD,concordance,oui
+P073,94.4,NIKON CORPORATION NIKON D3200,img000575,septoria,train,img000576,septoria,val,PD,non,9,PD,concordance,oui
+P080,98.5,NIKON CORPORATION NIKON D3200,img000653,septoria,test,img000654,septoria,val,PD,non,9,PD,concordance,oui
+P081,98.6,Apple iPhone 7,img000053,brown_rust,train,img000054,brown_rust,val,MP,non,9,MP,reexamen,oui
+P082,98.6,NIKON CORPORATION NIKON D3200,img000578,septoria,val,img000582,septoria,test,PD,non,10,PD,concordance,oui
+P084,99.3,Apple iPhone 7,img000938,yellow_rust,val,img000939,yellow_rust,train,PD,non,8,PD,concordance,oui
+P088,103.4,Apple iPhone 7,img000396,powdery_mildew,train,img000400,powdery_mildew,test,PD,non,9,PD,concordance,oui
+P093,106.3,NIKON CORPORATION NIKON D3200,img000528,septoria,train,img000529,septoria,test,PD,non,7,PD,concordance,oui
+P095,108.0,Apple iPhone 7,img000830,yellow_rust,train,img000831,yellow_rust,val,PD,non,10,PD,concordance,oui
+P103,116.3,Apple iPhone 7,img000677,septoria,train,img000678,septoria,test,PD,non,9,PD,concordance,non
+P106,117.9,Apple iPhone 7,img000197,healthy,train,img000198,healthy,test,PD,non,8,PD,concordance,oui
+P112,120.4,NIKON CORPORATION NIKON D3200,img000641,septoria,train,img000642,septoria,val,PD,non,9,PD,concordance,oui
+P122,126.7,Apple iPhone 7,img000400,powdery_mildew,test,img000401,powdery_mildew,train,PD,non,10,PD,concordance,oui
+P135,138.3,Apple iPhone 7,img000046,brown_rust,val,img000047,brown_rust,train,PD,non,9,PD,concordance,oui
+P152,155.2,Apple iPhone 7,img000846,yellow_rust,test,img000854,yellow_rust,val,PD,non,9,PD,concordance,oui
+P159,159.4,Apple iPhone 7,img000943,yellow_rust,test,img000944,yellow_rust,train,PD,non,9,PD,concordance,oui
+P166,165.3,Apple iPhone 7,img000450,septoria,train,img000451,septoria,test,PD,non,11,PD,concordance,oui
+P169,167.0,motorola moto g(6) play,img000339,powdery_mildew,val,img000341,powdery_mildew,test,PD,non,10,PD,concordance,oui
+P172,168.9,Apple iPhone 7,img000236,healthy,test,img000237,healthy,train,PD,non,10,PD,concordance,oui
+P175,172.5,Apple iPhone 7,img000039,brown_rust,val,img000040,brown_rust,test,PD,non,8,PD,concordance,oui
+P176,173.8,Apple iPhone 7,img000927,yellow_rust,val,img000928,yellow_rust,test,PD,non,11,PD,concordance,oui
+P178,178.0,samsung SM-G920F,img000317,powdery_mildew,val,img000327,powdery_mildew,train,PD,non,12,PD,concordance,oui
+P182,181.0,motorola moto g(6) play,img000328,powdery_mildew,val,img000329,powdery_mildew,train,PD,non,11,PD,concordance,oui
+P183,181.6,Apple iPhone 7,img000148,healthy,val,img000169,healthy,train,PD,non,11,PD,concordance,oui
+P184,183.7,Apple iPhone 7,img000388,powdery_mildew,val,img000389,powdery_mildew,train,PD,non,11,PD,concordance,oui
+P187,186.5,Apple iPhone 7,img000183,healthy,train,img000184,healthy,test,PD,non,11,PD,concordance,oui
+P188,188.0,motorola moto g(6) play,img000334,powdery_mildew,test,img000335,powdery_mildew,train,PD,non,10,PD,concordance,oui
+P195,205.2,NIKON CORPORATION NIKON D3200,img000883,yellow_rust,train,img000790,yellow_rust,test,PD,non,9,PD,concordance,oui
+P196,210.7,Apple iPhone 7,img000762,yellow_rust,test,img000763,yellow_rust,train,PD,non,9,PD,concordance,oui
+P197,210.9,NIKON CORPORATION NIKON D3200,img000577,septoria,val,img000579,septoria,train,PD,non,9,PD,concordance,oui
+P198,212.6,motorola moto g(6),img000017,brown_rust,train,img000078,brown_rust,val,PD,non,0,PD,concordance,oui
+P205,223.6,Apple iPhone 7,img000950,yellow_rust,test,img000951,yellow_rust,train,PD,non,7,PD,concordance,oui
+P206,224.2,Apple iPhone 7,img000407,powdery_mildew,val,img000409,powdery_mildew,train,PD,non,9,PD,concordance,oui
+P208,228.0,motorola moto g(6) play,img000337,powdery_mildew,train,img000338,powdery_mildew,val,PD,non,10,PD,concordance,oui
+P219,241.6,Apple iPhone 7,img000173,healthy,train,img000175,healthy,test,PD,non,9,PD,concordance,oui
+P223,250.7,Apple iPhone 7,img000093,brown_rust,test,img000094,brown_rust,train,PD,non,7,PD,concordance,oui
+P225,253.0,NIKON CORPORATION NIKON D3200,img000897,yellow_rust,test,img000898,yellow_rust,train,PD,non,8,PD,concordance,oui
+P227,256.7,NIKON CORPORATION NIKON D3200,img000650,septoria,train,img000651,septoria,val,PD,non,9,PD,concordance,oui
+P228,256.9,NIKON CORPORATION NIKON D3200,img000800,yellow_rust,val,img000903,yellow_rust,test,PD,non,0,PD,concordance,oui
+P235,266.9,Apple iPhone 7,img000478,septoria,train,img000481,septoria,test,PD,non,11,PD,concordance,oui
+P236,275.1,Apple iPhone 7,img000217,healthy,test,img000230,healthy,train,PD,non,10,PD,concordance,oui
+P239,277.4,NIKON CORPORATION NIKON D3200,img000784,yellow_rust,test,img000785,yellow_rust,val,PD,non,0,PD,concordance,oui
+P240,277.6,motorola moto g(6),img000061,brown_rust,train,img000062,brown_rust,test,PD,non,7,PD,concordance,oui
+P241,278.2,NIKON CORPORATION NIKON D3200,img000714,septoria,train,img000733,septoria,test,PD,non,11,PD,concordance,oui

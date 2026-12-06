@@ -161,10 +161,9 @@ def controle(a):
             im.thumbnail((COTE_MAX, COTE_MAX))
             return np.asarray(im)
 
-    lignes = []
-    for p in paires:
-        ka, da = sift.detectAndCompute(gris(root / p["path_a"]), None)
-        kb, db = sift.detectAndCompute(gris(root / p["path_b"]), None)
+    def apparier(ga, gb):
+        ka, da = sift.detectAndCompute(ga, None)
+        kb, db = sift.detectAndCompute(gb, None)
         bons = []
         if da is not None and db is not None and len(ka) >= 2 and len(kb) >= 2:
             for m in bf.knnMatch(da, db, k=2):
@@ -176,13 +175,34 @@ def controle(a):
             _, masque = cv2.findFundamentalMat(pa, pb, cv2.FM_RANSAC, 3.0, 0.99)
             inliers = int(masque.sum()) if masque is not None else 0
         prop = inliers / len(bons) if bons else 0.0
-        signal = "oui" if inliers >= SEUIL_INLIERS and prop >= SEUIL_PROPORTION else "non"
+        return ka, kb, bons, inliers, prop, inliers >= SEUIL_INLIERS and prop >= SEUIL_PROPORTION
+
+    lignes = []
+    for p in paires:
+        ka, kb, bons, inliers, prop, sig = apparier(gris(root / p["path_a"]), gris(root / p["path_b"]))
+        signal = "oui" if sig else "non"
         lignes.append({"id_paire": p["id_paire"], "points_a": len(ka), "points_b": len(kb), "correspondances": len(bons),
                        "inliers": inliers, "proportion": f"{prop:.3f}", "signal": signal})
         print(f"{p['id_paire']} correspondances {len(bons):4d} inliers {inliers:4d} proportion {prop:.2f} signal {signal}")
     with open(dest / CONTROLE, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(lignes[0])); w.writeheader(); w.writerows(lignes)
     print(f"{sum(l['signal'] == 'oui' for l in lignes)} paire(s) signalee(s) sur {len(lignes)} -> {dest / CONTROLE}")
+
+    # Controle positif (descriptif, ne modifie pas la regle) : chaque image A contre une copie d'elle-meme
+    # recadree a 80 % et tournee de 10 degres. Verifie que la methode reconnait bien une meme scene.
+    reconnues = 0
+    for p in paires:
+        with Image.open(root / p["path_a"]) as im:
+            im = ImageOps.exif_transpose(im).convert("L")
+            w, h = im.size
+            b = im.crop((int(.1 * w), int(.1 * h), int(.9 * w), int(.9 * h))).rotate(10, expand=False)
+            im.thumbnail((COTE_MAX, COTE_MAX)); b.thumbnail((COTE_MAX, COTE_MAX))
+            reconnues += apparier(np.asarray(im), np.asarray(b))[5]
+    resume = {"paires_signalees": sum(l["signal"] == "oui" for l in lignes), "paires": len(lignes),
+              "inliers_max": max(l["inliers"] for l in lignes),
+              "controle_positif": f"{reconnues}/{len(paires)} images reconnues (recadrage 80 % + rotation 10 deg)"}
+    (dest / "controle_automatique_resume.json").write_text(json.dumps(resume, indent=2, ensure_ascii=False), encoding="utf-8", newline="\n")
+    print(f"controle positif : {resume['controle_positif']}")
 
 
 def synthese(a):
@@ -263,6 +283,9 @@ def synthese(a):
            "a_reexaminer": a_regler,
            "pd_contexte_identique": sum(f["verdict_final"] == "PD" and f["contexte_identique"] == "oui" for f in finaux),
            "fuites_residuelles_train_val_test": len(fuites), "images_val_test_concernees": imgs_vt}
+    if (dest / "controle_automatique_resume.json").exists():
+        r = json.loads((dest / "controle_automatique_resume.json").read_text(encoding="utf-8"))
+        res["controle_positif"] = r["controle_positif"]; res["inliers_max_echantillon"] = r["inliers_max"]
     (dest / "synthese_R3.json").write_text(json.dumps(res, indent=2, ensure_ascii=False), encoding="utf-8", newline="\n")
 
     L = ["# R3 : synthese de l'inspection des paires limites (echantillon aleatoire)", "",
@@ -275,6 +298,7 @@ def synthese(a):
          "| Repartition des verdicts IA | " + ", ".join(f"{k} : {v}" for k, v in sorted(res['repartition_ia'].items())) + " |",
          f"| Paires signalees par le controle automatique | {res['paires_signalees_automatiquement']} / {n} |",
          f"| Concordance IA / controle automatique | {res['concordance']} / {n} |",
+         f"| Controle positif de la methode automatique | {res.get('controle_positif', 'non calcule')} |",
          f"| Desaccords reexamines | {len(desaccords)} (`desaccords.csv`) |",
          f"| Verdicts finaux | {res['verdicts_finaux']} / {n} |",
          "| Repartition finale | " + ", ".join(f"{k} : {v}" for k, v in sorted(res['repartition_finale'].items())) + " |",

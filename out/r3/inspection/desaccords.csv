@@ -1,0 +1,2 @@
+id_paire,verdict_ia,signal_automatique,inliers,proportion,verdict_final,justification
+P081,MP,non,9,0.409,MP,"reexamen a pleine resolution (images de 567x756) : ni indice net ni indice contraire d une meme plante. Le controle automatique ne retrouve pas la meme scene (9 inliers), ce qui est attendu si l angle de vue change. Hesitation MP/PD maintenue, regle de prudence : MP"

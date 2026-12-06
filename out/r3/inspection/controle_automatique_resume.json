@@ -1,0 +1,6 @@
+{
+  "paires_signalees": 0,
+  "paires": 60,
+  "inliers_max": 13,
+  "controle_positif": "60/60 images reconnues (recadrage 80 % + rotation 10 deg)"
+}

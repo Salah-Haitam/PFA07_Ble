@@ -1,0 +1,27 @@
+{
+  "statut": "COMPLET",
+  "paires": 60,
+  "population": 244,
+  "graine": 20261205,
+  "jugements": "verdict visuel d'un assistant IA + controle automatique SIFT/RANSAC (ecart D20)",
+  "verdicts_finaux": 60,
+  "repartition_ia": {
+    "PD": 59,
+    "MP": 1
+  },
+  "repartition_finale": {
+    "PD": 59,
+    "MP": 1
+  },
+  "paires_signalees_automatiquement": 0,
+  "concordance": 59,
+  "desaccords": 1,
+  "a_reexaminer": [],
+  "pd_contexte_identique": 58,
+  "fuites_residuelles_train_val_test": 1,
+  "images_val_test_concernees": [
+    "img000054"
+  ],
+  "controle_positif": "60/60 images reconnues (recadrage 80 % + rotation 10 deg)",
+  "inliers_max_echantillon": 13
+}
