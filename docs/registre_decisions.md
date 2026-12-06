@@ -36,7 +36,8 @@ Statut : **gelée** (ne change plus), **appliquée** (en vigueur, validée par l
 | D16 | 29/11 | Essai R9 sur l'A52 : 10 tenseurs fixes de **validation**, 2 par classe | validation | `out/r9_android/` | gelée |
 | D17 | 04/12 | Inspection R3 **exhaustive** (244 paires), **2 annotateurs anonymes** et un arbitre pour les désaccords, à l'aveugle de la partition ; critères, arbitrage et conséquences fixés avant l'annotation | aucune (images sans prédiction) | `docs/methode_R3_inspection.md`, commit `80102b3` | **remplacée par D19** (aucun verdict produit) |
 | D18 | 04/12 | Les 12 « verdicts » R3 du 29/11 sont requalifiés en **propositions** (une personne, vignettes réduites) ; ils ne comptent pas comme verdicts | — | `docs/methode_R3_inspection.md` § 1 | gelée |
-| D19 | 05/12 | **Écart à D17**, avant toute annotation : R3 porte sur **60 paires tirées au hasard** parmi les 244 (stratifiées par écart de temps, graine 20261205) ; 2 annotateurs anonymes jugent seuls, puis règlent leurs désaccords **par consensus**, sans arbitre ; critères et conséquences inchangés | aucune (tirage sur l'écart de temps seul) | `docs/methode_R3_inspection.md` § 2 et § 7, `out/r3/inspection/echantillon.csv` | appliquée |
+| D19 | 05/12 | **Écart à D17**, avant toute annotation : R3 porte sur **60 paires tirées au hasard** parmi les 244 (stratifiées par écart de temps, graine 20261205) ; 2 annotateurs anonymes jugent seuls, puis règlent leurs désaccords **par consensus**, sans arbitre ; critères et conséquences inchangés | aucune (tirage sur l'écart de temps seul) | `docs/methode_R3_inspection.md` § 2 et § 7, `out/r3/inspection/echantillon.csv` | appliquée (échantillon) ; annotateurs **remplacés par D20** |
+| D20 | 06/12 | **Écart à D19** : l'équipe ne fait pas l'annotation. Jugement 1 = verdict visuel d'un **assistant IA**, déclaré comme tel ; jugement 2 = **contrôle automatique** par points-clés (SIFT + RANSAC, au moins 40 inliers et 30 %), règle fixée avant calcul ; désaccords réexaminés et justifiés. Les verdicts **ne sont pas** ceux de l'équipe : **soumis à l'appréciation de l'encadrant** | images de l'échantillon, sans partition ni prédiction | `docs/methode_R3_inspection.md` § 4 et § 8 | **à valider** (encadrant) |
 
 ## 3. Décisions à prendre avant S8 (réponses de l'encadrant aux questions Q1–Q7 du livrable S7)
 
@@ -58,3 +59,4 @@ Elles seront **écrites dans `docs/protocole_S8.md` et commitées avant tout ess
 |---|---|
 | 04/12/2026 | Création : D01 à D18, règles de modification, décisions à prendre avant S8 |
 | 05/12/2026 | Ajout de D19 (écart R3 : échantillon aléatoire de 60 paires, consensus) ; D17 marquée remplacée |
+| 06/12/2026 | Ajout de D20 (écart R3 : jugement par assistant IA et contrôle automatique, à valider par l'encadrant) |

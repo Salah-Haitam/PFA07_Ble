@@ -1,0 +1,61 @@
+﻿id_paire;planche;ecart_s;appareil;classe_a;chemin_a;classe_b;chemin_b;verdict;contexte_identique;commentaire
+P002;01;60.4;Apple iPhone 7;yellow_rust;data/long2023/yellow_rust/YellowRust227.png;yellow_rust;data/long2023/yellow_rust/YellowRust240.png;PD;oui;
+P003;01;60.6;Apple iPhone SE;yellow_rust;data/long2023/yellow_rust/YellowRust3518.png;yellow_rust;data/long2023/yellow_rust/YellowRust3523.png;PD;oui;
+P004;01;60.7;Apple iPhone 7;healthy;data/long2023/healthy/Healthy1280.png;healthy;data/long2023/healthy/Healthy1298.png;PD;oui;
+P010;01;62.0;Apple iPhone SE;yellow_rust;data/long2023/yellow_rust/YellowRust3516.png;yellow_rust;data/long2023/yellow_rust/YellowRust3518.png;PD;oui;
+P014;01;63.1;NIKON CORPORATION NIKON D3200;yellow_rust;data/long2023/yellow_rust/YellowRust2430.png;yellow_rust;data/long2023/yellow_rust/YellowRust2440.png;PD;oui;
+P019;01;65.5;NIKON CORPORATION NIKON D3200;septoria;data/long2023/septoria/Septoria2700.png;septoria;data/long2023/septoria/Septoria2709.png;PD;oui;
+P024;01;68.0;NIKON CORPORATION NIKON D3200;septoria;data/long2023/septoria/Septoria5201.png;septoria;data/long2023/septoria/Septoria5224.png;PD;oui;
+P034;01;72.6;Apple iPhone 7;healthy;data/long2023/healthy/Healthy1961.png;healthy;data/long2023/healthy/Healthy2201.png;PD;oui;
+P051;02;81.4;Apple iPhone 7;brown_rust;data/long2023/brown_rust/BrownRust1682.png;brown_rust;data/long2023/brown_rust/BrownRust1696.png;PD;oui;
+P052;02;82.5;Apple iPhone 7;yellow_rust;data/long2023/yellow_rust/YellowRust3610.png;yellow_rust;data/long2023/yellow_rust/YellowRust3621.png;PD;oui;
+P053;02;82.8;NIKON CORPORATION NIKON D3200;septoria;data/long2023/septoria/Septoria2780.png;septoria;data/long2023/septoria/Septoria2798.png;PD;oui;examinee a pleine resolution
+P054;02;82.8;NIKON CORPORATION NIKON D3200;septoria;data/long2023/septoria/Septoria3728.png;septoria;data/long2023/septoria/Septoria3751.png;PD;oui;examinee a pleine resolution
+P056;02;83.1;Apple iPhone 7;yellow_rust;data/long2023/yellow_rust/YellowRust464.png;yellow_rust;data/long2023/yellow_rust/YellowRust476.png;PD;oui;
+P057;02;83.2;Apple iPhone 7;septoria;data/long2023/septoria/Septoria5712.png;septoria;data/long2023/septoria/Septoria5727.png;PD;oui;
+P068;02;90.9;NIKON CORPORATION NIKON D3200;septoria;data/long2023/septoria/Septoria2517.png;septoria;data/long2023/septoria/Septoria2533.png;PD;oui;examinee a pleine resolution
+P071;02;92.8;NIKON CORPORATION NIKON D3200;septoria;data/long2023/septoria/Septoria3392.png;septoria;data/long2023/septoria/Septoria3403.png;PD;oui;examinee a pleine resolution
+P072;03;93.3;Apple iPhone 7;yellow_rust;data/long2023/yellow_rust/YellowRust1878.png;yellow_rust;data/long2023/yellow_rust/YellowRust1897.png;PD;oui;
+P073;03;94.4;NIKON CORPORATION NIKON D3200;septoria;data/long2023/septoria/Septoria3865.png;septoria;data/long2023/septoria/Septoria3882.png;PD;oui;examinee a pleine resolution
+P080;03;98.5;NIKON CORPORATION NIKON D3200;septoria;data/long2023/septoria/Septoria5224.png;septoria;data/long2023/septoria/Septoria5252.png;PD;oui;
+P081;03;98.6;Apple iPhone 7;brown_rust;data/long2023/brown_rust/BrownRust1935.png;brown_rust;data/long2023/brown_rust/BrownRust1953.png;MP;oui;"hesitation MP/PD : feuille a pustules et epis voisins semblables sous un autre angle, sans indice net ; regle de prudence"
+P082;03;98.6;NIKON CORPORATION NIKON D3200;septoria;data/long2023/septoria/Septoria393.png;septoria;data/long2023/septoria/Septoria403.png;PD;oui;examinee a pleine resolution
+P084;03;99.3;Apple iPhone 7;yellow_rust;data/long2023/yellow_rust/YellowRust3835.png;yellow_rust;data/long2023/yellow_rust/YellowRust3841.png;PD;oui;
+P088;03;103.4;Apple iPhone 7;powdery_mildew;data/long2023/powdery_mildew/Mildew676.png;powdery_mildew;data/long2023/powdery_mildew/Mildew703.png;PD;oui;meme dispositif (pots, serre), feuilles differentes
+P093;03;106.3;NIKON CORPORATION NIKON D3200;septoria;data/long2023/septoria/Septoria2953.png;septoria;data/long2023/septoria/Septoria2975.png;PD;oui;examinee a pleine resolution
+P095;04;108.0;Apple iPhone 7;yellow_rust;data/long2023/yellow_rust/YellowRust2167.png;yellow_rust;data/long2023/yellow_rust/YellowRust2187.png;PD;oui;
+P103;04;116.3;Apple iPhone 7;septoria;data/long2023/septoria/Septoria5643.png;septoria;data/long2023/septoria/Septoria5675.png;PD;non;sol nu sombre en A, vegetation dense en B
+P106;04;117.9;Apple iPhone 7;healthy;data/long2023/healthy/Healthy2083.png;healthy;data/long2023/healthy/Healthy2137.png;PD;oui;
+P112;04;120.4;NIKON CORPORATION NIKON D3200;septoria;data/long2023/septoria/Septoria5024.png;septoria;data/long2023/septoria/Septoria5047.png;PD;oui;examinee a pleine resolution
+P122;04;126.7;Apple iPhone 7;powdery_mildew;data/long2023/powdery_mildew/Mildew703.png;powdery_mildew;data/long2023/powdery_mildew/Mildew731.png;PD;oui;meme dispositif (pots, serre), feuilles differentes
+P135;04;138.3;Apple iPhone 7;brown_rust;data/long2023/brown_rust/BrownRust1814.png;brown_rust;data/long2023/brown_rust/BrownRust1823.png;PD;oui;
+P152;04;155.2;Apple iPhone 7;yellow_rust;data/long2023/yellow_rust/YellowRust240.png;yellow_rust;data/long2023/yellow_rust/YellowRust253.png;PD;oui;
+P159;04;159.4;Apple iPhone 7;yellow_rust;data/long2023/yellow_rust/YellowRust3917.png;yellow_rust;data/long2023/yellow_rust/YellowRust3947.png;PD;oui;"examinee a pleine resolution ; feuilles differentes, meme rang"
+P166;05;165.3;Apple iPhone 7;septoria;data/long2023/septoria/Septoria1531.png;septoria;data/long2023/septoria/Septoria1545.png;PD;oui;
+P169;05;167.0;motorola moto g(6) play;powdery_mildew;data/long2023/powdery_mildew/Mildew2347.png;powdery_mildew;data/long2023/powdery_mildew/Mildew2378.png;PD;oui;serre, pots differents
+P172;05;168.9;Apple iPhone 7;healthy;data/long2023/healthy/Healthy657.png;healthy;data/long2023/healthy/Healthy692.png;PD;oui;
+P175;05;172.5;Apple iPhone 7;brown_rust;data/long2023/brown_rust/BrownRust1704.png;brown_rust;data/long2023/brown_rust/BrownRust1719.png;PD;oui;
+P176;05;173.8;Apple iPhone 7;yellow_rust;data/long2023/yellow_rust/YellowRust3665.png;yellow_rust;data/long2023/yellow_rust/YellowRust3703.png;PD;oui;
+P178;05;178.0;samsung SM-G920F;powdery_mildew;data/long2023/powdery_mildew/Mildew190.png;powdery_mildew;data/long2023/powdery_mildew/Mildew213.png;PD;oui;
+P182;05;181.0;motorola moto g(6) play;powdery_mildew;data/long2023/powdery_mildew/Mildew2152.png;powdery_mildew;data/long2023/powdery_mildew/Mildew2181.png;PD;oui;serre, pots differents
+P183;05;181.6;Apple iPhone 7;healthy;data/long2023/healthy/Healthy134.png;healthy;data/long2023/healthy/Healthy159.png;PD;oui;
+P184;06;183.7;Apple iPhone 7;powdery_mildew;data/long2023/powdery_mildew/Mildew529.png;powdery_mildew;data/long2023/powdery_mildew/Mildew548.png;PD;oui;
+P187;06;186.5;Apple iPhone 7;healthy;data/long2023/healthy/Healthy1784.png;healthy;data/long2023/healthy/Healthy1843.png;PD;oui;
+P188;06;188.0;motorola moto g(6) play;powdery_mildew;data/long2023/powdery_mildew/Mildew2276.png;powdery_mildew;data/long2023/powdery_mildew/Mildew2297.png;PD;oui;serre, pots differents
+P195;06;205.2;NIKON CORPORATION NIKON D3200;yellow_rust;data/long2023/yellow_rust/YellowRust3011.png;yellow_rust;data/long2023/yellow_rust/YellowRust1493.png;PD;oui;examinee a pleine resolution
+P196;06;210.7;Apple iPhone 7;yellow_rust;data/long2023/yellow_rust/YellowRust1046.png;yellow_rust;data/long2023/yellow_rust/YellowRust1067.png;PD;oui;
+P197;06;210.9;NIKON CORPORATION NIKON D3200;septoria;data/long2023/septoria/Septoria3907.png;septoria;data/long2023/septoria/Septoria3939.png;PD;oui;examinee a pleine resolution
+P198;06;212.6;motorola moto g(6);brown_rust;data/long2023/brown_rust/BrownRust1339.png;brown_rust;data/long2023/brown_rust/BrownRust2453.png;PD;oui;
+P205;06;223.6;Apple iPhone 7;yellow_rust;data/long2023/yellow_rust/YellowRust4019.png;yellow_rust;data/long2023/yellow_rust/YellowRust4053.png;PD;oui;"examinee a pleine resolution ; croisements de feuilles differents"
+P206;07;224.2;Apple iPhone 7;powdery_mildew;data/long2023/powdery_mildew/Mildew943.png;powdery_mildew;data/long2023/powdery_mildew/Mildew984.png;PD;oui;
+P208;07;228.0;motorola moto g(6) play;powdery_mildew;data/long2023/powdery_mildew/Mildew2307.png;powdery_mildew;data/long2023/powdery_mildew/Mildew2334.png;PD;oui;serre, pots differents
+P219;07;241.6;Apple iPhone 7;healthy;data/long2023/healthy/Healthy1640.png;healthy;data/long2023/healthy/Healthy1688.png;PD;oui;
+P223;07;250.7;Apple iPhone 7;brown_rust;data/long2023/brown_rust/BrownRust476.png;brown_rust;data/long2023/brown_rust/BrownRust501.png;PD;oui;
+P225;07;253.0;NIKON CORPORATION NIKON D3200;yellow_rust;data/long2023/yellow_rust/YellowRust3203.png;yellow_rust;data/long2023/yellow_rust/YellowRust3210.png;PD;oui;examinee a pleine resolution
+P227;07;256.7;NIKON CORPORATION NIKON D3200;septoria;data/long2023/septoria/Septoria5166.png;septoria;data/long2023/septoria/Septoria5192.png;PD;oui;
+P228;07;256.9;NIKON CORPORATION NIKON D3200;yellow_rust;data/long2023/yellow_rust/YellowRust1721.png;yellow_rust;data/long2023/yellow_rust/YellowRust3325.png;PD;oui;examinee a pleine resolution
+P235;07;266.9;Apple iPhone 7;septoria;data/long2023/septoria/Septoria1962.png;septoria;data/long2023/septoria/Septoria2015.png;PD;oui;
+P236;08;275.1;Apple iPhone 7;healthy;data/long2023/healthy/Healthy34.png;healthy;data/long2023/healthy/Healthy57.png;PD;oui;
+P239;08;277.4;NIKON CORPORATION NIKON D3200;yellow_rust;data/long2023/yellow_rust/YellowRust1402.png;yellow_rust;data/long2023/yellow_rust/YellowRust1423.png;PD;oui;"examinee a pleine resolution ; A floue"
+P240;08;277.6;motorola moto g(6);brown_rust;data/long2023/brown_rust/BrownRust2110.png;brown_rust;data/long2023/brown_rust/BrownRust2130.png;PD;oui;
+P241;08;278.2;NIKON CORPORATION NIKON D3200;septoria;data/long2023/septoria/Septoria634.png;septoria;data/long2023/septoria/Septoria672.png;PD;oui;
