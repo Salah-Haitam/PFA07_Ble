@@ -26,3 +26,12 @@ out/s5s6/**/*.keras
 
 # Presentation : gardee en local, hors du depot
 docs/presentation/
+
+# Documents de suivi du cours (livrables, rapports d'expertise, reponses, signatures) : gardes en local, hors du depot
+docs/livrables/
+docs/signatures/
+docs/explication_projet_PFA07.html
+docs/reponses_expertise_*.md
+docs/errata_livrable_*.md
+docs/correspondance_commits.md
+docs/presentation.zip

@@ -43,9 +43,11 @@ projet/
     ├── decision_R4_independance.md        R4 (à valider)
     ├── fiche_inspection_R5.md             R5 (à signer)
     ├── methodes_E0.md                     versions, graine, critère de sélection, contrôle BatchNorm
-    ├── errata_livrable_S3_S4.md           corrections du livrable S3–S4
-    ├── explication_projet_PFA07.html      explication illustrée du projet
-    └── livrables/                         livrables S2, S3–S4 et rapport d'expertise (PDF)
+    ├── protocole_S5_S6.md, protocole_S7.md, protocole_S8.md   protocoles commités avant les essais
+    ├── methode_R3_inspection.md           inspection des paires limites (R3)
+    ├── registre_decisions.md              décisions D01–D20 et règles de modification du protocole
+    ├── fiche_gel_S7.md                    empreintes SHA-256 des documents gelés (python verifier_gel.py)
+    └── journal_consultations_test.md      chaque consultation du test interne et de Getachew
 ```
 
 ## Installation
@@ -117,7 +119,6 @@ python benchmark_pc.py --model out/e0/cnn_e0_float32.tflite --threads 4
 | `audit_split.py` | Échoue si le dossier est absent ou vide, si une classe est manquante ou inattendue, si une partition est vide ou si une fuite est détectée ; option `--session-gap`. **La partition E0 reste identique, octet pour octet.** |
 | `train_cnn_e0.py` | `--seed` appliqué au mélange ; `PYTHONHASHSEED` effectif ; opérations déterministes ; matrices complètes, logits par image, époque retenue, SHA-256 du modèle et versions dans les sorties ; macro-F1 de validation par époque ; options `--bn-momentum` et `--monitor` |
 | Critère de sélection | `val_loss` conservé et justifié par écrit (`docs/methodes_E0.md`, section 4) |
-| Livrable S3–S4 | Errata (`docs/errata_livrable_S3_S4.md`) |
 
 ## Points encore ouverts
 
@@ -140,4 +141,4 @@ Les images sont présentes dans `data/` mais **exclues du dépôt Git** à cause
 | E1 MobileNetV3 dégelé (**retenu sur la validation**) | **0,867 ± 0,012** | 0,835 ± 0,023 | +0,206 [+0,145 ; +0,270] |
 | E2 EfficientNet-B0 dégelé | 0,835 ± 0,014 | 0,858 ± 0,006 | +0,229 [+0,166 ; +0,297] |
 
-Détails : `out/s5s6/comparaison.md`, protocole `docs/protocole_S5_S6.md`, livrable `docs/livrables/Livrable_S5_S6_PFA07_Ble.docx` (régénérable avec `docs/livrables/source_S5_S6/`). Les modèles `.keras` de la campagne (565 Mo) sont dans `out/s5s6/` mais pas dans Git.
+Détails : `out/s5s6/comparaison.md`, protocole `docs/protocole_S5_S6.md`. Les modèles `.keras` de la campagne (565 Mo) sont dans `out/s5s6/` mais pas dans Git.
