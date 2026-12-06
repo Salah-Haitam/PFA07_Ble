@@ -1,0 +1,415 @@
+PFA 07 - Detection des maladies du ble sur smartphone
+Executions principales du projet (S1 a S7), relancees et verifiees
+
+Date            : 06/12/2026 13:45
+Commit          : 29cb75c
+Python          : 3.11.9 (Windows 10)
+numpy           : 2.4.6
+PIL             : 13.0.0
+cv2             : 5.1.0
+
+Chaque etape est relancee dans un dossier temporaire (<tmp>) ; ses sorties sont comparees aux fichiers
+officiels commites (SHA-256, fins de ligne LF). IDENTIQUE = le resultat du projet se reproduit exactement.
+
+==============================================================================
+1. PARTITION PRINCIPALE PAR SEANCE PHOTO (D09) : 681 / 161 / 157
+Regroupe les photos prises par le meme appareil a moins de 60 s ; une seance n'est jamais coupee.
+==============================================================================
+$ python audit_split.py --root data/long2023 --out <tmp>/seances60 --seed 42 --classes brown_rust,healthy,powdery_mildew,septoria,yellow_rust --session-gap 60
+  regroupement par seance (ecart <= 60 s) : 0 image(s) sans date de prise de vue, laissees seules
+  999 fichiers | 999 retenus | 0 exclus | doublons exacts supprimables: 0 | groupes: 655
+  [code de retour 0]
+
+Comparaison avec les fichiers officiels :
+  IDENTIQUE  out/long2023_seances60/split_train.csv
+  IDENTIQUE  out/long2023_seances60/split_val.csv
+  IDENTIQUE  out/long2023_seances60/split_test.csv
+  IDENTIQUE  out/long2023_seances60/effectifs.csv
+
+==============================================================================
+2. R4 : ANALYSE DES SEANCES PHOTO (independance train / test)
+Mesure combien de seances la partition aleatoire d'origine coupait entre train et test.
+==============================================================================
+$ python analyse_independance.py --root data/long2023 --splits out/long2023 --out <tmp>/r4
+  {
+   "images": 999,
+   "images_sans_date": 0,
+   "appareils": [
+    [
+     "Apple iPhone 7",
+     537
+    ],
+    [
+     "NIKON CORPORATION NIKON D3200",
+     293
+    ],
+    [
+     "motorola moto g(6)",
+     41
+    ],
+    [
+     "samsung SM-G920F",
+     35
+    ],
+    [
+     "motorola moto g(6) play",
+     30
+    ],
+    [
+     "",
+     25
+    ],
+    [
+     "Apple iPhone 6",
+     19
+    ],
+    [
+     "Apple iPhone SE",
+     9
+    ],
+    [
+     "samsung SM-G950F",
+     8
+    ],
+    [
+     "SAMSUNG SM-G800F",
+     2
+    ]
+   ],
+   "couples_appareil_jour": 26,
+   "seuil_principal": {
+    "gap_s": 60.0,
+    "seances": 655,
+    "seances_de_plusieurs_images": 190,
+    "taille_max": 14,
+    "seances_coupees_entre_partitions": 109,
+    "images_dans_seances_coupees": 343,
+    "images_val_test_ayant_une_soeur_en_train": 141,
+    "seances_multi_classes": 4
+   },
+   "part_val_test_exposee": 0.461
+  }
+  {'gap_s': 5, 'seances': 968, 'seances_de_plusieurs_images': 31, 'taille_max': 2, 'seances_coupees_entre_partitions': 11, 'images_dans_seances_coupees': 22, 'images_val_test_ayant_une_soeur_en_train': 11, 'seances_multi_classes': 1}
+  {'gap_s': 30, 'seances': 817, 'seances_de_plusieurs_images': 128, 'taille_max': 11, 'seances_coupees_entre_partitions': 68, 'images_dans_seances_coupees': 179, 'images_val_test_ayant_une_soeur_en_train': 75, 'seances_multi_classes': 2}
+  {'gap_s': 60, 'seances': 655, 'seances_de_plusieurs_images': 190, 'taille_max': 14, 'seances_coupees_entre_partitions': 109, 'images_dans_seances_coupees': 343, 'images_val_test_ayant_une_soeur_en_train': 141, 'seances_multi_classes': 4}
+  {'gap_s': 300, 'seances': 169, 'seances_de_plusieurs_images': 119, 'taille_max': 71, 'seances_coupees_entre_partitions': 88, 'images_dans_seances_coupees': 863, 'images_val_test_ayant_une_soeur_en_train': 284, 'seances_multi_classes': 7}
+  {'gap_s': 1800, 'seances': 48, 'seances_de_plusieurs_images': 47, 'taille_max': 71, 'seances_coupees_entre_partitions': 45, 'images_dans_seances_coupees': 989, 'images_val_test_ayant_une_soeur_en_train': 303, 'seances_multi_classes': 4}
+  [code de retour 0]
+
+Comparaison avec les fichiers officiels :
+  IDENTIQUE  out/r4/r4_resume.json
+  IDENTIQUE  out/r4/r4_seuils.csv
+  IDENTIQUE  out/r4/seances_long2023.csv
+
+==============================================================================
+3. R3 : SENSIBILITE DU SEUIL DE SEANCE ET PAIRES LIMITES
+Seuils 30 / 60 / 120 / 300 s ; liste des 244 paires a 60-300 s de part et d'autre de la frontiere.
+==============================================================================
+$ python sensibilite_seances.py --root data/long2023 --splits out/long2023_seances60 --out <tmp>/r3
+  # R3 : sensibilite du seuil de seance (partition `out/long2023_seances60`, seuil retenu 60 s)
+
+  | Seuil | Seances | Seances >= 2 images (taille moy.) | Taille max | Seances coupees | Images val+test exposees |
+  |---|---|---|---|---|---|
+  | 30 s | 817 | 128 (2.42) | 11 | 0 | 0 / 318 (0.0 %) |
+  | 60 s | 655 | 190 (2.81) | 14 | 0 | 0 / 318 (0.0 %) |
+  | 120 s | 434 | 195 (3.9) | 39 | 80 | 177 / 318 (55.7 %) |
+  | 300 s | 169 | 119 (7.97) | 71 | 81 | 293 / 318 (92.1 %) |
+
+  Paires consecutives a 60–300 s dans des partitions differentes : **244** (dont 239 de meme classe, 217 entre le train et val/test). Les 12 plus proches sont dans `planche_paires_frontiere.png`, a inspecter a la main.
+  [code de retour 0]
+
+Comparaison avec les fichiers officiels :
+  IDENTIQUE  out/r3/sensibilite.json
+  IDENTIQUE  out/r3/paires_frontiere.csv
+
+==============================================================================
+4. CAMPAGNE D'ENTRAINEMENT S5-S6 (journal d'origine, NON relance)
+15 entrainements sur GPU le 22/11/2026 : E0 (CNN), E1 (MobileNetV3Large), E2 (EfficientNetB0), graines 42-46.
+==============================================================================
+  [2026-11-22 17:27:04] debut campagne | commit e37354e6733ea6631d13f996ea7dcf7fed0d8dd1 | graines 42 43 44 45 46
+  [2026-11-22 17:28:39] E0 seed 42 code=0 macro-F1 test 0.6630291946081421
+  macro-F1 test restreint aux 3 classes communes (R6, strict) 0.679755538579068
+  [2026-11-22 17:30:25] e1_mobilenetv3 seed 42 code=0 RESUME {"gel": {"epoque": 29, "val_macro_f1": 0.7812, "test_macro_f1": 0.8319, "duree_s": 39.7}, "degel": {"epoque": 15, "val_macro_f1": 0.8809, "test_macro_f1": 0.8715, "duree_s": 52.7}}
+  [2026-11-22 17:33:26] e2_efficientnetb0 seed 42 code=0 RESUME {"gel": {"epoque": 29, "val_macro_f1": 0.7768, "test_macro_f1": 0.7557, "duree_s": 67.0}, "degel": {"epoque": 20, "val_macro_f1": 0.8124, "test_macro_f1": 0.8528, "duree_s": 96.3}}
+  [2026-11-22 17:33:27] comparaison partielle mise a jour (graines jusqu'a 42)
+  [2026-11-22 17:35:02] E0 seed 43 code=0 macro-F1 test 0.6518437740339269
+  macro-F1 test restreint aux 3 classes communes (R6, strict) 0.7205894359927796
+  [2026-11-22 17:36:47] e1_mobilenetv3 seed 43 code=0 RESUME {"gel": {"epoque": 26, "val_macro_f1": 0.811, "test_macro_f1": 0.7888, "duree_s": 40.3}, "degel": {"epoque": 20, "val_macro_f1": 0.8703, "test_macro_f1": 0.8228, "duree_s": 52.7}}
+  [2026-11-22 17:39:47] e2_efficientnetb0 seed 43 code=0 RESUME {"gel": {"epoque": 30, "val_macro_f1": 0.7776, "test_macro_f1": 0.7565, "duree_s": 69.0}, "degel": {"epoque": 14, "val_macro_f1": 0.8388, "test_macro_f1": 0.8584, "duree_s": 94.1}}
+  [2026-11-22 17:39:48] comparaison partielle mise a jour (graines jusqu'a 43)
+  [2026-11-22 17:43:25] E0 seed 44 code=0 macro-F1 test 0.6857047367301675
+  macro-F1 test restreint aux 3 classes communes (R6, strict) 0.6965811965811967
+  [2026-11-22 17:45:24] e1_mobilenetv3 seed 44 code=0 RESUME {"gel": {"epoque": 28, "val_macro_f1": 0.8149, "test_macro_f1": 0.788, "duree_s": 43.2}, "degel": {"epoque": 15, "val_macro_f1": 0.8476, "test_macro_f1": 0.8148, "duree_s": 60.5}}
+  [2026-11-22 17:48:42] e2_efficientnetb0 seed 44 code=0 RESUME {"gel": {"epoque": 30, "val_macro_f1": 0.778, "test_macro_f1": 0.773, "duree_s": 80.1}, "degel": {"epoque": 15, "val_macro_f1": 0.8325, "test_macro_f1": 0.8564, "duree_s": 95.0}}
+  [2026-11-22 17:48:43] comparaison partielle mise a jour (graines jusqu'a 44)
+  [2026-11-22 17:49:42] E0 seed 45 code=0 macro-F1 test 0.5498431729028982
+  macro-F1 test restreint aux 3 classes communes (R6, strict) 0.5608231101188847
+  [2026-11-22 17:51:48] e1_mobilenetv3 seed 45 code=0 RESUME {"gel": {"epoque": 30, "val_macro_f1": 0.8306, "test_macro_f1": 0.802, "duree_s": 44.9}, "degel": {"epoque": 18, "val_macro_f1": 0.8677, "test_macro_f1": 0.8439, "duree_s": 65.2}}
+  [2026-11-22 17:54:53] e2_efficientnetb0 seed 45 code=0 RESUME {"gel": {"epoque": 29, "val_macro_f1": 0.7875, "test_macro_f1": 0.7643, "duree_s": 69.5}, "degel": {"epoque": 20, "val_macro_f1": 0.8413, "test_macro_f1": 0.8547, "duree_s": 94.9}}
+  [2026-11-22 17:54:54] comparaison partielle mise a jour (graines jusqu'a 45)
+  [2026-11-22 17:55:55] E0 seed 46 code=0 macro-F1 test 0.5945650095406144
+  macro-F1 test restreint aux 3 classes communes (R6, strict) 0.6170803066989508
+  [2026-11-22 17:57:44] e1_mobilenetv3 seed 46 code=0 RESUME {"gel": {"epoque": 30, "val_macro_f1": 0.821, "test_macro_f1": 0.8086, "duree_s": 43.0}, "degel": {"epoque": 19, "val_macro_f1": 0.8706, "test_macro_f1": 0.8221, "duree_s": 51.5}}
+  [2026-11-22 18:00:53] e2_efficientnetb0 seed 46 code=0 RESUME {"gel": {"epoque": 30, "val_macro_f1": 0.7913, "test_macro_f1": 0.7856, "duree_s": 74.2}, "degel": {"epoque": 20, "val_macro_f1": 0.8499, "test_macro_f1": 0.8679, "duree_s": 97.4}}
+  [2026-11-22 18:00:55] comparaison partielle mise a jour (graines jusqu'a 46)
+  [2026-11-22 18:00:56] comparaison finale code=0
+  [2026-11-22 18:01:14] export+benchmark e0/seed_42 code=0  mediane: 2.7 ms  P95: 3.1 ms  medianes par repetition: 2.7, 2.8, 2.6 ms 
+  [2026-11-22 18:01:41] export+benchmark e1_mobilenetv3/seed_42/gel code=0  mediane: 1.4 ms  P95: 1.9 ms  medianes par repetition: 1.4, 1.4, 1.4 ms 
+  [2026-11-22 18:02:13] export+benchmark e2_efficientnetb0/seed_42/gel code=0  mediane: 4.1 ms  P95: 9.5 ms  medianes par repetition: 6.1, 4.1, 3.7 ms 
+  [2026-11-22 18:02:13] fin campagne
+
+==============================================================================
+5. S5-S6 : COMPARAISON DES MODELES ET CHOIX SUR LA VALIDATION (D12)
+Recalcule a partir des predictions sauvegardees ; bootstrap apparie de 2 000 tirages.
+==============================================================================
+$ python comparer_modeles.py --dir <tmp>/s5s6 --appareils out/r4/seances_long2023.csv
+  # Comparaison S5–S6 (généré par comparer_modeles.py)
+
+  Moyenne ± écart-type sur les graines. Partition par séance (157 images de test).
+
+  | Variante | Graines | Macro-F1 val | Macro-F1 test | Accuracy test | R6 strict test |
+  |---|---|---|---|---|---|
+  | E0 | 5 | 0.577 ± 0.076 | 0.629 ± 0.056 | 0.661 ± 0.037 | 0.655 ± 0.065 |
+  | E1 gel | 5 | 0.812 ± 0.019 | 0.804 ± 0.018 | 0.808 ± 0.017 | 0.852 ± 0.012 |
+  | E1 degel | 5 | 0.867 ± 0.012 | 0.835 ± 0.023 | 0.837 ± 0.019 | 0.878 ± 0.021 |
+  | E2 gel | 5 | 0.782 ± 0.007 | 0.767 ± 0.013 | 0.768 ± 0.015 | 0.811 ± 0.013 |
+  | E2 degel | 5 | 0.835 ± 0.014 | 0.858 ± 0.006 | 0.856 ± 0.006 | 0.881 ± 0.005 |
+
+  **Choix sur la validation :** {'variante_retenue_par_architecture': {'E1': 'E1 degel', 'E2': 'E2 degel'}, 'modele_recommande': 'E1 degel'}
+
+  | Variante | Écart de macro-F1 test avec E0 | IC 95 % (bootstrap apparié stratifié) | Conclusion |
+  |---|---|---|---|
+  | E1 gel | +0.175 | [+0.109 ; +0.242] | superieur a E0 |
+  | E1 degel | +0.206 | [+0.145 ; +0.270] | superieur a E0 |
+  | E2 gel | +0.138 | [+0.067 ; +0.211] | superieur a E0 |
+  | E2 degel | +0.229 | [+0.166 ; +0.297] | superieur a E0 |
+
+  | Variante | brown_rust | healthy | powdery_mildew | septoria | yellow_rust |
+  |---|---|---|---|---|---|
+  | E0 | 0.63 | 0.49 | 0.66 | 0.77 | 0.60 |
+  | E1 gel | 0.79 | 0.81 | 0.82 | 0.84 | 0.76 |
+  | E1 degel | 0.84 | 0.87 | 0.82 | 0.88 | 0.76 |
+  | E2 gel | 0.73 | 0.81 | 0.76 | 0.78 | 0.75 |
+  | E2 degel | 0.83 | 0.93 | 0.85 | 0.86 | 0.82 |
+
+  Biais d'appareil (validation + test, moyenne sur les graines) :
+
+  | Variante | Septoriose Nikon / autres | Rouille jaune Nikon / autres | Rouilles jaunes prédites septoriose : Nikon / autres | Macro-F1 iPhone 7 |
+  |---|---|---|---|---|
+  | E0 | 0.95 / 0.60 | 0.75 / 0.43 | 0.23 / 0.11 | 0.504 |
+  | E1 gel | 0.92 / 0.87 | 0.78 / 0.73 | 0.22 / 0.08 | 0.802 |
+  | E1 degel | 0.94 / 0.89 | 0.76 / 0.77 | 0.24 / 0.06 | 0.858 |
+  | E2 gel | 0.90 / 0.70 | 0.71 / 0.76 | 0.28 / 0.04 | 0.746 |
+  | E2 degel | 0.93 / 0.87 | 0.73 / 0.81 | 0.25 / 0.04 | 0.829 |
+  [code de retour 0]
+
+Comparaison avec les fichiers officiels :
+  IDENTIQUE  out/s5s6/comparaison.json
+  IDENTIQUE  out/s5s6/comparaison.md
+
+==============================================================================
+6. R4 (S7) : INCERTITUDE PAR SEANCE
+Ecarts entre graines et bootstrap par seance photo (les images d'une seance sont tirees ensemble).
+==============================================================================
+$ python incertitude_par_seance.py --dir <tmp>/s5s6 --metadata out/long2023_seances60/metadata.csv --out <tmp>/r4_incertitude
+  # R4 : écarts par graine et intervalles de confiance par séance (test interne, partition par séance)
+
+  157 images de test réparties en 106 séances (tailles : {1: 82, 2: 15, 3: 4, 4: 1, 5: 2, 6: 1, 13: 1}). Bootstrap : 2000 tirages, stratifiés par classe (majoritaire de la séance).
+
+  | Comparaison | Écarts par graine (42, 43, 44, 45, 46) | Moyenne ± é.-t. | IC 95 % par séance | IC 95 % par image | Largeur séance / image |
+  |---|---|---|---|---|---|
+  | E1 gel - E0 | +0,169 ; +0,137 ; +0,102 ; +0,252 ; +0,214 | +0,175 ± 0.060 | [+0,102 ; +0,244] | [+0,105 ; +0,240] | × 1.05 |
+  | E1 degel - E0 | +0,208 ; +0,171 ; +0,129 ; +0,294 ; +0,228 | +0,206 ± 0.062 | [+0,133 ; +0,276] | [+0,141 ; +0,269] | × 1.11 |
+  | E2 gel - E0 | +0,093 ; +0,105 ; +0,087 ; +0,214 ; +0,191 | +0,138 ± 0.060 | [+0,068 ; +0,211] | [+0,062 ; +0,210] | × 0.97 |
+  | E2 degel - E0 | +0,190 ; +0,206 ; +0,171 ; +0,305 ; +0,273 | +0,229 ± 0.057 | [+0,160 ; +0,306] | [+0,162 ; +0,295] | × 1.1 |
+
+  **Estimand :** l'IC porte sur l'écart des macro-F1 **moyennés sur les 5 graines**, pour une population d'images semblable au test interne. Il reflète la variabilité de l'échantillon de séances, pas celle de nouvelles plantes ou campagnes. Les IC par graine sont dans `incertitude.json`.
+  [code de retour 0]
+
+Comparaison avec les fichiers officiels :
+  IDENTIQUE  out/r4_incertitude/incertitude.json
+  IDENTIQUE  out/r4_incertitude/incertitude.md
+
+==============================================================================
+7. R9 : PARITE PYTHON / SAMSUNG GALAXY A52
+Compare les sorties du modele LiteRT sur le telephone (journaux adb) a celles de Python, et la latence.
+==============================================================================
+$ python comparer_android.py --dir <tmp>/r9
+  # R9 : premier essai FP32 sur le Samsung A52
+
+  Accord des classes téléphone / PC : **10/10** · écart max des logits téléphone / LiteRT PC : **1.94e-05** · téléphone / Keras : 1.72e-05
+
+  | Image | Vraie classe | Classe PC | Classe téléphone | Écart max logits |
+  |---|---|---|---|---|
+  | entree_00.bin | brown_rust | brown_rust | brown_rust | 8.52e-06 |
+  | entree_01.bin | brown_rust | yellow_rust | yellow_rust | 8.24e-06 |
+  | entree_02.bin | healthy | healthy | healthy | 3.98e-06 |
+  | entree_03.bin | healthy | healthy | healthy | 5.84e-06 |
+  | entree_04.bin | powdery_mildew | powdery_mildew | powdery_mildew | 8.78e-06 |
+  | entree_05.bin | powdery_mildew | powdery_mildew | powdery_mildew | 1.94e-05 |
+  | entree_06.bin | septoria | septoria | septoria | 1.49e-05 |
+  | entree_07.bin | septoria | septoria | septoria | 9.38e-06 |
+  | entree_08.bin | yellow_rust | yellow_rust | yellow_rust | 1.21e-05 |
+  | entree_09.bin | yellow_rust | powdery_mildew | powdery_mildew | 9.07e-06 |
+
+  Latence (100 mesures) :
+  ```
+  {
+   "4_threads": {
+    "mesures": 100,
+    "min_ms": 11.738,
+    "max_ms": 13.516,
+    "moyenne_ms": 12.5959,
+    "ecart_type_ms": 0.498,
+    "mediane_ms": 12.612,
+    "p95_ms": 13.383,
+    "memoire_pic_mo": 37.6641
+   },
+   "1_thread": {
+    "mesures": 100,
+    "min_ms": 25.168,
+    "max_ms": 26.237,
+    "moyenne_ms": 25.561400000000003,
+    "ecart_type_ms": 0.235,
+    "mediane_ms": 25.555,
+    "p95_ms": 26.032,
+    "memoire_pic_mo": 37.6211
+   }
+  }
+  ```
+  [code de retour 0]
+
+Comparaison avec les fichiers officiels :
+  IDENTIQUE  out/r9_android/resultat.json
+  IDENTIQUE  out/r9_android/resultat.md
+
+==============================================================================
+8. R3 (S7) : INSPECTION DE L'ECHANTILLON DE 60 PAIRES (D19, D20)
+Verdicts visuels (grille_ia.csv) et reexamen = entrees ; tirage, controle automatique et synthese relances.
+==============================================================================
+$ python inspection_r3.py preparer --out <tmp>/r3_prep
+  echantillon : 60 paires sur 244 (strate 60-120 s : 27, strate 120-300 s : 33), graine 20261205
+  8 planches, grille vierge et grille de reexamen dans <tmp>/r3_prep
+  [code de retour 0]
+$ python inspection_r3.py controle --out <tmp>/r3_insp
+  P002 correspondances   11 inliers    7 proportion 0.64 signal non
+  P003 correspondances   10 inliers    7 proportion 0.70 signal non
+  P004 correspondances   15 inliers   10 proportion 0.67 signal non
+  P010 correspondances    9 inliers    7 proportion 0.78 signal non
+  P014 correspondances   19 inliers   10 proportion 0.53 signal non
+  P019 correspondances   20 inliers    9 proportion 0.45 signal non
+  P024 correspondances    7 inliers    0 proportion 0.00 signal non
+  P034 correspondances   15 inliers    9 proportion 0.60 signal non
+  P051 correspondances   21 inliers    9 proportion 0.43 signal non
+  P052 correspondances   28 inliers   11 proportion 0.39 signal non
+  P053 correspondances   19 inliers    9 proportion 0.47 signal non
+  P054 correspondances   14 inliers    8 proportion 0.57 signal non
+  P056 correspondances   17 inliers    9 proportion 0.53 signal non
+  P057 correspondances   45 inliers   13 proportion 0.29 signal non
+  P068 correspondances   14 inliers    8 proportion 0.57 signal non
+  P071 correspondances   19 inliers    9 proportion 0.47 signal non
+  P072 correspondances   32 inliers   10 proportion 0.31 signal non
+  P073 correspondances   22 inliers    9 proportion 0.41 signal non
+  P080 correspondances   17 inliers    9 proportion 0.53 signal non
+  P081 correspondances   22 inliers    9 proportion 0.41 signal non
+  P082 correspondances   18 inliers   10 proportion 0.56 signal non
+  P084 correspondances   14 inliers    8 proportion 0.57 signal non
+  P088 correspondances   28 inliers    9 proportion 0.32 signal non
+  P093 correspondances   11 inliers    7 proportion 0.64 signal non
+  P095 correspondances   38 inliers   10 proportion 0.26 signal non
+  P103 correspondances   21 inliers    9 proportion 0.43 signal non
+  P106 correspondances   15 inliers    8 proportion 0.53 signal non
+  P112 correspondances   16 inliers    9 proportion 0.56 signal non
+  P122 correspondances   34 inliers   10 proportion 0.29 signal non
+  P135 correspondances   19 inliers    9 proportion 0.47 signal non
+  P152 correspondances   18 inliers    9 proportion 0.50 signal non
+  P159 correspondances   20 inliers    9 proportion 0.45 signal non
+  P166 correspondances   27 inliers   11 proportion 0.41 signal non
+  P169 correspondances   33 inliers   10 proportion 0.30 signal non
+  P172 correspondances   19 inliers   10 proportion 0.53 signal non
+  P175 correspondances   15 inliers    8 proportion 0.53 signal non
+  P176 correspondances   45 inliers   11 proportion 0.24 signal non
+  P178 correspondances   69 inliers   12 proportion 0.17 signal non
+  P182 correspondances   40 inliers   11 proportion 0.28 signal non
+  P183 correspondances   29 inliers   11 proportion 0.38 signal non
+  P184 correspondances   23 inliers   11 proportion 0.48 signal non
+  P187 correspondances   26 inliers   11 proportion 0.42 signal non
+  P188 correspondances   45 inliers   10 proportion 0.22 signal non
+  P195 correspondances   22 inliers    9 proportion 0.41 signal non
+  P196 correspondances   21 inliers    9 proportion 0.43 signal non
+  P197 correspondances   20 inliers    9 proportion 0.45 signal non
+  P198 correspondances    3 inliers    0 proportion 0.00 signal non
+  P205 correspondances   13 inliers    7 proportion 0.54 signal non
+  P206 correspondances   19 inliers    9 proportion 0.47 signal non
+  P208 correspondances   40 inliers   10 proportion 0.25 signal non
+  P219 correspondances   17 inliers    9 proportion 0.53 signal non
+  P223 correspondances    8 inliers    7 proportion 0.88 signal non
+  P225 correspondances   14 inliers    8 proportion 0.57 signal non
+  P227 correspondances   20 inliers    9 proportion 0.45 signal non
+  P228 correspondances    3 inliers    0 proportion 0.00 signal non
+  P235 correspondances   42 inliers   11 proportion 0.26 signal non
+  P236 correspondances   25 inliers   10 proportion 0.40 signal non
+  P239 correspondances    2 inliers    0 proportion 0.00 signal non
+  P240 correspondances   13 inliers    7 proportion 0.54 signal non
+  P241 correspondances   30 inliers   11 proportion 0.37 signal non
+  0 paire(s) signalee(s) sur 60 -> <tmp>/r3_insp\controle_automatique.csv
+  controle positif : 60/60 images reconnues (recadrage 80 % + rotation 10 deg)
+  [code de retour 0]
+$ python inspection_r3.py synthese --out <tmp>/r3_insp
+  # R3 : synthese de l'inspection des paires limites (echantillon aleatoire)
+
+  **Statut : COMPLET.** Methode : `docs/methode_R3_inspection.md` (ecarts D19 et D20).
+
+  > **Qui a juge.** Les verdicts visuels sont ceux d'un **assistant IA**, et non de membres de l'equipe. Ils sont croises avec un controle automatique independant (correspondance de points-cles SIFT, regle fixee avant calcul). Il appartient a l'encadrant de juger si ce mode d'inspection repond a la recommandation 2.
+
+  | Mesure | Valeur |
+  |---|---|
+  | Paires inspectees | 60 sur 244, tirees au hasard (graine 20261205, strates par ecart de temps), a l'aveugle de la partition |
+  | Repartition des verdicts IA | MP : 1, PD : 59 |
+  | Paires signalees par le controle automatique | 0 / 60 |
+  | Concordance IA / controle automatique | 59 / 60 |
+  | Controle positif de la methode automatique | 60/60 images reconnues (recadrage 80 % + rotation 10 deg) |
+  | Desaccords reexamines | 1 (`desaccords.csv`) |
+  | Verdicts finaux | 60 / 60 |
+  | Repartition finale | MP : 1, PD : 59 |
+  | Paires PD avec contexte identique | 58 |
+  | **Fuites residuelles (MF/MP entre train et val/test)** | **1** |
+  | Images de validation / test concernees | 1 : img000054 |
+
+  Lecture : 1 paire(s) MF/MP sur 60 paires tirees au hasard. Proportion observee 1/60 ; c'est une estimation sur l'echantillon, a extrapoler avec prudence. Les verdicts MP retenus par prudence (hesitation) sont comptes comme fuites.
+  [code de retour 0]
+
+Comparaison avec les fichiers officiels :
+  IDENTIQUE  out/r3/inspection/echantillon.csv
+  IDENTIQUE  out/r3/inspection/controle_automatique.csv
+  IDENTIQUE  out/r3/inspection/controle_automatique_resume.json
+  IDENTIQUE  out/r3/inspection/desaccords.csv
+  IDENTIQUE  out/r3/inspection/verdicts_finaux.csv
+  IDENTIQUE  out/r3/inspection/synthese_R3.json
+
+==============================================================================
+9. CONTROLE DU GEL S7
+Les documents a signer n'ont pas change depuis leur empreinte.
+==============================================================================
+$ python verifier_gel.py
+  OK         docs/avenant_R1_changement_culture.md
+  OK         docs/fiche_inspection_R5.md
+  OK         docs/decision_R4_independance.md
+  OK         docs/protocole_S7.md
+  OK         docs/methode_R3_inspection.md
+  OK         docs/registre_decisions.md
+  Tous les documents geles sont intacts.
+  [code de retour 0]
+
+==============================================================================
+BILAN
+==============================================================================
+  1. Partition 60 s            reproduit a l'identique
+  2. R4 seances                reproduit a l'identique
+  3. R3 sensibilite            reproduit a l'identique
+  4. Entrainements S5-S6       journal d'origine (GPU, non relance)
+  5. Comparaison S5-S6         reproduit a l'identique
+  6. Incertitude               reproduit a l'identique
+  7. R9 Android                reproduit a l'identique
+  8. R3 inspection             reproduit a l'identique
+  9. Gel S7                    documents intacts
