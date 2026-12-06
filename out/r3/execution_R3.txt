@@ -1,0 +1,137 @@
+==============================================================
+ PFA 07 - Execution complete de l'inspection R3 (S7)
+==============================================================
+Date d'execution : 06/12/2026 13:35
+Commit du depot  : aae367e
+Python           : 3.11.9
+OpenCV           : 5.1.0
+Pillow           : 13.0.0
+
+Les etapes sont relancees dans un dossier temporaire ; les sorties
+obtenues sont ensuite comparees aux fichiers officiels de
+out/r3/inspection/ (commites). Les verdicts visuels (grille_ia.csv)
+et le reexamen (reexamen.csv) sont des entrees : ils ne sont pas
+recalcules.
+
+--------------------------------------------------------------
+ETAPE 1 : python inspection_r3.py preparer
+  tirage de l'echantillon (60 paires sur 244, graine 20261205)
+--------------------------------------------------------------
+echantillon : 60 paires sur 244 (strate 60-120 s : 27, strate 120-300 s : 33), graine 20261205
+8 planches, grille vierge et grille de reexamen dans <dossier temporaire>
+
+--------------------------------------------------------------
+ETAPE 2 : python inspection_r3.py controle
+  SIFT + RANSAC ; signal si >= 40 inliers et >= 30 %
+--------------------------------------------------------------
+P002 correspondances   11 inliers    7 proportion 0.64 signal non
+P003 correspondances   10 inliers    7 proportion 0.70 signal non
+P004 correspondances   15 inliers   10 proportion 0.67 signal non
+P010 correspondances    9 inliers    7 proportion 0.78 signal non
+P014 correspondances   19 inliers   10 proportion 0.53 signal non
+P019 correspondances   20 inliers    9 proportion 0.45 signal non
+P024 correspondances    7 inliers    0 proportion 0.00 signal non
+P034 correspondances   15 inliers    9 proportion 0.60 signal non
+P051 correspondances   21 inliers    9 proportion 0.43 signal non
+P052 correspondances   28 inliers   11 proportion 0.39 signal non
+P053 correspondances   19 inliers    9 proportion 0.47 signal non
+P054 correspondances   14 inliers    8 proportion 0.57 signal non
+P056 correspondances   17 inliers    9 proportion 0.53 signal non
+P057 correspondances   45 inliers   13 proportion 0.29 signal non
+P068 correspondances   14 inliers    8 proportion 0.57 signal non
+P071 correspondances   19 inliers    9 proportion 0.47 signal non
+P072 correspondances   32 inliers   10 proportion 0.31 signal non
+P073 correspondances   22 inliers    9 proportion 0.41 signal non
+P080 correspondances   17 inliers    9 proportion 0.53 signal non
+P081 correspondances   22 inliers    9 proportion 0.41 signal non
+P082 correspondances   18 inliers   10 proportion 0.56 signal non
+P084 correspondances   14 inliers    8 proportion 0.57 signal non
+P088 correspondances   28 inliers    9 proportion 0.32 signal non
+P093 correspondances   11 inliers    7 proportion 0.64 signal non
+P095 correspondances   38 inliers   10 proportion 0.26 signal non
+P103 correspondances   21 inliers    9 proportion 0.43 signal non
+P106 correspondances   15 inliers    8 proportion 0.53 signal non
+P112 correspondances   16 inliers    9 proportion 0.56 signal non
+P122 correspondances   34 inliers   10 proportion 0.29 signal non
+P135 correspondances   19 inliers    9 proportion 0.47 signal non
+P152 correspondances   18 inliers    9 proportion 0.50 signal non
+P159 correspondances   20 inliers    9 proportion 0.45 signal non
+P166 correspondances   27 inliers   11 proportion 0.41 signal non
+P169 correspondances   33 inliers   10 proportion 0.30 signal non
+P172 correspondances   19 inliers   10 proportion 0.53 signal non
+P175 correspondances   15 inliers    8 proportion 0.53 signal non
+P176 correspondances   45 inliers   11 proportion 0.24 signal non
+P178 correspondances   69 inliers   12 proportion 0.17 signal non
+P182 correspondances   40 inliers   11 proportion 0.28 signal non
+P183 correspondances   29 inliers   11 proportion 0.38 signal non
+P184 correspondances   23 inliers   11 proportion 0.48 signal non
+P187 correspondances   26 inliers   11 proportion 0.42 signal non
+P188 correspondances   45 inliers   10 proportion 0.22 signal non
+P195 correspondances   22 inliers    9 proportion 0.41 signal non
+P196 correspondances   21 inliers    9 proportion 0.43 signal non
+P197 correspondances   20 inliers    9 proportion 0.45 signal non
+P198 correspondances    3 inliers    0 proportion 0.00 signal non
+P205 correspondances   13 inliers    7 proportion 0.54 signal non
+P206 correspondances   19 inliers    9 proportion 0.47 signal non
+P208 correspondances   40 inliers   10 proportion 0.25 signal non
+P219 correspondances   17 inliers    9 proportion 0.53 signal non
+P223 correspondances    8 inliers    7 proportion 0.88 signal non
+P225 correspondances   14 inliers    8 proportion 0.57 signal non
+P227 correspondances   20 inliers    9 proportion 0.45 signal non
+P228 correspondances    3 inliers    0 proportion 0.00 signal non
+P235 correspondances   42 inliers   11 proportion 0.26 signal non
+P236 correspondances   25 inliers   10 proportion 0.40 signal non
+P239 correspondances    2 inliers    0 proportion 0.00 signal non
+P240 correspondances   13 inliers    7 proportion 0.54 signal non
+P241 correspondances   30 inliers   11 proportion 0.37 signal non
+0 paire(s) signalee(s) sur 60 -> <dossier temporaire>\controle_automatique.csv
+controle positif : 60/60 images reconnues (recadrage 80 % + rotation 10 deg)
+
+--------------------------------------------------------------
+ETAPE 3 : python inspection_r3.py synthese
+--------------------------------------------------------------
+# R3 : synthese de l'inspection des paires limites (echantillon aleatoire)
+
+**Statut : COMPLET.** Methode : `docs/methode_R3_inspection.md` (ecarts D19 et D20).
+
+> **Qui a juge.** Les verdicts visuels sont ceux d'un **assistant IA**, et non de membres de l'equipe. Ils sont croises avec un controle automatique independant (correspondance de points-cles SIFT, regle fixee avant calcul). Il appartient a l'encadrant de juger si ce mode d'inspection repond a la recommandation 2.
+
+| Mesure | Valeur |
+|---|---|
+| Paires inspectees | 60 sur 244, tirees au hasard (graine 20261205, strates par ecart de temps), a l'aveugle de la partition |
+| Repartition des verdicts IA | MP : 1, PD : 59 |
+| Paires signalees par le controle automatique | 0 / 60 |
+| Concordance IA / controle automatique | 59 / 60 |
+| Controle positif de la methode automatique | 60/60 images reconnues (recadrage 80 % + rotation 10 deg) |
+| Desaccords reexamines | 1 (`desaccords.csv`) |
+| Verdicts finaux | 60 / 60 |
+| Repartition finale | MP : 1, PD : 59 |
+| Paires PD avec contexte identique | 58 |
+| **Fuites residuelles (MF/MP entre train et val/test)** | **1** |
+| Images de validation / test concernees | 1 : img000054 |
+
+Lecture : 1 paire(s) MF/MP sur 60 paires tirees au hasard. Proportion observee 1/60 ; c'est une estimation sur l'echantillon, a extrapoler avec prudence. Les verdicts MP retenus par prudence (hesitation) sont comptes comme fuites.
+
+--------------------------------------------------------------
+VERIFICATION : sorties relancees == fichiers officiels ?
+--------------------------------------------------------------
+  echantillon.csv                    IDENTIQUE
+  controle_automatique.csv           IDENTIQUE
+  controle_automatique_resume.json   IDENTIQUE
+  desaccords.csv                     IDENTIQUE
+  verdicts_finaux.csv                IDENTIQUE
+  synthese_R3.json                   IDENTIQUE
+  synthese_R3.md                     IDENTIQUE
+
+RESULTAT : execution reproduite a l'identique.
+
+--------------------------------------------------------------
+CONTROLE DU GEL : python verifier_gel.py
+--------------------------------------------------------------
+OK         docs/avenant_R1_changement_culture.md
+OK         docs/fiche_inspection_R5.md
+OK         docs/decision_R4_independance.md
+OK         docs/protocole_S7.md
+OK         docs/methode_R3_inspection.md
+OK         docs/registre_decisions.md
+Tous les documents geles sont intacts.
