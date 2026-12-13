@@ -1,0 +1,150 @@
+{
+  "verdicts": "out/r3/inspection/verdicts_finaux.csv",
+  "colonne": "verdict_final",
+  "strates": [],
+  "populations": {
+    "toutes les paires inter-partitions": {
+      "strates": [
+        {
+          "strate": "60-120 s",
+          "N": 110,
+          "n": 27,
+          "x": 1,
+          "x_avec_IN": 1,
+          "ids_signales": [
+            "P081"
+          ],
+          "paires_concernees_dans_la_strate_ic95": [
+            1,
+            18
+          ]
+        },
+        {
+          "strate": "120-300 s",
+          "N": 134,
+          "n": 33,
+          "x": 0,
+          "x_avec_IN": 0,
+          "ids_signales": [],
+          "paires_concernees_dans_la_strate_ic95": [
+            0,
+            12
+          ]
+        }
+      ],
+      "stratifie": {
+        "N": 244,
+        "n": 60,
+        "x": 1,
+        "estimation": 0.016697024893746207,
+        "erreur_type": 0.014503799861070133,
+        "n_effectif": 60,
+        "ic95": [
+          0.0004250821012717718,
+          0.08944873075744485
+        ]
+      },
+      "stratifie_IN_compte_comme_fuite": {
+        "N": 244,
+        "n": 60,
+        "x": 1,
+        "estimation": 0.016697024893746207,
+        "erreur_type": 0.014503799861070133,
+        "n_effectif": 60,
+        "ic95": [
+          0.0004250821012717718,
+          0.08944873075744485
+        ]
+      },
+      "binomial_simple_indicatif": {
+        "proportion": 0.016666666666666666,
+        "ic95": [
+          0.00042187445234200883,
+          0.08939905005748702
+        ]
+      }
+    },
+    "paires train vs validation/test": {
+      "strates": [
+        {
+          "strate": "60-120 s",
+          "N": 98,
+          "n": 21,
+          "x": 1,
+          "x_avec_IN": 1,
+          "ids_signales": [
+            "P081"
+          ],
+          "paires_concernees_dans_la_strate_ic95": [
+            1,
+            21
+          ]
+        },
+        {
+          "strate": "120-300 s",
+          "N": 119,
+          "n": 27,
+          "x": 0,
+          "x_avec_IN": 0,
+          "ids_signales": [],
+          "paires_concernees_dans_la_strate_ic95": [
+            0,
+            13
+          ]
+        }
+      ],
+      "stratifie": {
+        "N": 217,
+        "n": 48,
+        "x": 1,
+        "estimation": 0.02150537634408602,
+        "erreur_type": 0.01906247871887996,
+        "n_effectif": 48,
+        "ic95": [
+          0.0006009058854714223,
+          0.11177781044876435
+        ]
+      },
+      "stratifie_IN_compte_comme_fuite": {
+        "N": 217,
+        "n": 48,
+        "x": 1,
+        "estimation": 0.02150537634408602,
+        "erreur_type": 0.01906247871887996,
+        "n_effectif": 48,
+        "ic95": [
+          0.0006009058854714223,
+          0.11177781044876435
+        ]
+      },
+      "binomial_simple_indicatif": {
+        "proportion": 0.020833333333333332,
+        "ic95": [
+          0.00052731525342312,
+          0.11069616059315224
+        ]
+      }
+    }
+  },
+  "population": {
+    "paires": 244,
+    "toutes_inter_partitions": true,
+    "train_vs_val_ou_test": 217,
+    "val_vs_test": 27,
+    "meme_classe": 239
+  },
+  "repartition_verdicts": {
+    "MP": 1,
+    "PD": 59
+  },
+  "indetermines_IN": 0,
+  "dependance": {
+    "images_distinctes": 116,
+    "images_dans_plusieurs_paires": 4,
+    "seances_ou_chaines": "paires consecutives : une image peut appartenir a deux paires voisines"
+  },
+  "regle_de_trois": {
+    "borne_unilaterale_0_sur_60": 0.04870291331009746,
+    "remarque": "valable seulement si aucun cas n'est observe ; ne s'applique pas a 1/60"
+  }
+}

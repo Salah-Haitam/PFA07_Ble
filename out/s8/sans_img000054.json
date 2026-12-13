@@ -1,0 +1,630 @@
+{
+  "images_exclues": [
+    "img000054"
+  ],
+  "jeu": "validation",
+  "variantes": {
+    "E0": {
+      "graines": {
+        "42": {
+          "n_avant": 161,
+          "n_apres": 160,
+          "macro_f1_avant": 0.6214,
+          "macro_f1_apres": 0.6262,
+          "f1_par_classe_avant": {
+            "brown_rust": 0.6111,
+            "healthy": 0.4118,
+            "powdery_mildew": 0.6545,
+            "septoria": 0.7966,
+            "yellow_rust": 0.6329
+          },
+          "f1_par_classe_apres": {
+            "brown_rust": 0.6286,
+            "healthy": 0.4118,
+            "powdery_mildew": 0.6545,
+            "septoria": 0.8034,
+            "yellow_rust": 0.6329
+          },
+          "prediction_img_exclue": {
+            "img000054": "septoria"
+          }
+        },
+        "43": {
+          "n_avant": 161,
+          "n_apres": 160,
+          "macro_f1_avant": 0.5915,
+          "macro_f1_apres": 0.5969,
+          "f1_par_classe_avant": {
+            "brown_rust": 0.6452,
+            "healthy": 0.4828,
+            "powdery_mildew": 0.48,
+            "septoria": 0.7677,
+            "yellow_rust": 0.5818
+          },
+          "f1_par_classe_apres": {
+            "brown_rust": 0.6667,
+            "healthy": 0.4884,
+            "powdery_mildew": 0.48,
+            "septoria": 0.7677,
+            "yellow_rust": 0.5818
+          },
+          "prediction_img_exclue": {
+            "img000054": "healthy"
+          }
+        },
+        "44": {
+          "n_avant": 161,
+          "n_apres": 160,
+          "macro_f1_avant": 0.6635,
+          "macro_f1_apres": 0.6681,
+          "f1_par_classe_avant": {
+            "brown_rust": 0.7347,
+            "healthy": 0.5455,
+            "powdery_mildew": 0.5897,
+            "septoria": 0.8269,
+            "yellow_rust": 0.6207
+          },
+          "f1_par_classe_apres": {
+            "brown_rust": 0.75,
+            "healthy": 0.5455,
+            "powdery_mildew": 0.5974,
+            "septoria": 0.8269,
+            "yellow_rust": 0.6207
+          },
+          "prediction_img_exclue": {
+            "img000054": "powdery_mildew"
+          }
+        },
+        "45": {
+          "n_avant": 161,
+          "n_apres": 160,
+          "macro_f1_avant": 0.4664,
+          "macro_f1_apres": 0.4712,
+          "f1_par_classe_avant": {
+            "brown_rust": 0.5,
+            "healthy": 0.0769,
+            "powdery_mildew": 0.4828,
+            "septoria": 0.7723,
+            "yellow_rust": 0.5
+          },
+          "f1_par_classe_apres": {
+            "brown_rust": 0.5185,
+            "healthy": 0.0769,
+            "powdery_mildew": 0.4884,
+            "septoria": 0.7723,
+            "yellow_rust": 0.5
+          },
+          "prediction_img_exclue": {
+            "img000054": "powdery_mildew"
+          }
+        },
+        "46": {
+          "n_avant": 161,
+          "n_apres": 160,
+          "macro_f1_avant": 0.5438,
+          "macro_f1_apres": 0.5477,
+          "f1_par_classe_avant": {
+            "brown_rust": 0.6923,
+            "healthy": 0.1818,
+            "powdery_mildew": 0.4444,
+            "septoria": 0.8067,
+            "yellow_rust": 0.5938
+          },
+          "f1_par_classe_apres": {
+            "brown_rust": 0.7059,
+            "healthy": 0.1875,
+            "powdery_mildew": 0.4444,
+            "septoria": 0.8067,
+            "yellow_rust": 0.5938
+          },
+          "prediction_img_exclue": {
+            "img000054": "healthy"
+          }
+        }
+      },
+      "moyenne_avant": 0.5773,
+      "moyenne_apres": 0.582,
+      "ecart_type_avant": 0.0758,
+      "ecart_type_apres": 0.0759,
+      "difference": 0.0047
+    },
+    "E1 gel": {
+      "graines": {
+        "42": {
+          "n_avant": 161,
+          "n_apres": 160,
+          "macro_f1_avant": 0.7812,
+          "macro_f1_apres": 0.7794,
+          "f1_par_classe_avant": {
+            "brown_rust": 0.7917,
+            "healthy": 0.8372,
+            "powdery_mildew": 0.6786,
+            "septoria": 0.8909,
+            "yellow_rust": 0.7077
+          },
+          "f1_par_classe_apres": {
+            "brown_rust": 0.7826,
+            "healthy": 0.8372,
+            "powdery_mildew": 0.6786,
+            "septoria": 0.8909,
+            "yellow_rust": 0.7077
+          },
+          "prediction_img_exclue": {
+            "img000054": "brown_rust"
+          }
+        },
+        "43": {
+          "n_avant": 161,
+          "n_apres": 160,
+          "macro_f1_avant": 0.811,
+          "macro_f1_apres": 0.8087,
+          "f1_par_classe_avant": {
+            "brown_rust": 0.7805,
+            "healthy": 0.8372,
+            "powdery_mildew": 0.7547,
+            "septoria": 0.9091,
+            "yellow_rust": 0.7733
+          },
+          "f1_par_classe_apres": {
+            "brown_rust": 0.7692,
+            "healthy": 0.8372,
+            "powdery_mildew": 0.7547,
+            "septoria": 0.9091,
+            "yellow_rust": 0.7733
+          },
+          "prediction_img_exclue": {
+            "img000054": "brown_rust"
+          }
+        },
+        "44": {
+          "n_avant": 161,
+          "n_apres": 160,
+          "macro_f1_avant": 0.8149,
+          "macro_f1_apres": 0.8136,
+          "f1_par_classe_avant": {
+            "brown_rust": 0.878,
+            "healthy": 0.8444,
+            "powdery_mildew": 0.6792,
+            "septoria": 0.9259,
+            "yellow_rust": 0.7467
+          },
+          "f1_par_classe_apres": {
+            "brown_rust": 0.8718,
+            "healthy": 0.8444,
+            "powdery_mildew": 0.6792,
+            "septoria": 0.9259,
+            "yellow_rust": 0.7467
+          },
+          "prediction_img_exclue": {
+            "img000054": "brown_rust"
+          }
+        },
+        "45": {
+          "n_avant": 161,
+          "n_apres": 160,
+          "macro_f1_avant": 0.8306,
+          "macro_f1_apres": 0.8293,
+          "f1_par_classe_avant": {
+            "brown_rust": 0.8636,
+            "healthy": 0.8889,
+            "powdery_mildew": 0.717,
+            "septoria": 0.9009,
+            "yellow_rust": 0.7826
+          },
+          "f1_par_classe_apres": {
+            "brown_rust": 0.8571,
+            "healthy": 0.8889,
+            "powdery_mildew": 0.717,
+            "septoria": 0.9009,
+            "yellow_rust": 0.7826
+          },
+          "prediction_img_exclue": {
+            "img000054": "brown_rust"
+          }
+        },
+        "46": {
+          "n_avant": 161,
+          "n_apres": 160,
+          "macro_f1_avant": 0.821,
+          "macro_f1_apres": 0.8198,
+          "f1_par_classe_avant": {
+            "brown_rust": 0.8837,
+            "healthy": 0.8936,
+            "powdery_mildew": 0.7037,
+            "septoria": 0.8991,
+            "yellow_rust": 0.7246
+          },
+          "f1_par_classe_apres": {
+            "brown_rust": 0.878,
+            "healthy": 0.8936,
+            "powdery_mildew": 0.7037,
+            "septoria": 0.8991,
+            "yellow_rust": 0.7246
+          },
+          "prediction_img_exclue": {
+            "img000054": "brown_rust"
+          }
+        }
+      },
+      "moyenne_avant": 0.8117,
+      "moyenne_apres": 0.8102,
+      "ecart_type_avant": 0.0186,
+      "ecart_type_apres": 0.0188,
+      "difference": -0.0016
+    },
+    "E1 degel": {
+      "graines": {
+        "42": {
+          "n_avant": 161,
+          "n_apres": 160,
+          "macro_f1_avant": 0.8809,
+          "macro_f1_apres": 0.8797,
+          "f1_par_classe_avant": {
+            "brown_rust": 0.8837,
+            "healthy": 0.9091,
+            "powdery_mildew": 0.8148,
+            "septoria": 0.9434,
+            "yellow_rust": 0.8533
+          },
+          "f1_par_classe_apres": {
+            "brown_rust": 0.878,
+            "healthy": 0.9091,
+            "powdery_mildew": 0.8148,
+            "septoria": 0.9434,
+            "yellow_rust": 0.8533
+          },
+          "prediction_img_exclue": {
+            "img000054": "brown_rust"
+          }
+        },
+        "43": {
+          "n_avant": 161,
+          "n_apres": 160,
+          "macro_f1_avant": 0.8703,
+          "macro_f1_apres": 0.8694,
+          "f1_par_classe_avant": {
+            "brown_rust": 0.9048,
+            "healthy": 0.9091,
+            "powdery_mildew": 0.7857,
+            "septoria": 0.9286,
+            "yellow_rust": 0.8235
+          },
+          "f1_par_classe_apres": {
+            "brown_rust": 0.9,
+            "healthy": 0.9091,
+            "powdery_mildew": 0.7857,
+            "septoria": 0.9286,
+            "yellow_rust": 0.8235
+          },
+          "prediction_img_exclue": {
+            "img000054": "brown_rust"
+          }
+        },
+        "44": {
+          "n_avant": 161,
+          "n_apres": 160,
+          "macro_f1_avant": 0.8476,
+          "macro_f1_apres": 0.8468,
+          "f1_par_classe_avant": {
+            "brown_rust": 0.9268,
+            "healthy": 0.9333,
+            "powdery_mildew": 0.7458,
+            "septoria": 0.9074,
+            "yellow_rust": 0.7246
+          },
+          "f1_par_classe_apres": {
+            "brown_rust": 0.9231,
+            "healthy": 0.9333,
+            "powdery_mildew": 0.7458,
+            "septoria": 0.9074,
+            "yellow_rust": 0.7246
+          },
+          "prediction_img_exclue": {
+            "img000054": "brown_rust"
+          }
+        },
+        "45": {
+          "n_avant": 161,
+          "n_apres": 160,
+          "macro_f1_avant": 0.8677,
+          "macro_f1_apres": 0.8666,
+          "f1_par_classe_avant": {
+            "brown_rust": 0.8837,
+            "healthy": 0.9333,
+            "powdery_mildew": 0.7451,
+            "septoria": 0.9273,
+            "yellow_rust": 0.8493
+          },
+          "f1_par_classe_apres": {
+            "brown_rust": 0.878,
+            "healthy": 0.9333,
+            "powdery_mildew": 0.7451,
+            "septoria": 0.9273,
+            "yellow_rust": 0.8493
+          },
+          "prediction_img_exclue": {
+            "img000054": "brown_rust"
+          }
+        },
+        "46": {
+          "n_avant": 161,
+          "n_apres": 160,
+          "macro_f1_avant": 0.8706,
+          "macro_f1_apres": 0.8694,
+          "f1_par_classe_avant": {
+            "brown_rust": 0.8837,
+            "healthy": 0.9333,
+            "powdery_mildew": 0.8,
+            "septoria": 0.9358,
+            "yellow_rust": 0.8
+          },
+          "f1_par_classe_apres": {
+            "brown_rust": 0.878,
+            "healthy": 0.9333,
+            "powdery_mildew": 0.8,
+            "septoria": 0.9358,
+            "yellow_rust": 0.8
+          },
+          "prediction_img_exclue": {
+            "img000054": "brown_rust"
+          }
+        }
+      },
+      "moyenne_avant": 0.8674,
+      "moyenne_apres": 0.8664,
+      "ecart_type_avant": 0.0122,
+      "ecart_type_apres": 0.012,
+      "difference": -0.001
+    },
+    "E2 gel": {
+      "graines": {
+        "42": {
+          "n_avant": 161,
+          "n_apres": 160,
+          "macro_f1_avant": 0.7768,
+          "macro_f1_apres": 0.7743,
+          "f1_par_classe_avant": {
+            "brown_rust": 0.7442,
+            "healthy": 0.8,
+            "powdery_mildew": 0.7797,
+            "septoria": 0.86,
+            "yellow_rust": 0.7
+          },
+          "f1_par_classe_apres": {
+            "brown_rust": 0.7317,
+            "healthy": 0.8,
+            "powdery_mildew": 0.7797,
+            "septoria": 0.86,
+            "yellow_rust": 0.7
+          },
+          "prediction_img_exclue": {
+            "img000054": "brown_rust"
+          }
+        },
+        "43": {
+          "n_avant": 161,
+          "n_apres": 160,
+          "macro_f1_avant": 0.7776,
+          "macro_f1_apres": 0.7748,
+          "f1_par_classe_avant": {
+            "brown_rust": 0.7317,
+            "healthy": 0.7805,
+            "powdery_mildew": 0.7797,
+            "septoria": 0.88,
+            "yellow_rust": 0.716
+          },
+          "f1_par_classe_apres": {
+            "brown_rust": 0.7179,
+            "healthy": 0.7805,
+            "powdery_mildew": 0.7797,
+            "septoria": 0.88,
+            "yellow_rust": 0.716
+          },
+          "prediction_img_exclue": {
+            "img000054": "brown_rust"
+          }
+        },
+        "44": {
+          "n_avant": 161,
+          "n_apres": 160,
+          "macro_f1_avant": 0.778,
+          "macro_f1_apres": 0.7753,
+          "f1_par_classe_avant": {
+            "brown_rust": 0.7317,
+            "healthy": 0.7907,
+            "powdery_mildew": 0.7931,
+            "septoria": 0.8824,
+            "yellow_rust": 0.6923
+          },
+          "f1_par_classe_apres": {
+            "brown_rust": 0.7179,
+            "healthy": 0.7907,
+            "powdery_mildew": 0.7931,
+            "septoria": 0.8824,
+            "yellow_rust": 0.6923
+          },
+          "prediction_img_exclue": {
+            "img000054": "brown_rust"
+          }
+        },
+        "45": {
+          "n_avant": 161,
+          "n_apres": 160,
+          "macro_f1_avant": 0.7875,
+          "macro_f1_apres": 0.7858,
+          "f1_par_classe_avant": {
+            "brown_rust": 0.8293,
+            "healthy": 0.8095,
+            "powdery_mildew": 0.7213,
+            "septoria": 0.8687,
+            "yellow_rust": 0.7089
+          },
+          "f1_par_classe_apres": {
+            "brown_rust": 0.8205,
+            "healthy": 0.8095,
+            "powdery_mildew": 0.7213,
+            "septoria": 0.8687,
+            "yellow_rust": 0.7089
+          },
+          "prediction_img_exclue": {
+            "img000054": "brown_rust"
+          }
+        },
+        "46": {
+          "n_avant": 161,
+          "n_apres": 160,
+          "macro_f1_avant": 0.7913,
+          "macro_f1_apres": 0.7892,
+          "f1_par_classe_avant": {
+            "brown_rust": 0.8,
+            "healthy": 0.8095,
+            "powdery_mildew": 0.7667,
+            "septoria": 0.8713,
+            "yellow_rust": 0.7089
+          },
+          "f1_par_classe_apres": {
+            "brown_rust": 0.7895,
+            "healthy": 0.8095,
+            "powdery_mildew": 0.7667,
+            "septoria": 0.8713,
+            "yellow_rust": 0.7089
+          },
+          "prediction_img_exclue": {
+            "img000054": "brown_rust"
+          }
+        }
+      },
+      "moyenne_avant": 0.7822,
+      "moyenne_apres": 0.7799,
+      "ecart_type_avant": 0.0067,
+      "ecart_type_apres": 0.0071,
+      "difference": -0.0024
+    },
+    "E2 degel": {
+      "graines": {
+        "42": {
+          "n_avant": 161,
+          "n_apres": 160,
+          "macro_f1_avant": 0.8124,
+          "macro_f1_apres": 0.8108,
+          "f1_par_classe_avant": {
+            "brown_rust": 0.8372,
+            "healthy": 0.7619,
+            "powdery_mildew": 0.7931,
+            "septoria": 0.9231,
+            "yellow_rust": 0.7467
+          },
+          "f1_par_classe_apres": {
+            "brown_rust": 0.8293,
+            "healthy": 0.7619,
+            "powdery_mildew": 0.7931,
+            "septoria": 0.9231,
+            "yellow_rust": 0.7467
+          },
+          "prediction_img_exclue": {
+            "img000054": "brown_rust"
+          }
+        },
+        "43": {
+          "n_avant": 161,
+          "n_apres": 160,
+          "macro_f1_avant": 0.8388,
+          "macro_f1_apres": 0.8374,
+          "f1_par_classe_avant": {
+            "brown_rust": 0.8571,
+            "healthy": 0.8444,
+            "powdery_mildew": 0.8214,
+            "septoria": 0.9143,
+            "yellow_rust": 0.7568
+          },
+          "f1_par_classe_apres": {
+            "brown_rust": 0.85,
+            "healthy": 0.8444,
+            "powdery_mildew": 0.8214,
+            "septoria": 0.9143,
+            "yellow_rust": 0.7568
+          },
+          "prediction_img_exclue": {
+            "img000054": "brown_rust"
+          }
+        },
+        "44": {
+          "n_avant": 161,
+          "n_apres": 160,
+          "macro_f1_avant": 0.8325,
+          "macro_f1_apres": 0.8311,
+          "f1_par_classe_avant": {
+            "brown_rust": 0.8571,
+            "healthy": 0.8444,
+            "powdery_mildew": 0.8,
+            "septoria": 0.9143,
+            "yellow_rust": 0.7467
+          },
+          "f1_par_classe_apres": {
+            "brown_rust": 0.85,
+            "healthy": 0.8444,
+            "powdery_mildew": 0.8,
+            "septoria": 0.9143,
+            "yellow_rust": 0.7467
+          },
+          "prediction_img_exclue": {
+            "img000054": "brown_rust"
+          }
+        },
+        "45": {
+          "n_avant": 161,
+          "n_apres": 160,
+          "macro_f1_avant": 0.8413,
+          "macro_f1_apres": 0.84,
+          "f1_par_classe_avant": {
+            "brown_rust": 0.878,
+            "healthy": 0.8182,
+            "powdery_mildew": 0.7931,
+            "septoria": 0.9333,
+            "yellow_rust": 0.7838
+          },
+          "f1_par_classe_apres": {
+            "brown_rust": 0.8718,
+            "healthy": 0.8182,
+            "powdery_mildew": 0.7931,
+            "septoria": 0.9333,
+            "yellow_rust": 0.7838
+          },
+          "prediction_img_exclue": {
+            "img000054": "brown_rust"
+          }
+        },
+        "46": {
+          "n_avant": 161,
+          "n_apres": 160,
+          "macro_f1_avant": 0.8499,
+          "macro_f1_apres": 0.8488,
+          "f1_par_classe_avant": {
+            "brown_rust": 0.8837,
+            "healthy": 0.8444,
+            "powdery_mildew": 0.807,
+            "septoria": 0.9412,
+            "yellow_rust": 0.7733
+          },
+          "f1_par_classe_apres": {
+            "brown_rust": 0.878,
+            "healthy": 0.8444,
+            "powdery_mildew": 0.807,
+            "septoria": 0.9412,
+            "yellow_rust": 0.7733
+          },
+          "prediction_img_exclue": {
+            "img000054": "brown_rust"
+          }
+        }
+      },
+      "moyenne_avant": 0.835,
+      "moyenne_apres": 0.8336,
+      "ecart_type_avant": 0.0141,
+      "ecart_type_apres": 0.0143,
+      "difference": -0.0014
+    }
+  },
+  "meilleure_variante_avant": "E1 degel",
+  "meilleure_variante_apres": "E1 degel"
+}

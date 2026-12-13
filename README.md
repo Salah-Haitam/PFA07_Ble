@@ -16,6 +16,10 @@ projet/
 ├── analyse_independance.py       R4 : séances photo (métadonnées XMP) et risque de fuite
 ├── analyse_par_appareil.py       R4 : performances par appareil photo (biais d'appareil, tests de Fisher)
 ├── sensibilite_seances.py        R3 (S7) : sensibilité du seuil de séance, paires limites à inspecter
+├── inspection_r3.py              R3 : échantillon de 60 paires, contrôle SIFT, synthèse D20
+├── revue_r3_humaine.py           R3 : revue humaine à deux lecteurs et un arbitre, avec témoins (D21)
+├── estimation_r3.py              R3 : taux de fuite selon le plan de sondage stratifié
+├── recalcul_sans_img000054.py    R3 : macro-F1 de validation recalculé sans l'image de la paire P081
 ├── incertitude_par_seance.py     R4 (S7) : écarts par graine, bootstrap par séance
 ├── inspection_visuelle.py        R5 : planches d'inspection Long / Getachew et doublons
 ├── train_cnn_e0.py               E0 : CNN de référence (graine effective, sorties complètes)
@@ -44,7 +48,9 @@ projet/
     ├── fiche_inspection_R5.md             R5 (à signer)
     ├── methodes_E0.md                     versions, graine, critère de sélection, contrôle BatchNorm
     ├── protocole_S5_S6.md, protocole_S7.md, protocole_S8.md   protocoles commités avant les essais
-    ├── methode_R3_inspection.md           inspection des paires limites (R3)
+    ├── protocole_S8_v2.md                 protocole S8 révisé après l'expertise S8 (la version 1 est conservée)
+    ├── methode_R3_inspection.md           inspection des paires limites (R3, D17 à D20)
+    ├── methode_R3_revue_humaine.md        revue humaine des 60 paires R3 (D21)
     ├── registre_decisions.md              décisions D01–D20 et règles de modification du protocole
     ├── fiche_gel_S7.md                    empreintes SHA-256 des documents gelés (python verifier_gel.py)
     └── journal_consultations_test.md      chaque consultation du test interne et de Getachew
