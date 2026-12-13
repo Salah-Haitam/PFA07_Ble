@@ -30,6 +30,6 @@ Le fichier `modele.keras` lui-même diffère seulement par `metadata.json`, qui 
 ## Ce que ce rejeu montre, et ce qu'il ne montre pas
 
 - Il montre qu'**un apprentissage complet** (gel puis dégel), et pas seulement l'agrégation des résultats, se reproduit à l'identique dans le même environnement figé. Les opérations déterministes de TensorFlow et les graines fixées suffisent.
-- Il porte sur **1 entraînement sur 15**. Les 14 autres ne sont pas relancés ; ils pourront l'être de la même façon (environ 2 minutes chacun pour E1, 3 pour E2).
+- Il porte sur **1 entraînement sur 15**. **Mise à jour du 13/12, 14:53 UTC** : les 15 entraînements ont ensuite été rejoués (`out/s8/rejeu_s5s6/comparaison.md`) : 15 / 15 identiques bit à bit.
 - Il a été fait **sur la même machine, par le même opérateur**. L'expertise demande aussi un rejeu par **un autre opérateur, sur un environnement propre** : ce n'est pas encore fait.
 - Le script recalcule aussi les prédictions de test ; la consultation est consignée dans `docs/journal_consultations_test.md`. Aucun choix n'en dépend.
