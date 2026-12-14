@@ -288,14 +288,48 @@ def synthese(a):
                     "--out", "out/r3/estimation_revue_humaine"], check=True)
 
 
+def etat(a):
+    """Etat descriptif des grilles recues (avant arbitrage) : repartitions, temoins, accord. Ne decide rien."""
+    cle = {e["id_revue"]: e for e in lire_csv(DEST / CLE)}
+    g = {n: {r["id_revue"]: r for r in lire_csv(f)} for n, f in ((1, a.grille1), (2, a.grille2))}
+    code = lambda n, i: g[n][i]["verdict"].strip().upper() or "vide"
+    types = ("temoin negatif", "temoin positif probable", "paire R3")
+    ids = {t: [i for i, e in cle.items() if e["type"] == t] for t in types}
+    reels = ids["paire R3"]
+    complets = [i for i in reels if code(1, i) in CODES and code(2, i) in CODES]
+    k, po = kappa([code(1, i) for i in complets], [code(2, i) for i in complets])
+    bin_ = lambda v: "fuite" if v in ("MF", "MP") else v
+    kb, _ = kappa([bin_(code(1, i)) for i in complets], [bin_(code(2, i)) for i in complets], ("fuite", "PD", "IN"))
+    rep = lambda n, t: Counter(code(n, i) for i in ids[t])
+    fmt = lambda c: ", ".join(f"{x} : {c.get(x, 0)}" for x in CODES + ("vide",) if c.get(x, 0))
+    spec = {n: rep(n, "temoin negatif").get("PD", 0) for n in (1, 2)}
+    faux = {n: sum(rep(n, "temoin negatif").get(x, 0) for x in ("MF", "MP")) for n in (1, 2)}
+    L = ["# R3 : etat de la revue humaine (D21) au " + a.date + ", avant arbitrage", "",
+         "**Document descriptif.** Les grilles sont lues telles que recues (`out/r3/revue_humaine/recues/`). "
+         "Aucun verdict n'est modifie, aucun arbitrage n'est fait, aucune estimation de fuite n'en est tiree.", "",
+         "| | Lecteur 1 | Lecteur 2 |", "|---|---|---|",
+         f"| 60 paires R3 | {fmt(rep(1, 'paire R3'))} | {fmt(rep(2, 'paire R3'))} |",
+         f"| 10 temoins negatifs (reponse attendue : PD, ou IN) | {fmt(rep(1, 'temoin negatif'))} | {fmt(rep(2, 'temoin negatif'))} |",
+         f"| 10 temoins positifs probables | {fmt(rep(1, 'temoin positif probable'))} | {fmt(rep(2, 'temoin positif probable'))} |",
+         f"| Specificite sur les temoins negatifs (PD / 10) | {spec[1]} / 10 | {spec[2]} / 10 |",
+         f"| Temoins negatifs juges MF ou MP (erreurs franches) | {faux[1]} / 10 | {faux[2]} / 10 |", "",
+         f"Accord entre lecteurs sur les {len(complets)} paires R3 jugees par les deux : {round(po * len(complets))} / {len(complets)} "
+         f"({po:.0%}) ; kappa de Cohen {k:.2f} (4 codes), {kb:.2f} (fuite / PD / IN).", ""]
+    (DEST / f"etat_revue_{a.date}.md").write_text("\n".join(L) + "\n", encoding="utf-8")
+    print("\n".join(L))
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("action", choices=["preparer", "comparer", "synthese"])
+    ap.add_argument("action", choices=["preparer", "comparer", "synthese", "etat"])
+    ap.add_argument("--grille1", default=str(DEST / "grille_lecteur_1.csv"))
+    ap.add_argument("--grille2", default=str(DEST / "grille_lecteur_2.csv"))
+    ap.add_argument("--date", default=dt.date.today().isoformat())
     ap.add_argument("--paires", default="out/r3/paires_frontiere.csv")
     ap.add_argument("--seances", default="out/r4/seances_long2023.csv")
     ap.add_argument("--root", default="data/long2023")
     a = ap.parse_args()
-    {"preparer": preparer, "comparer": comparer, "synthese": synthese}[a.action](a)
+    {"preparer": preparer, "comparer": comparer, "synthese": synthese, "etat": etat}[a.action](a)
 
 
 if __name__ == "__main__":
