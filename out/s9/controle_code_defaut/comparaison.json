@@ -1,0 +1,145 @@
+{
+  "entrainements_identiques": 1,
+  "entrainements_compares": 1,
+  "lignes": [
+    {
+      "run": "E0",
+      "graine": 42,
+      "statut": "non rejoue"
+    },
+    {
+      "run": "E0",
+      "graine": 43,
+      "statut": "non rejoue"
+    },
+    {
+      "run": "E0",
+      "graine": 44,
+      "statut": "non rejoue"
+    },
+    {
+      "run": "E0",
+      "graine": 45,
+      "statut": "non rejoue"
+    },
+    {
+      "run": "E0",
+      "graine": 46,
+      "statut": "non rejoue"
+    },
+    {
+      "run": "E1 gel",
+      "graine": 42,
+      "statut": "IDENTIQUE",
+      "poids": true,
+      "epoque": true,
+      "historique.csv": true,
+      "predictions_val.csv": true,
+      "predictions_test.csv": true,
+      "sha256_poids": "79ec4c24c3130538a3fbf27ba2397acc010c8ba4e4391519c307cad8e3da1ada",
+      "rejeu": "out/s8/rejeu_e1_seed42/gel"
+    },
+    {
+      "run": "E1 gel",
+      "graine": 43,
+      "statut": "non rejoue"
+    },
+    {
+      "run": "E1 gel",
+      "graine": 44,
+      "statut": "non rejoue"
+    },
+    {
+      "run": "E1 gel",
+      "graine": 45,
+      "statut": "non rejoue"
+    },
+    {
+      "run": "E1 gel",
+      "graine": 46,
+      "statut": "non rejoue"
+    },
+    {
+      "run": "E1 degel",
+      "graine": 42,
+      "statut": "IDENTIQUE",
+      "poids": true,
+      "epoque": true,
+      "historique.csv": true,
+      "predictions_val.csv": true,
+      "predictions_test.csv": true,
+      "sha256_poids": "6c6d1a25ec1b3fe3dae6a8b3d0465a5e50f286e22b8032096077f8b39249b6ea",
+      "rejeu": "out/s8/rejeu_e1_seed42/degel"
+    },
+    {
+      "run": "E1 degel",
+      "graine": 43,
+      "statut": "non rejoue"
+    },
+    {
+      "run": "E1 degel",
+      "graine": 44,
+      "statut": "non rejoue"
+    },
+    {
+      "run": "E1 degel",
+      "graine": 45,
+      "statut": "non rejoue"
+    },
+    {
+      "run": "E1 degel",
+      "graine": 46,
+      "statut": "non rejoue"
+    },
+    {
+      "run": "E2 gel",
+      "graine": 42,
+      "statut": "non rejoue"
+    },
+    {
+      "run": "E2 gel",
+      "graine": 43,
+      "statut": "non rejoue"
+    },
+    {
+      "run": "E2 gel",
+      "graine": 44,
+      "statut": "non rejoue"
+    },
+    {
+      "run": "E2 gel",
+      "graine": 45,
+      "statut": "non rejoue"
+    },
+    {
+      "run": "E2 gel",
+      "graine": 46,
+      "statut": "non rejoue"
+    },
+    {
+      "run": "E2 degel",
+      "graine": 42,
+      "statut": "non rejoue"
+    },
+    {
+      "run": "E2 degel",
+      "graine": 43,
+      "statut": "non rejoue"
+    },
+    {
+      "run": "E2 degel",
+      "graine": 44,
+      "statut": "non rejoue"
+    },
+    {
+      "run": "E2 degel",
+      "graine": 45,
+      "statut": "non rejoue"
+    },
+    {
+      "run": "E2 degel",
+      "graine": 46,
+      "statut": "non rejoue"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+ "val": {
+  "n": 161,
+  "classes_identiques": 1.0,
+  "ecart_logit_max": 0.04836199999999735,
+  "ecart_logit_moyen": 0.007891908074534186,
+  "macro_f1_orig": 0.880871242777342,
+  "macro_f1_neuf": 0.880871242777342
+ },
+ "test": {
+  "n": 157,
+  "classes_identiques": 1.0,
+  "ecart_logit_max": 0.04277699999999918,
+  "ecart_logit_moyen": 0.008239701910828021,
+  "macro_f1_orig": 0.8715274209168082,
+  "macro_f1_neuf": 0.8715274209168082
+ },
+ "historique": {
+  "epoques": [
+   20,
+   20
+  ],
+  "ecart_val_loss_max": 0.0010232925415039062
+ }
+}

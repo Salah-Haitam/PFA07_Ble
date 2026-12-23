@@ -31,7 +31,7 @@ def main():
             o = O / dossier / f"seed_{s}" / (sous or "")
             r = R / dossier / f"seed_{s}" / (sous or "")
             if not (r / fm).is_file():
-                if nom == "E1 gel" or nom == "E1 degel":     # graine 42 d'E1 : rejouee a part le 13/12
+                if nom in ("E1 gel", "E1 degel") and a.rejeu == "out/s8/rejeu_s5s6":   # graine 42 d'E1 : rejouee a part le 13/12
                     alt = Path("out/s8/rejeu_e1_seed42") / sous
                     if s == 42 and (alt / fm).is_file():
                         r = alt

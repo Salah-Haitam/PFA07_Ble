@@ -1,0 +1,14 @@
+# Registre des décisions : suite (décisions postérieures à la version gelée du 06/12/2026)
+
+Le registre `docs/registre_decisions.md` est gelé dans sa version du 06/12/2026 (`docs/fiche_gel_S7.md`, empreinte `9b5795b1…`), en attente des accords datés demandés par les expertises S8 et S9 (R1). Pour ne pas modifier ce document gelé, les décisions suivantes sont inscrites **ici**, avec les mêmes colonnes et les mêmes règles (section 1 du registre). Ce fichier sera fusionné dans la prochaine version signée du registre.
+
+| N° | Date | Décision | Données vues | Preuve | Statut |
+|---|---|---|---|---|---|
+| D21 | 13/12 | **Écart à D20**, demandé par l'expertise S8 : revue humaine des 60 paires par 2 lecteurs de l'équipe et un arbitre, à l'aveugle, avec 20 témoins cachés (10 négatifs, 10 positifs probables, graine 20261213) ; verdicts D20 conservés comme historiques. *Ligne ajoutée le 23/12 : elle avait été omise du registre le 13/12.* | images de l'échantillon, sans partition ni prédiction | `docs/methode_R3_revue_humaine.md` | grilles reçues le 14/12 (lecteur 2 en échec sur les 10 témoins négatifs) ; **non close** : nouveau lecteur et arbitrage demandés (expertise S9, Q1, R2) |
+| D22 | 23/12 | **Écart à D14**, demandé par l'expertise S9 (Q2, R3) : partition par **composantes** du graphe « même plante possible » (même appareil, même jour, ≤ 300 s entre photos consécutives, plus les groupes D14) ; aucune composante coupée ; référence E1 réentraînée et seuil redéfini avant tout essai ; résultats S5–S6 conservés comme historiques | métadonnées seulement (appareil, date), aucune prédiction | `docs/decision_D22_partition_composantes.md`, `graphe_fuites.py`, `out/long2023_composantes300/SHA256SUMS`, `docs/protocole_S8_v3.md` | **proposée** : à valider (équipe, encadrant) |
+
+## Historique
+
+| Date | Modification |
+|---|---|
+| 23/12/2026 | Création : D21 (proposée le 13/12, omise du registre) et D22 (écart à D14, proposée) |

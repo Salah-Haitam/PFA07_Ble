@@ -20,6 +20,13 @@ projet/
 ├── revue_r3_humaine.py           R3 : revue humaine à deux lecteurs et un arbitre, avec témoins (D21)
 ├── estimation_r3.py              R3 : taux de fuite selon le plan de sondage stratifié
 ├── recalcul_sans_img000054.py    R3 : macro-F1 de validation recalculé sans l'image de la paire P081
+├── graphe_fuites.py              R3 / D22 : graphe « même plante possible », composantes, partition sans composante coupée
+├── comparer_variantes.py         S8 : seuil d'adoption (gelé avant les essais), décision A / B / A+B, contrôle C, bootstrap
+├── evaluer_modele.py             prédiction unique et journalisée du test, après la décision
+├── h2_robustesse.py              H2 : 7 perturbations × 2 intensités
+├── h5_calibration.py             H5 : température, ECE sur 15 tranches, Brier, log-loss, abstention, hors pli
+├── quantifier.py                 FP16 / INT8 : manifeste de calibration (train), export, écarts au FP32
+├── lancer_s8.sh                  campagne S8 (protocole v3), verrouillée sans accord de l'encadrant
 ├── incertitude_par_seance.py     R4 (S7) : écarts par graine, bootstrap par séance
 ├── inspection_visuelle.py        R5 : planches d'inspection Long / Getachew et doublons
 ├── train_cnn_e0.py               E0 : CNN de référence (graine effective, sorties complètes)
@@ -32,7 +39,8 @@ projet/
 │   └── getachew/                 407 images, 3 dossiers (Getachew 2021, CC BY 4.0)
 ├── out/
 │   ├── long2023/                 audit + partition E0 (split_*.csv, SHA256SUMS de référence)
-│   ├── long2023_seances60/       R4 : partition alternative regroupée par séance photo
+│   ├── long2023_seances60/       R4 : partition alternative regroupée par séance photo (D14)
+│   ├── long2023_composantes300/  D22 : partition par composantes (300 s), proposée
 │   ├── getachew/                 audit externe + manifeste final
 │   ├── r4/                       R4 : analyse des séances (json, csv)
 │   ├── r5/                       R5 : planches d'inspection (png)
@@ -49,6 +57,9 @@ projet/
     ├── methodes_E0.md                     versions, graine, critère de sélection, contrôle BatchNorm
     ├── protocole_S5_S6.md, protocole_S7.md, protocole_S8.md   protocoles commités avant les essais
     ├── protocole_S8_v2.md                 protocole S8 révisé après l'expertise S8 (la version 1 est conservée)
+    ├── protocole_S8_v3.md                 protocole S8 révisé après l'expertise S9 (partition D22 ; v1 et v2 conservées)
+    ├── decision_D22_partition_composantes.md   écart à D14 : partition par composantes (proposée)
+    ├── registre_decisions_suite.md        décisions postérieures au registre gelé du 06/12 (D21, D22)
     ├── methode_R3_inspection.md           inspection des paires limites (R3, D17 à D20)
     ├── methode_R3_revue_humaine.md        revue humaine des 60 paires R3 (D21)
     ├── registre_decisions.md              décisions D01–D20 et règles de modification du protocole

@@ -1,0 +1,6 @@
+classe,train,val,test,composantes_train,composantes_val,composantes_test,jour_appareil_val,jour_appareil_test
+brown_rust,87,21,20,21,5,4,3,3
+healthy,83,20,19,5,3,2,2,2
+powdery_mildew,109,26,26,9,7,4,3,3
+septoria,237,56,56,45,11,10,7,6
+yellow_rust,163,38,38,38,5,8,3,6

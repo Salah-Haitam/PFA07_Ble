@@ -1,0 +1,44 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798034468.207758       7 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798034471.046739       7 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+MobileNetV3Large | train 681 val 161 test 157 | seed 42
+W0000 00:00:1798034478.548092       7 gpu_bfc_allocator.cc:47] Overriding orig_value setting because the TF_FORCE_GPU_ALLOW_GROWTH environment variable is set. Original config value was false.
+/usr/local/lib/python3.11/site-packages/keras/src/trainers/epoch_iterator.py:74: UserWarning: `shuffle=True` was passed, but will be ignored since the data `x` was provided as a tf.data.Dataset. The Dataset is expected to already be shuffled (via `.shuffle(buffer_size)`).
+  self.data_adapter = data_adapters.get_data_adapter(
+Epoch 1/30
+22/22 - 11s - 514ms/step - acc: 0.2922 - loss: 1.8680 - val_acc: 0.4907 - val_loss: 1.3392 - val_macro_f1: 0.3777
+Epoch 2/30
+22/22 - 2s - 80ms/step - acc: 0.4699 - loss: 1.3009 - val_acc: 0.6025 - val_loss: 1.0500 - val_macro_f1: 0.5567
+Epoch 3/30
+22/22 - 1s - 58ms/step - acc: 0.5668 - loss: 1.0787 - val_acc: 0.6584 - val_loss: 0.8987 - val_macro_f1: 0.6409
+Epoch 4/30
+22/22 - 1s - 58ms/step - acc: 0.6417 - loss: 0.9454 - val_acc: 0.7329 - val_loss: 0.8096 - val_macro_f1: 0.7129
+Epoch 5/30
+22/22 - 1s - 57ms/step - acc: 0.6652 - loss: 0.8659 - val_acc: 0.7205 - val_loss: 0.7702 - val_macro_f1: 0.7039
+Epoch 6/30
+22/22 - 2s - 82ms/step - acc: 0.7254 - loss: 0.7533 - val_acc: 0.7516 - val_loss: 0.7176 - val_macro_f1: 0.7320
+Epoch 7/30
+22/22 - 1s - 56ms/step - acc: 0.7357 - loss: 0.7056 - val_acc: 0.7578 - val_loss: 0.6896 - val_macro_f1: 0.7460
+Epoch 8/30
+22/22 - 1s - 54ms/step - acc: 0.7695 - loss: 0.6575 - val_acc: 0.7640 - val_loss: 0.6579 - val_macro_f1: 0.7493
+Epoch 9/30
+22/22 - 1s - 56ms/step - acc: 0.7885 - loss: 0.5856 - val_acc: 0.7764 - val_loss: 0.6401 - val_macro_f1: 0.7603
+Epoch 10/30
+22/22 - 1s - 56ms/step - acc: 0.8032 - loss: 0.5454 - val_acc: 0.8012 - val_loss: 0.6106 - val_macro_f1: 0.7897
+Epoch 11/30
+22/22 - 1s - 58ms/step - acc: 0.8032 - loss: 0.5386 - val_acc: 0.8075 - val_loss: 0.5972 - val_macro_f1: 0.7986
+Epoch 12/30
+22/22 - 1s - 60ms/step - acc: 0.8282 - loss: 0.5136 - val_acc: 0.8137 - val_loss: 0.5807 - val_macro_f1: 0.8031
+Epoch 13/30
+F0000 00:00:1798034509.490841     109 device_event_mgr.cc:228] Unexpected Event status: 1
+*** Check failure stack trace: ***
+    @     0x76def4ab6314  absl::lts_20250814::log_internal::LogMessage::SendToLog()
+    @     0x76def4ab6296  absl::lts_20250814::log_internal::LogMessage::Flush()
+    @     0x76def2617521  tensorflow::EventMgr::PollEvents()::$_0::operator()<>()
+    @     0x76def2616dcb  tensorflow::EventMgr::PollEvents()
+    @     0x76def2616b43  tensorflow::EventMgr::PollLoop()
+    @     0x76def4741594  Eigen::ThreadPoolTempl<>::WorkerLoop()
+    @     0x76def4741411  std::__invoke_impl<>()
+    @     0x76def472dedf  tsl::(anonymous namespace)::PThread::ThreadFn()
+    @     0x76df48336144  (unknown)

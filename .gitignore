@@ -36,3 +36,4 @@ docs/reponses_expertise_*.md
 docs/errata_livrable_*.md
 docs/correspondance_commits.md
 docs/presentation.zip
+out/s9/**/*.keras

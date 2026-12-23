@@ -1,0 +1,25 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798034631.308863       7 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798034632.731078       7 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+MobileNetV3Large | train 681 val 161 test 157 | seed 42
+W0000 00:00:1798034638.633692       7 gpu_bfc_allocator.cc:47] Overriding orig_value setting because the TF_FORCE_GPU_ALLOW_GROWTH environment variable is set. Original config value was false.
+/usr/local/lib/python3.11/site-packages/keras/src/trainers/epoch_iterator.py:74: UserWarning: `shuffle=True` was passed, but will be ignored since the data `x` was provided as a tf.data.Dataset. The Dataset is expected to already be shuffled (via `.shuffle(buffer_size)`).
+  self.data_adapter = data_adapters.get_data_adapter(
+Epoch 1/30
+22/22 - 11s - 490ms/step - acc: 0.2922 - loss: 1.8680 - val_acc: 0.4907 - val_loss: 1.3392 - val_macro_f1: 0.3777
+Epoch 2/30
+Traceback (most recent call last):
+  File "/work/train_transfert.py", line 298, in <module>
+    main()
+  File "/work/train_transfert.py", line 270, in main
+    sel_gel, ck_gel = phase("gel", m, dtr, dva, yva, a.epochs_gel, a.lr_gel, a.patience, out / "gel", poids_classes)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/train_transfert.py", line 176, in phase
+    m.fit(dtr, validation_data=dva, epochs=epochs, verbose=2, callbacks=cbs,
+  File "/usr/local/lib/python3.11/site-packages/keras/src/utils/traceback_utils.py", line 122, in error_handler
+    raise e.with_traceback(filtered_tb) from None
+  File "/usr/local/lib/python3.11/site-packages/keras/src/saving/saving_lib.py", line 144, in save_model
+    with open(filepath, "wb") as f:
+         ^^^^^^^^^^^^^^^^^^^^
+OSError: [Errno 22] Invalid argument: 'out/s9/controle_code_defaut/e1_mobilenetv3/seed_42/gel/modele.keras'

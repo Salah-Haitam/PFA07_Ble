@@ -1,0 +1,135 @@
+{
+  "60": {
+    "composantes": 655,
+    "taille_max": 14,
+    "composantes_coupees": 0,
+    "images_val_test_avec_lien_vers_autre_partition": 0,
+    "images_val_test": 318,
+    "composantes_par_classe": {
+      "brown_rust": 106,
+      "healthy": 61,
+      "powdery_mildew": 76,
+      "septoria": 245,
+      "yellow_rust": 171
+    },
+    "aretes": {
+      "groupe actuel": 344,
+      "meme appareil, ecart <= seuil": 344
+    },
+    "faisable": true
+  },
+  "120": {
+    "composantes": 434,
+    "taille_max": 39,
+    "composantes_coupees": 80,
+    "images_val_test_avec_lien_vers_autre_partition": 190,
+    "images_val_test": 318,
+    "composantes_par_classe": {
+      "brown_rust": 78,
+      "healthy": 32,
+      "powdery_mildew": 49,
+      "septoria": 159,
+      "yellow_rust": 123
+    },
+    "aretes": {
+      "groupe actuel": 344,
+      "meme appareil, ecart <= seuil": 565
+    },
+    "faisable": true
+  },
+  "300": {
+    "composantes": 169,
+    "taille_max": 71,
+    "composantes_coupees": 81,
+    "images_val_test_avec_lien_vers_autre_partition": 295,
+    "images_val_test": 318,
+    "composantes_par_classe": {
+      "brown_rust": 30,
+      "healthy": 10,
+      "powdery_mildew": 20,
+      "septoria": 66,
+      "yellow_rust": 51
+    },
+    "aretes": {
+      "groupe actuel": 344,
+      "meme appareil, ecart <= seuil": 830
+    },
+    "faisable": true
+  },
+  "600": {
+    "composantes": 83,
+    "taille_max": 71,
+    "composantes_coupees": 54,
+    "images_val_test_avec_lien_vers_autre_partition": 312,
+    "images_val_test": 318,
+    "composantes_par_classe": {
+      "brown_rust": 11,
+      "healthy": 8,
+      "powdery_mildew": 10,
+      "septoria": 36,
+      "yellow_rust": 24
+    },
+    "aretes": {
+      "groupe actuel": 344,
+      "meme appareil, ecart <= seuil": 916
+    },
+    "faisable": true
+  },
+  "1800": {
+    "composantes": 48,
+    "taille_max": 71,
+    "composantes_coupees": 42,
+    "images_val_test_avec_lien_vers_autre_partition": 317,
+    "images_val_test": 318,
+    "composantes_par_classe": {
+      "brown_rust": 5,
+      "healthy": 6,
+      "powdery_mildew": 6,
+      "septoria": 21,
+      "yellow_rust": 15
+    },
+    "aretes": {
+      "groupe actuel": 344,
+      "meme appareil, ecart <= seuil": 951
+    },
+    "faisable": true
+  },
+  "3600": {
+    "composantes": 35,
+    "taille_max": 91,
+    "composantes_coupees": 31,
+    "images_val_test_avec_lien_vers_autre_partition": 318,
+    "images_val_test": 318,
+    "composantes_par_classe": {
+      "brown_rust": 3,
+      "healthy": 6,
+      "powdery_mildew": 6,
+      "septoria": 16,
+      "yellow_rust": 10
+    },
+    "aretes": {
+      "groupe actuel": 344,
+      "meme appareil, ecart <= seuil": 964
+    },
+    "faisable": false
+  },
+  "jour": {
+    "composantes": 26,
+    "taille_max": 91,
+    "composantes_coupees": 25,
+    "images_val_test_avec_lien_vers_autre_partition": 318,
+    "images_val_test": 318,
+    "composantes_par_classe": {
+      "brown_rust": 3,
+      "healthy": 4,
+      "powdery_mildew": 5,
+      "septoria": 11,
+      "yellow_rust": 9
+    },
+    "aretes": {
+      "groupe actuel": 344,
+      "jour x appareil": 973
+    },
+    "faisable": false
+  }
+}

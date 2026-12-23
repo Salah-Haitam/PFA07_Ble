@@ -1,0 +1,1000 @@
+composante,id,classe,appareil,date_prise,partition_d14,partition
+c0000,img000110,brown_rust,Apple iPhone 7,2019-06-12T09:24:18.039000,train,train
+c0000,img000111,brown_rust,Apple iPhone 7,2019-06-12T09:24:53.691000,train,train
+c0000,img000112,brown_rust,Apple iPhone 7,2019-06-12T09:25:02.146000,train,train
+c0000,img000113,brown_rust,Apple iPhone 7,2019-06-12T09:27:00.866000,train,train
+c0000,img000114,brown_rust,Apple iPhone 7,2019-06-12T09:27:28.560000,train,train
+c0000,img000115,brown_rust,Apple iPhone 7,2019-06-12T09:28:19.451000,train,train
+c0000,img000116,brown_rust,Apple iPhone 7,2019-06-12T09:30:45.905000,train,train
+c0000,img000117,brown_rust,Apple iPhone 7,2019-06-12T09:30:52.410000,train,train
+c0000,img000118,brown_rust,Apple iPhone 7,2019-06-12T09:32:07.067000,val,train
+c0000,img000119,brown_rust,Apple iPhone 7,2019-06-12T09:32:47.187000,val,train
+c0000,img000121,brown_rust,Apple iPhone 7,2019-06-12T09:34:42.156000,test,train
+c0000,img000122,brown_rust,Apple iPhone 7,2019-06-12T09:35:43.740000,train,train
+c0000,img000123,brown_rust,Apple iPhone 7,2019-06-12T09:36:56.811000,train,train
+c0000,img000124,brown_rust,Apple iPhone 7,2019-06-12T09:40:35.553000,train,train
+c0000,img000125,brown_rust,Apple iPhone 7,2019-06-12T09:42:34.404000,train,train
+c0000,img000126,brown_rust,Apple iPhone 7,2019-06-12T09:44:07.483000,train,train
+c0000,img000127,brown_rust,Apple iPhone 7,2019-06-12T09:44:33.395000,train,train
+c0000,img000000,brown_rust,Apple iPhone 7,2019-06-12T09:48:46.963000,train,train
+c0000,img000001,brown_rust,Apple iPhone 7,2019-06-12T09:52:58.309000,test,train
+c0000,img000003,brown_rust,Apple iPhone 7,2019-06-12T09:54:11.013000,train,train
+c0000,img000021,brown_rust,Apple iPhone 7,2019-06-12T09:55:46.322000,train,train
+c0000,img000023,brown_rust,Apple iPhone 7,2019-06-12T09:58:25.241000,val,train
+c0000,img000025,brown_rust,Apple iPhone 7,2019-06-12T10:01:33.463000,train,train
+c0000,img000026,brown_rust,Apple iPhone 7,2019-06-12T10:02:14.962000,train,train
+c0000,img000027,brown_rust,Apple iPhone 7,2019-06-12T10:04:14.686000,train,train
+c0000,img000028,brown_rust,Apple iPhone 7,2019-06-12T10:04:19.377000,train,train
+c0000,img000029,brown_rust,Apple iPhone 7,2019-06-12T10:05:29.662000,train,train
+c0001,img000120,brown_rust,Apple iPhone 7,2019-06-24T11:01:04.973000,train,train
+c0001,img000002,brown_rust,Apple iPhone 7,2019-06-24T11:03:43.951000,train,train
+c0001,img000022,brown_rust,Apple iPhone 7,2019-06-24T11:07:38.806000,train,train
+c0001,img000024,brown_rust,Apple iPhone 7,2019-06-24T11:08:01.097000,train,train
+c0001,img000030,brown_rust,Apple iPhone 7,2019-06-24T11:09:16.864000,val,train
+c0001,img000041,brown_rust,Apple iPhone 7,2019-06-24T11:12:30.489000,train,train
+c0001,img000042,brown_rust,Apple iPhone 7,2019-06-24T11:12:31.829000,train,train
+c0002,img000075,brown_rust,motorola moto g(6),2019-07-01T14:47:21.343255,test,train
+c0002,img000004,brown_rust,motorola moto g(6),2019-07-01T14:50:38.413732,train,train
+c0003,img000005,brown_rust,motorola moto g(6),2019-07-01T14:56:47.258405,train,train
+c0003,img000006,brown_rust,motorola moto g(6),2019-07-01T15:00:08.134964,train,train
+c0003,img000007,brown_rust,motorola moto g(6),2019-07-01T15:02:57.612848,train,train
+c0003,img000076,brown_rust,motorola moto g(6),2019-07-01T15:04:33.623833,test,train
+c0004,img000008,brown_rust,motorola moto g(6),2019-07-01T15:17:26.448944,val,train
+c0004,img000009,brown_rust,motorola moto g(6),2019-07-01T15:19:24.601099,test,train
+c0005,img000010,brown_rust,motorola moto g(6),2019-07-01T15:24:47.238023,test,train
+c0005,img000011,brown_rust,motorola moto g(6),2019-07-01T15:27:52.638249,train,train
+c0005,img000012,brown_rust,motorola moto g(6),2019-07-01T15:31:35.774347,train,train
+c0005,img000013,brown_rust,motorola moto g(6),2019-07-01T15:35:48.510475,train,train
+c0006,img000077,brown_rust,motorola moto g(6),2019-07-01T15:42:04.654355,test,train
+c0006,img000014,brown_rust,motorola moto g(6),2019-07-01T15:46:26.263082,train,train
+c0006,img000015,brown_rust,motorola moto g(6),2019-07-01T15:50:44.078771,test,train
+c0006,img000016,brown_rust,motorola moto g(6),2019-07-01T15:53:21.915215,train,train
+c0007,img000017,brown_rust,motorola moto g(6),2019-07-01T15:59:51.632917,train,train
+c0007,img000078,brown_rust,motorola moto g(6),2019-07-01T16:03:24.235387,val,train
+c0007,img000018,brown_rust,motorola moto g(6),2019-07-01T16:07:44.146725,train,train
+c0007,img000079,brown_rust,motorola moto g(6),2019-07-01T16:10:31.573475,train,train
+c0007,img000019,brown_rust,motorola moto g(6),2019-07-01T16:11:30.534762,train,train
+c0008,img000020,brown_rust,motorola moto g(6),2019-07-01T16:19:03.910991,train,train
+c0008,img000080,brown_rust,motorola moto g(6),2019-07-01T16:19:33.670668,train,train
+c0009,img000031,brown_rust,Apple iPhone 7,2019-06-12T10:12:24.517000,train,train
+c0009,img000032,brown_rust,Apple iPhone 7,2019-06-12T10:14:26.680000,train,train
+c0009,img000033,brown_rust,Apple iPhone 7,2019-06-12T10:15:15.117000,train,train
+c0009,img000034,brown_rust,Apple iPhone 7,2019-06-12T10:17:46.239000,train,train
+c0009,img000035,brown_rust,Apple iPhone 7,2019-06-12T10:18:43.573000,train,train
+c0009,img000036,brown_rust,Apple iPhone 7,2019-06-12T10:20:01.118000,val,train
+c0009,img000037,brown_rust,Apple iPhone 7,2019-06-12T10:23:34.601000,train,train
+c0009,img000038,brown_rust,Apple iPhone 7,2019-06-12T10:24:56.035000,val,train
+c0009,img000039,brown_rust,Apple iPhone 7,2019-06-12T10:25:34.167000,val,train
+c0009,img000040,brown_rust,Apple iPhone 7,2019-06-12T10:28:26.706000,test,train
+c0010,img000043,brown_rust,Apple iPhone 7,2019-06-12T10:36:28.636000,train,train
+c0010,img000044,brown_rust,Apple iPhone 7,2019-06-12T10:39:41.857000,train,train
+c0011,img000045,brown_rust,Apple iPhone 7,2019-06-12T10:45:09.190000,val,test
+c0011,img000046,brown_rust,Apple iPhone 7,2019-06-12T10:45:16.173000,val,test
+c0011,img000047,brown_rust,Apple iPhone 7,2019-06-12T10:47:34.470000,train,test
+c0011,img000048,brown_rust,Apple iPhone 7,2019-06-12T10:49:06.640000,train,test
+c0012,img000049,brown_rust,Apple iPhone 7,2019-06-12T10:55:14.131000,train,val
+c0013,img000050,brown_rust,Apple iPhone 7,2019-06-12T11:00:19.097000,test,val
+c0013,img000051,brown_rust,Apple iPhone 7,2019-06-12T11:00:25.019000,test,val
+c0014,img000052,brown_rust,Apple iPhone 7,2019-06-12T11:08:35.051000,test,train
+c0015,img000053,brown_rust,Apple iPhone 7,2019-06-12T11:13:52.243000,train,train
+c0015,img000054,brown_rust,Apple iPhone 7,2019-06-12T11:15:30.800000,val,train
+c0016,img000055,brown_rust,Apple iPhone 7,2019-06-12T11:29:31.100000,train,train
+c0016,img000056,brown_rust,Apple iPhone 7,2019-06-12T11:30:39.147000,train,train
+c0017,img000057,brown_rust,motorola moto g(6),2019-07-01T11:25:28.143420,train,train
+c0018,img000058,brown_rust,motorola moto g(6),2019-07-01T11:53:11.997857,train,test
+c0018,img000059,brown_rust,motorola moto g(6),2019-07-01T11:58:10.293053,train,test
+c0019,img000060,brown_rust,motorola moto g(6),2019-07-01T12:15:15.880927,val,train
+c0020,img000061,brown_rust,motorola moto g(6),2019-07-01T12:22:41.964400,train,train
+c0020,img000062,brown_rust,motorola moto g(6),2019-07-01T12:27:19.586834,test,train
+c0021,img000063,brown_rust,motorola moto g(6),2019-07-01T12:32:28.343097,train,train
+c0022,img000064,brown_rust,motorola moto g(6),2019-07-01T12:41:05.058116,train,train
+c0022,img000065,brown_rust,motorola moto g(6),2019-07-01T12:45:11.718072,train,train
+c0023,img000066,brown_rust,motorola moto g(6),2019-07-01T12:54:44.786671,test,train
+c0023,img000067,brown_rust,motorola moto g(6),2019-07-01T12:57:13.310311,train,train
+c0024,img000068,brown_rust,motorola moto g(6),2019-07-01T13:45:13.385537,test,test
+c0025,img000069,brown_rust,motorola moto g(6),2019-07-01T13:55:22.586504,val,val
+c0025,img000070,brown_rust,motorola moto g(6),2019-07-01T13:59:21.846356,val,val
+c0025,img000071,brown_rust,motorola moto g(6),2019-07-01T14:01:51.126799,train,val
+c0025,img000072,brown_rust,motorola moto g(6),2019-07-01T14:04:34.571375,val,val
+c0026,img000073,brown_rust,motorola moto g(6),2019-07-01T14:10:43.873394,val,val
+c0026,img000074,brown_rust,motorola moto g(6),2019-07-01T14:11:56.591698,train,val
+c0027,img000081,brown_rust,Apple iPhone 7,2019-06-24T11:19:33.418000,train,val
+c0027,img000082,brown_rust,Apple iPhone 7,2019-06-24T11:23:25.155000,train,val
+c0027,img000083,brown_rust,Apple iPhone 7,2019-06-24T11:24:34.367000,val,val
+c0027,img000084,brown_rust,Apple iPhone 7,2019-06-24T11:27:20.739000,test,val
+c0027,img000085,brown_rust,Apple iPhone 7,2019-06-24T11:28:25.368000,train,val
+c0027,img000086,brown_rust,Apple iPhone 7,2019-06-24T11:29:10.998000,train,val
+c0027,img000087,brown_rust,Apple iPhone 7,2019-06-24T11:30:21.379000,train,val
+c0027,img000088,brown_rust,Apple iPhone 7,2019-06-24T11:30:40.196000,train,val
+c0027,img000089,brown_rust,Apple iPhone 7,2019-06-24T11:34:34.905000,test,val
+c0027,img000090,brown_rust,Apple iPhone 7,2019-06-24T11:36:49.205000,train,val
+c0027,img000091,brown_rust,Apple iPhone 7,2019-06-24T11:39:11.262000,val,val
+c0027,img000092,brown_rust,Apple iPhone 7,2019-06-24T11:40:49.052000,train,val
+c0028,img000093,brown_rust,Apple iPhone 7,2019-06-24T11:48:17.170000,test,train
+c0028,img000094,brown_rust,Apple iPhone 7,2019-06-24T11:52:27.896000,train,train
+c0028,img000095,brown_rust,Apple iPhone 7,2019-06-24T11:53:30.779000,test,train
+c0028,img000096,brown_rust,Apple iPhone 7,2019-06-24T11:56:40.157000,test,train
+c0029,img000097,brown_rust,Apple iPhone 7,2019-06-24T12:09:24.516000,val,test
+c0029,img000098,brown_rust,Apple iPhone 7,2019-06-24T12:14:13.096000,train,test
+c0029,img000099,brown_rust,Apple iPhone 7,2019-06-24T12:15:34.638000,train,test
+c0029,img000100,brown_rust,Apple iPhone 7,2019-06-24T12:16:59.579000,train,test
+c0029,img000101,brown_rust,Apple iPhone 7,2019-06-24T12:20:36.907000,train,test
+c0029,img000102,brown_rust,Apple iPhone 7,2019-06-24T12:20:43.480000,train,test
+c0029,img000103,brown_rust,Apple iPhone 7,2019-06-24T12:22:21.336000,train,test
+c0029,img000104,brown_rust,Apple iPhone 7,2019-06-24T12:27:04.739000,train,test
+c0029,img000105,brown_rust,Apple iPhone 7,2019-06-24T12:31:27.689000,train,test
+c0029,img000106,brown_rust,Apple iPhone 7,2019-06-24T12:32:18.302000,train,test
+c0029,img000107,brown_rust,Apple iPhone 7,2019-06-24T12:35:21.856000,train,test
+c0029,img000108,brown_rust,Apple iPhone 7,2019-06-24T12:37:45.153000,train,test
+c0029,img000109,brown_rust,Apple iPhone 7,2019-06-24T12:41:46.979000,train,test
+c0030,img000376,powdery_mildew,samsung SM-G920F,2019-07-17T13:34:26,val,test
+c0030,img000128,healthy,samsung SM-G920F,2019-07-17T13:34:29,val,test
+c0030,img000219,healthy,samsung SM-G920F,2019-07-17T13:34:47,val,test
+c0030,img000378,powdery_mildew,samsung SM-G920F,2019-07-17T13:35:05,val,test
+c0030,img000380,powdery_mildew,samsung SM-G920F,2019-07-17T13:35:45,val,test
+c0030,img000144,healthy,samsung SM-G920F,2019-07-17T13:39:32,train,test
+c0030,img000397,powdery_mildew,samsung SM-G920F,2019-07-17T13:40:11,train,test
+c0030,img000398,powdery_mildew,samsung SM-G920F,2019-07-17T13:40:27,train,test
+c0030,img000399,powdery_mildew,samsung SM-G920F,2019-07-17T13:40:33,train,test
+c0030,img000404,powdery_mildew,samsung SM-G920F,2019-07-17T13:41:35,val,test
+c0030,img000406,powdery_mildew,samsung SM-G920F,2019-07-17T13:42:25,val,test
+c0030,img000408,powdery_mildew,samsung SM-G920F,2019-07-17T13:42:56,val,test
+c0030,img000250,powdery_mildew,samsung SM-G920F,2019-07-17T13:43:32,val,test
+c0030,img000260,powdery_mildew,samsung SM-G920F,2019-07-17T13:44:32,val,test
+c0031,img000821,yellow_rust,Apple iPhone 7,2019-05-01T11:18:51.272000,val,val
+c0031,img000822,yellow_rust,Apple iPhone 7,2019-05-01T11:19:59.128000,train,val
+c0031,img000823,yellow_rust,Apple iPhone 7,2019-05-01T11:21:29.359000,test,val
+c0031,img000824,yellow_rust,Apple iPhone 7,2019-05-01T11:24:09.853000,val,val
+c0031,img000825,yellow_rust,Apple iPhone 7,2019-05-01T11:24:42.157000,val,val
+c0031,img000826,yellow_rust,Apple iPhone 7,2019-05-01T11:28:37.574000,train,val
+c0031,img000827,yellow_rust,Apple iPhone 7,2019-05-01T11:29:44.307000,train,val
+c0031,img000828,yellow_rust,Apple iPhone 7,2019-05-01T11:31:05.159000,train,val
+c0031,img000830,yellow_rust,Apple iPhone 7,2019-05-01T11:35:07.850000,train,val
+c0031,img000831,yellow_rust,Apple iPhone 7,2019-05-01T11:36:55.831000,val,val
+c0031,img000832,yellow_rust,Apple iPhone 7,2019-05-01T11:37:43.170000,val,val
+c0031,img000833,yellow_rust,Apple iPhone 7,2019-05-01T11:40:38.710000,train,val
+c0031,img000834,yellow_rust,Apple iPhone 7,2019-05-01T11:41:20.918000,train,val
+c0031,img000835,yellow_rust,Apple iPhone 7,2019-05-01T11:41:50.675000,train,val
+c0031,img000836,yellow_rust,Apple iPhone 7,2019-05-01T11:42:05.039000,train,val
+c0031,img000837,yellow_rust,Apple iPhone 7,2019-05-01T11:43:44.485000,test,val
+c0031,img000839,yellow_rust,Apple iPhone 7,2019-05-01T11:47:42.377000,train,val
+c0031,img000840,yellow_rust,Apple iPhone 7,2019-05-01T11:48:46.256000,train,val
+c0031,img000841,yellow_rust,Apple iPhone 7,2019-05-01T11:48:49.338000,train,val
+c0031,img000842,yellow_rust,Apple iPhone 7,2019-05-01T11:51:26.186000,train,val
+c0031,img000247,healthy,Apple iPhone 7,2019-05-01T11:55:44.570000,test,val
+c0031,img000248,healthy,Apple iPhone 7,2019-05-01T11:56:33.921000,test,val
+c0031,img000249,healthy,Apple iPhone 7,2019-05-01T12:00:28.976000,train,val
+c0031,img000129,healthy,Apple iPhone 7,2019-05-01T12:02:36.227000,val,val
+c0031,img000130,healthy,Apple iPhone 7,2019-05-01T12:04:07.428000,val,val
+c0032,img000131,healthy,Apple iPhone 7,2019-06-27T11:07:05.811000,train,train
+c0032,img000132,healthy,Apple iPhone 7,2019-06-27T11:08:14.970000,train,train
+c0032,img000133,healthy,Apple iPhone 7,2019-06-27T11:11:05.713000,train,train
+c0032,img000134,healthy,Apple iPhone 7,2019-06-27T11:11:09.438000,train,train
+c0032,img000135,healthy,Apple iPhone 7,2019-06-27T11:14:19.329000,train,train
+c0032,img000136,healthy,Apple iPhone 7,2019-06-27T11:14:30.518000,train,train
+c0032,img000137,healthy,Apple iPhone 7,2019-06-27T11:16:38.130000,test,train
+c0032,img000138,healthy,Apple iPhone 7,2019-06-27T11:17:47.579000,test,train
+c0032,img000139,healthy,Apple iPhone 7,2019-06-27T11:18:30.290000,test,train
+c0032,img000141,healthy,Apple iPhone 7,2019-06-27T11:20:28.051000,train,train
+c0032,img000142,healthy,Apple iPhone 7,2019-06-27T11:20:59.700000,train,train
+c0032,img000143,healthy,Apple iPhone 7,2019-06-27T11:22:00.373000,val,train
+c0032,img000145,healthy,Apple iPhone 7,2019-06-27T11:22:31.356000,val,train
+c0032,img000146,healthy,Apple iPhone 7,2019-06-27T11:22:59.465000,val,train
+c0032,img000147,healthy,Apple iPhone 7,2019-06-27T11:24:42.808000,train,train
+c0032,img000149,healthy,Apple iPhone 7,2019-06-27T11:25:27.097000,train,train
+c0032,img000150,healthy,Apple iPhone 7,2019-06-27T11:26:59.688000,train,train
+c0032,img000151,healthy,Apple iPhone 7,2019-06-27T11:28:09.372000,train,train
+c0032,img000152,healthy,Apple iPhone 7,2019-06-27T11:28:32.289000,train,train
+c0032,img000154,healthy,Apple iPhone 7,2019-06-27T11:31:09.310000,train,train
+c0032,img000155,healthy,Apple iPhone 7,2019-06-27T11:31:18.585000,train,train
+c0032,img000156,healthy,Apple iPhone 7,2019-06-27T11:31:20.298000,train,train
+c0032,img000157,healthy,Apple iPhone 7,2019-06-27T11:32:13.877000,train,train
+c0032,img000158,healthy,Apple iPhone 7,2019-06-27T11:32:51.605000,train,train
+c0032,img000159,healthy,Apple iPhone 7,2019-06-27T11:34:07.796000,train,train
+c0032,img000160,healthy,Apple iPhone 7,2019-06-27T11:35:16.881000,val,train
+c0032,img000161,healthy,Apple iPhone 7,2019-06-27T11:35:37.570000,val,train
+c0032,img000162,healthy,Apple iPhone 7,2019-06-27T11:35:41.040000,val,train
+c0032,img000163,healthy,Apple iPhone 7,2019-06-27T11:37:33.077000,val,train
+c0032,img000164,healthy,Apple iPhone 7,2019-06-27T11:38:20.623000,val,train
+c0032,img000165,healthy,Apple iPhone 7,2019-06-27T11:38:40.632000,val,train
+c0032,img000166,healthy,Apple iPhone 7,2019-06-27T11:40:54.193000,train,train
+c0032,img000167,healthy,Apple iPhone 7,2019-06-27T11:40:55.587000,train,train
+c0032,img000168,healthy,Apple iPhone 7,2019-06-27T11:41:41.101000,train,train
+c0032,img000170,healthy,Apple iPhone 7,2019-06-27T11:43:20.007000,train,train
+c0032,img000171,healthy,Apple iPhone 7,2019-06-27T11:43:34.090000,train,train
+c0032,img000172,healthy,Apple iPhone 7,2019-06-27T11:43:36.770000,train,train
+c0032,img000173,healthy,Apple iPhone 7,2019-06-27T11:45:28.474000,train,train
+c0032,img000175,healthy,Apple iPhone 7,2019-06-27T11:49:30.066000,test,train
+c0032,img000177,healthy,Apple iPhone 7,2019-06-27T11:50:54.132000,test,train
+c0032,img000178,healthy,Apple iPhone 7,2019-06-27T11:51:19.123000,test,train
+c0032,img000179,healthy,Apple iPhone 7,2019-06-27T11:51:44.998000,test,train
+c0032,img000180,healthy,Apple iPhone 7,2019-06-27T11:51:58.661000,test,train
+c0032,img000182,healthy,Apple iPhone 7,2019-06-27T11:52:49.144000,test,train
+c0032,img000183,healthy,Apple iPhone 7,2019-06-27T11:54:00.836000,train,train
+c0032,img000184,healthy,Apple iPhone 7,2019-06-27T11:57:07.372000,test,train
+c0032,img000185,healthy,Apple iPhone 7,2019-06-27T11:57:21.733000,test,train
+c0032,img000186,healthy,Apple iPhone 7,2019-06-27T11:58:42.704000,train,train
+c0032,img000187,healthy,Apple iPhone 7,2019-06-27T11:59:10.525000,train,train
+c0032,img000188,healthy,Apple iPhone 7,2019-06-27T11:59:17.828000,train,train
+c0032,img000189,healthy,Apple iPhone 7,2019-06-27T12:00:29.170000,train,train
+c0032,img000190,healthy,Apple iPhone 7,2019-06-27T12:01:03.909000,train,train
+c0032,img000209,healthy,Apple iPhone 7,2019-06-27T12:01:22.474000,train,train
+c0032,img000210,healthy,Apple iPhone 7,2019-06-27T12:01:29.232000,train,train
+c0032,img000197,healthy,Apple iPhone 7,2019-06-27T12:02:07.282000,train,train
+c0032,img000198,healthy,Apple iPhone 7,2019-06-27T12:04:05.140000,test,train
+c0032,img000199,healthy,Apple iPhone 7,2019-06-27T12:04:36.351000,test,train
+c0032,img000200,healthy,Apple iPhone 7,2019-06-27T12:04:50.524000,test,train
+c0032,img000201,healthy,Apple iPhone 7,2019-06-27T12:04:56.778000,test,train
+c0032,img000202,healthy,Apple iPhone 7,2019-06-27T12:05:22.092000,test,train
+c0032,img000191,healthy,Apple iPhone 7,2019-06-27T12:06:13.593000,test,train
+c0032,img000204,healthy,Apple iPhone 7,2019-06-27T12:07:26.219000,train,train
+c0032,img000205,healthy,Apple iPhone 7,2019-06-27T12:08:01.073000,train,train
+c0032,img000206,healthy,Apple iPhone 7,2019-06-27T12:08:58.004000,train,train
+c0032,img000192,healthy,Apple iPhone 7,2019-06-27T12:09:00.171000,train,train
+c0032,img000193,healthy,Apple iPhone 7,2019-06-27T12:10:02.398000,val,train
+c0032,img000194,healthy,Apple iPhone 7,2019-06-27T12:10:15.066000,val,train
+c0032,img000195,healthy,Apple iPhone 7,2019-06-27T12:10:16.012000,val,train
+c0032,img000207,healthy,Apple iPhone 7,2019-06-27T12:10:43.792000,val,train
+c0032,img000208,healthy,Apple iPhone 7,2019-06-27T12:10:59.149000,val,train
+c0032,img000196,healthy,Apple iPhone 7,2019-06-27T12:11:23.190000,val,train
+c0033,img000217,healthy,Apple iPhone 7,2019-03-14T10:59:42.136000,test,val
+c0033,img000230,healthy,Apple iPhone 7,2019-03-14T11:04:17.244000,train,val
+c0033,img000232,healthy,Apple iPhone 7,2019-03-14T11:04:51.738000,train,val
+c0033,img000246,healthy,Apple iPhone 7,2019-03-14T11:09:04.234000,train,val
+c0033,img000140,healthy,Apple iPhone 7,2019-03-14T11:13:51.351000,train,val
+c0033,img000148,healthy,Apple iPhone 7,2019-03-14T11:15:12.551000,val,val
+c0033,img000169,healthy,Apple iPhone 7,2019-03-14T11:18:14.121000,train,val
+c0033,img000174,healthy,Apple iPhone 7,2019-03-14T11:19:07.574000,train,val
+c0033,img000181,healthy,Apple iPhone 7,2019-03-14T11:19:46.052000,train,val
+c0034,img000377,powdery_mildew,samsung SM-G920F,2019-07-17T15:34:50,train,train
+c0034,img000153,healthy,samsung SM-G920F,2019-07-17T15:35:47,train,train
+c0034,img000176,healthy,samsung SM-G920F,2019-07-17T15:35:57,train,train
+c0034,img000379,powdery_mildew,samsung SM-G920F,2019-07-17T15:36:24,train,train
+c0034,img000213,healthy,samsung SM-G920F,2019-07-17T15:36:56,train,train
+c0035,img000203,healthy,Apple iPhone 7,2019-03-14T11:28:13.236000,train,train
+c0035,img000211,healthy,Apple iPhone 7,2019-03-14T11:29:33.935000,train,train
+c0035,img000212,healthy,Apple iPhone 7,2019-03-14T11:31:11.366000,train,train
+c0035,img000214,healthy,Apple iPhone 7,2019-03-14T11:33:05.481000,train,train
+c0035,img000215,healthy,Apple iPhone 7,2019-03-14T11:35:49.283000,train,train
+c0035,img000216,healthy,Apple iPhone 7,2019-03-14T11:38:35.333000,train,train
+c0036,img000218,healthy,Apple iPhone 7,2019-03-14T11:53:39.025000,train,val
+c0036,img000220,healthy,Apple iPhone 7,2019-03-14T11:57:31.503000,train,val
+c0036,img000221,healthy,Apple iPhone 7,2019-03-14T11:59:59.853000,val,val
+c0036,img000222,healthy,Apple iPhone 7,2019-03-14T12:02:01.546000,train,val
+c0036,img000223,healthy,Apple iPhone 7,2019-03-14T12:02:20.176000,train,val
+c0036,img000224,healthy,Apple iPhone 7,2019-03-14T12:03:17.019000,train,val
+c0037,img000225,healthy,Apple iPhone 7,2019-03-14T12:15:01.481000,val,train
+c0037,img000226,healthy,Apple iPhone 7,2019-03-14T12:15:27.636000,val,train
+c0038,img000227,healthy,Apple iPhone 7,2019-03-14T14:13:38.958000,train,test
+c0038,img000228,healthy,Apple iPhone 7,2019-03-14T14:13:58.598000,train,test
+c0038,img000229,healthy,Apple iPhone 7,2019-03-14T14:14:39.577000,train,test
+c0038,img000231,healthy,Apple iPhone 7,2019-03-14T14:15:26.617000,train,test
+c0038,img000233,healthy,Apple iPhone 7,2019-03-14T14:18:13.778000,train,test
+c0038,img000234,healthy,Apple iPhone 7,2019-03-14T14:18:58.285000,train,test
+c0038,img000235,healthy,Apple iPhone 7,2019-03-14T14:20:03.557000,test,test
+c0038,img000236,healthy,Apple iPhone 7,2019-03-14T14:21:36.587000,test,test
+c0038,img000237,healthy,Apple iPhone 7,2019-03-14T14:24:25.459000,train,test
+c0038,img000238,healthy,Apple iPhone 7,2019-03-14T14:25:34.502000,train,test
+c0038,img000239,healthy,Apple iPhone 7,2019-03-14T14:26:48.174000,train,test
+c0038,img000240,healthy,Apple iPhone 7,2019-03-14T14:27:04.771000,train,test
+c0038,img000241,healthy,Apple iPhone 7,2019-03-14T14:28:59.036000,train,test
+c0038,img000242,healthy,Apple iPhone 7,2019-03-14T14:32:44.583000,train,test
+c0038,img000243,healthy,Apple iPhone 7,2019-03-14T14:33:18.023000,train,test
+c0038,img000244,healthy,Apple iPhone 7,2019-03-14T14:33:36.231000,train,test
+c0039,img000245,healthy,Apple iPhone 7,2019-03-14T14:39:55.769000,train,train
+c0040,img000390,powdery_mildew,Apple iPhone 7,2019-06-28T11:48:02.399000,val,train
+c0040,img000391,powdery_mildew,Apple iPhone 7,2019-06-28T11:48:04.617000,val,train
+c0040,img000392,powdery_mildew,Apple iPhone 7,2019-06-28T11:48:20.398000,val,train
+c0040,img000393,powdery_mildew,Apple iPhone 7,2019-06-28T11:48:43.190000,val,train
+c0040,img000394,powdery_mildew,Apple iPhone 7,2019-06-28T11:49:40.298000,val,train
+c0040,img000395,powdery_mildew,Apple iPhone 7,2019-06-28T11:50:24.343000,val,train
+c0040,img000396,powdery_mildew,Apple iPhone 7,2019-06-28T11:51:35.714000,train,train
+c0040,img000400,powdery_mildew,Apple iPhone 7,2019-06-28T11:53:19.151000,test,train
+c0040,img000401,powdery_mildew,Apple iPhone 7,2019-06-28T11:55:25.846000,train,train
+c0040,img000402,powdery_mildew,Apple iPhone 7,2019-06-28T11:55:32.547000,train,train
+c0040,img000403,powdery_mildew,Apple iPhone 7,2019-06-28T11:58:01.655000,train,train
+c0040,img000405,powdery_mildew,Apple iPhone 7,2019-06-28T12:00:44.770000,train,train
+c0040,img000407,powdery_mildew,Apple iPhone 7,2019-06-28T12:04:51.135000,val,train
+c0040,img000409,powdery_mildew,Apple iPhone 7,2019-06-28T12:08:35.362000,train,train
+c0040,img000410,powdery_mildew,Apple iPhone 7,2019-06-28T12:08:40.625000,train,train
+c0040,img000251,powdery_mildew,Apple iPhone 7,2019-06-28T12:10:42.151000,train,train
+c0040,img000252,powdery_mildew,Apple iPhone 7,2019-06-28T12:11:28.807000,train,train
+c0040,img000253,powdery_mildew,Apple iPhone 7,2019-06-28T12:11:50.719000,train,train
+c0040,img000254,powdery_mildew,Apple iPhone 7,2019-06-28T12:12:51.726000,train,train
+c0040,img000255,powdery_mildew,Apple iPhone 7,2019-06-28T12:13:39.580000,train,train
+c0040,img000256,powdery_mildew,Apple iPhone 7,2019-06-28T12:14:21.100000,train,train
+c0040,img000257,powdery_mildew,Apple iPhone 7,2019-06-28T12:14:59.021000,train,train
+c0040,img000258,powdery_mildew,Apple iPhone 7,2019-06-28T12:15:02.230000,train,train
+c0040,img000259,powdery_mildew,Apple iPhone 7,2019-06-28T12:15:11.205000,train,train
+c0040,img000261,powdery_mildew,Apple iPhone 7,2019-06-28T12:15:25.219000,train,train
+c0040,img000262,powdery_mildew,Apple iPhone 7,2019-06-28T12:15:44.301000,train,train
+c0040,img000263,powdery_mildew,Apple iPhone 7,2019-06-28T12:15:46.274000,train,train
+c0040,img000264,powdery_mildew,Apple iPhone 7,2019-06-28T12:15:51.657000,train,train
+c0040,img000265,powdery_mildew,Apple iPhone 7,2019-06-28T12:15:57.627000,train,train
+c0040,img000266,powdery_mildew,Apple iPhone 7,2019-06-28T12:15:58.957000,train,train
+c0040,img000267,powdery_mildew,Apple iPhone 7,2019-06-28T12:16:15.866000,train,train
+c0040,img000268,powdery_mildew,Apple iPhone 7,2019-06-28T12:16:40.560000,train,train
+c0040,img000269,powdery_mildew,Apple iPhone 7,2019-06-28T12:17:55.800000,train,train
+c0040,img000270,powdery_mildew,Apple iPhone 7,2019-06-28T12:18:09.157000,train,train
+c0040,img000271,powdery_mildew,Apple iPhone 7,2019-06-28T12:19:09.316000,train,train
+c0040,img000272,powdery_mildew,Apple iPhone 7,2019-06-28T12:19:35.318000,train,train
+c0040,img000273,powdery_mildew,Apple iPhone 7,2019-06-28T12:19:43.254000,train,train
+c0040,img000274,powdery_mildew,Apple iPhone 7,2019-06-28T12:19:55.612000,train,train
+c0040,img000275,powdery_mildew,Apple iPhone 7,2019-06-28T12:20:13.769000,train,train
+c0040,img000276,powdery_mildew,Apple iPhone 7,2019-06-28T12:21:40.011000,test,train
+c0040,img000277,powdery_mildew,Apple iPhone 7,2019-06-28T12:22:29.453000,test,train
+c0040,img000278,powdery_mildew,Apple iPhone 7,2019-06-28T12:22:37.141000,test,train
+c0040,img000279,powdery_mildew,Apple iPhone 7,2019-06-28T12:22:55.126000,test,train
+c0040,img000280,powdery_mildew,Apple iPhone 7,2019-06-28T12:23:23.730000,test,train
+c0040,img000281,powdery_mildew,Apple iPhone 7,2019-06-28T12:24:00.956000,test,train
+c0040,img000282,powdery_mildew,Apple iPhone 7,2019-06-28T12:24:06.098000,test,train
+c0040,img000283,powdery_mildew,Apple iPhone 7,2019-06-28T12:24:48.407000,test,train
+c0040,img000284,powdery_mildew,Apple iPhone 7,2019-06-28T12:25:41.534000,test,train
+c0040,img000285,powdery_mildew,Apple iPhone 7,2019-06-28T12:26:26.543000,test,train
+c0040,img000286,powdery_mildew,Apple iPhone 7,2019-06-28T12:26:32.979000,test,train
+c0040,img000287,powdery_mildew,Apple iPhone 7,2019-06-28T12:26:35.483000,test,train
+c0040,img000288,powdery_mildew,Apple iPhone 7,2019-06-28T12:26:53.736000,test,train
+c0040,img000290,powdery_mildew,Apple iPhone 7,2019-06-28T12:27:55.820000,train,train
+c0040,img000291,powdery_mildew,Apple iPhone 7,2019-06-28T12:28:00.435000,train,train
+c0041,img000289,powdery_mildew,samsung SM-G920F,2019-07-17T13:54:12,train,test
+c0041,img000307,powdery_mildew,samsung SM-G920F,2019-07-17T13:57:00,val,test
+c0041,img000310,powdery_mildew,samsung SM-G920F,2019-07-17T13:57:05,val,test
+c0041,img000317,powdery_mildew,samsung SM-G920F,2019-07-17T13:57:41,val,test
+c0041,img000327,powdery_mildew,samsung SM-G920F,2019-07-17T14:00:39,train,test
+c0041,img000333,powdery_mildew,samsung SM-G920F,2019-07-17T14:02:00,train,test
+c0042,img000292,powdery_mildew,Apple iPhone 7,2019-06-18T13:59:41.904000,test,train
+c0042,img000293,powdery_mildew,Apple iPhone 7,2019-06-18T14:03:41.536000,train,train
+c0042,img000436,septoria,Apple iPhone 7,2019-06-18T14:05:28.244000,train,train
+c0042,img000294,powdery_mildew,Apple iPhone 7,2019-06-18T14:08:20.372000,train,train
+c0042,img000295,powdery_mildew,Apple iPhone 7,2019-06-18T14:08:54.181000,train,train
+c0042,img000296,powdery_mildew,Apple iPhone 7,2019-06-18T14:11:43.324000,train,train
+c0042,img000297,powdery_mildew,Apple iPhone 7,2019-06-18T14:11:52.232000,train,train
+c0042,img000437,septoria,Apple iPhone 7,2019-06-18T14:14:20.349000,train,train
+c0043,img000438,septoria,Apple iPhone 7,2019-06-18T14:22:21.244000,train,val
+c0043,img000439,septoria,Apple iPhone 7,2019-06-18T14:23:57.214000,train,val
+c0043,img000298,powdery_mildew,Apple iPhone 7,2019-06-18T14:24:35.648000,train,val
+c0043,img000299,powdery_mildew,Apple iPhone 7,2019-06-18T14:27:56.936000,train,val
+c0043,img000300,powdery_mildew,Apple iPhone 7,2019-06-18T14:28:39.907000,train,val
+c0043,img000301,powdery_mildew,Apple iPhone 7,2019-06-18T14:30:44.152000,train,val
+c0043,img000302,powdery_mildew,Apple iPhone 7,2019-06-18T14:34:14.383000,train,val
+c0043,img000303,powdery_mildew,Apple iPhone 7,2019-06-18T14:34:34.539000,train,val
+c0043,img000304,powdery_mildew,Apple iPhone 7,2019-06-18T14:34:45.088000,train,val
+c0043,img000305,powdery_mildew,Apple iPhone 7,2019-06-18T14:37:17.813000,val,val
+c0043,img000306,powdery_mildew,Apple iPhone 7,2019-06-18T14:38:38.272000,val,val
+c0043,img000308,powdery_mildew,Apple iPhone 7,2019-06-18T14:42:27.675000,train,val
+c0044,img000309,powdery_mildew,motorola moto g(6) play,2019-06-20T13:42:51,train,val
+c0045,img000311,powdery_mildew,motorola moto g(6) play,2019-06-20T13:55:04,train,train
+c0045,img000312,powdery_mildew,motorola moto g(6) play,2019-06-20T13:55:29,train,train
+c0046,img000313,powdery_mildew,motorola moto g(6) play,2019-06-20T14:08:08,train,val
+c0046,img000314,powdery_mildew,motorola moto g(6) play,2019-06-20T14:09:13,train,val
+c0046,img000315,powdery_mildew,motorola moto g(6) play,2019-06-20T14:09:43,train,val
+c0046,img000316,powdery_mildew,motorola moto g(6) play,2019-06-20T14:10:05,train,val
+c0047,img000318,powdery_mildew,motorola moto g(6) play,2019-06-20T14:18:47,train,test
+c0047,img000319,powdery_mildew,motorola moto g(6) play,2019-06-20T14:20:02,val,test
+c0047,img000320,powdery_mildew,motorola moto g(6) play,2019-06-20T14:20:34,val,test
+c0047,img000321,powdery_mildew,motorola moto g(6) play,2019-06-20T14:22:05,train,test
+c0047,img000322,powdery_mildew,motorola moto g(6) play,2019-06-20T14:22:18,train,test
+c0047,img000323,powdery_mildew,motorola moto g(6) play,2019-06-20T14:22:57,train,test
+c0047,img000324,powdery_mildew,motorola moto g(6) play,2019-06-20T14:27:07,val,test
+c0047,img000325,powdery_mildew,motorola moto g(6) play,2019-06-20T14:28:46,val,test
+c0048,img000326,powdery_mildew,motorola moto g(6) play,2019-06-20T14:34:36,train,val
+c0049,img000328,powdery_mildew,motorola moto g(6) play,2019-06-20T14:41:51,val,val
+c0049,img000329,powdery_mildew,motorola moto g(6) play,2019-06-20T14:44:52,train,val
+c0050,img000330,powdery_mildew,motorola moto g(6) play,2019-06-20T14:49:56,train,train
+c0050,img000331,powdery_mildew,motorola moto g(6) play,2019-06-20T14:51:03,train,train
+c0050,img000332,powdery_mildew,motorola moto g(6) play,2019-06-20T14:51:13,train,train
+c0050,img000334,powdery_mildew,motorola moto g(6) play,2019-06-20T14:54:49,test,train
+c0050,img000335,powdery_mildew,motorola moto g(6) play,2019-06-20T14:57:57,train,train
+c0050,img000336,powdery_mildew,motorola moto g(6) play,2019-06-20T14:58:30,train,train
+c0050,img000337,powdery_mildew,motorola moto g(6) play,2019-06-20T14:58:49,train,train
+c0050,img000338,powdery_mildew,motorola moto g(6) play,2019-06-20T15:02:37,val,train
+c0050,img000339,powdery_mildew,motorola moto g(6) play,2019-06-20T15:03:34,val,train
+c0050,img000341,powdery_mildew,motorola moto g(6) play,2019-06-20T15:06:21,test,train
+c0050,img000342,powdery_mildew,motorola moto g(6) play,2019-06-20T15:06:42,test,train
+c0050,img000343,powdery_mildew,motorola moto g(6) play,2019-06-20T15:07:01,test,train
+c0051,img000340,powdery_mildew,samsung SM-G920F,2019-07-17T14:12:01,train,val
+c0051,img000344,powdery_mildew,samsung SM-G920F,2019-07-17T14:12:26,train,val
+c0051,img000351,powdery_mildew,samsung SM-G920F,2019-07-17T14:13:36,test,val
+c0051,img000352,powdery_mildew,samsung SM-G920F,2019-07-17T14:13:52,test,val
+c0051,img000354,powdery_mildew,samsung SM-G920F,2019-07-17T14:14:19,test,val
+c0052,img000345,powdery_mildew,inconnu,2019-03-14T14:43:30.294000,train,train
+c0052,img000346,powdery_mildew,inconnu,2019-03-14T14:45:55.586000,test,train
+c0052,img000347,powdery_mildew,inconnu,2019-03-14T14:47:04.146000,train,train
+c0052,img000348,powdery_mildew,inconnu,2019-03-14T14:47:47.779000,train,train
+c0052,img000349,powdery_mildew,inconnu,2019-03-14T14:48:48.787000,train,train
+c0052,img000350,powdery_mildew,inconnu,2019-03-14T14:50:36.500000,train,train
+c0052,img000353,powdery_mildew,inconnu,2019-03-14T14:54:07.617000,train,train
+c0052,img000355,powdery_mildew,inconnu,2019-03-14T14:55:11.647000,test,train
+c0052,img000356,powdery_mildew,inconnu,2019-03-14T14:56:25.159000,train,train
+c0052,img000357,powdery_mildew,inconnu,2019-03-14T14:57:50.346000,train,train
+c0052,img000358,powdery_mildew,inconnu,2019-03-14T14:58:30.955000,train,train
+c0052,img000359,powdery_mildew,inconnu,2019-03-14T14:58:47.680000,train,train
+c0052,img000360,powdery_mildew,inconnu,2019-03-14T14:58:57.419000,train,train
+c0052,img000361,powdery_mildew,inconnu,2019-03-14T14:59:40.143000,train,train
+c0052,img000362,powdery_mildew,inconnu,2019-03-14T15:00:01.748000,train,train
+c0052,img000363,powdery_mildew,inconnu,2019-03-14T15:00:51.410000,train,train
+c0052,img000364,powdery_mildew,inconnu,2019-03-14T15:01:46.652000,train,train
+c0052,img000365,powdery_mildew,inconnu,2019-03-14T15:03:22.088000,test,train
+c0052,img000366,powdery_mildew,inconnu,2019-03-14T15:03:35.733000,test,train
+c0052,img000367,powdery_mildew,inconnu,2019-03-14T15:04:37.770000,train,train
+c0052,img000368,powdery_mildew,inconnu,2019-03-14T15:05:16.069000,train,train
+c0052,img000370,powdery_mildew,inconnu,2019-03-14T15:06:35.037000,train,train
+c0052,img000371,powdery_mildew,inconnu,2019-03-14T15:07:51.542000,train,train
+c0052,img000372,powdery_mildew,inconnu,2019-03-14T15:08:35.091000,train,train
+c0052,img000373,powdery_mildew,inconnu,2019-03-14T15:08:35.691000,train,train
+c0053,img000369,powdery_mildew,samsung SM-G920F,2019-07-17T14:19:30,train,train
+c0053,img000374,powdery_mildew,samsung SM-G920F,2019-07-17T14:22:27,train,train
+c0053,img000375,powdery_mildew,samsung SM-G920F,2019-07-17T14:25:02,train,train
+c0054,img000381,powdery_mildew,samsung SM-G920F,2019-07-17T15:45:06,train,train
+c0054,img000382,powdery_mildew,samsung SM-G920F,2019-07-17T15:45:09,train,train
+c0055,img000383,powdery_mildew,Apple iPhone 7,2019-06-18T14:50:10.006000,train,test
+c0056,img000384,powdery_mildew,Apple iPhone 7,2019-06-18T15:00:12.584000,train,val
+c0056,img000385,powdery_mildew,Apple iPhone 7,2019-06-18T15:00:27.614000,train,val
+c0056,img000440,septoria,Apple iPhone 7,2019-06-18T15:01:34.915000,train,val
+c0056,img000386,powdery_mildew,Apple iPhone 7,2019-06-18T15:04:16.803000,val,val
+c0056,img000934,yellow_rust,Apple iPhone 7,2019-06-18T15:07:53.231000,train,val
+c0056,img000948,yellow_rust,Apple iPhone 7,2019-06-18T15:08:01.088000,train,val
+c0056,img000972,yellow_rust,Apple iPhone 7,2019-06-18T15:08:14.640000,train,val
+c0056,img000982,yellow_rust,Apple iPhone 7,2019-06-18T15:10:01.125000,train,val
+c0056,img000988,yellow_rust,Apple iPhone 7,2019-06-18T15:11:22.241000,train,val
+c0056,img000990,yellow_rust,Apple iPhone 7,2019-06-18T15:11:37.992000,train,val
+c0057,img000387,powdery_mildew,Apple iPhone 7,2019-06-18T15:20:31.987000,train,train
+c0057,img000441,septoria,Apple iPhone 7,2019-06-18T15:22:12.595000,train,train
+c0057,img000388,powdery_mildew,Apple iPhone 7,2019-06-18T15:23:25.291000,val,train
+c0057,img000389,powdery_mildew,Apple iPhone 7,2019-06-18T15:26:28.943000,train,train
+c0058,img000759,septoria,Apple iPhone 6,2019-05-13T11:29:41.876000,train,train
+c0058,img000411,septoria,Apple iPhone 6,2019-05-13T11:33:19.950000,train,train
+c0058,img000412,septoria,Apple iPhone 6,2019-05-13T11:35:44.228000,train,train
+c0058,img000413,septoria,Apple iPhone 6,2019-05-13T11:37:45.139000,train,train
+c0058,img000414,septoria,Apple iPhone 6,2019-05-13T11:39:45.005000,test,train
+c0058,img000415,septoria,Apple iPhone 6,2019-05-13T11:40:51.437000,train,train
+c0058,img000416,septoria,Apple iPhone 6,2019-05-13T11:41:46.088000,train,train
+c0058,img000417,septoria,Apple iPhone 6,2019-05-13T11:42:18.869000,train,train
+c0058,img000418,septoria,Apple iPhone 6,2019-05-13T11:44:51.668000,train,train
+c0058,img000419,septoria,Apple iPhone 6,2019-05-13T11:45:27.536000,train,train
+c0058,img000420,septoria,Apple iPhone 6,2019-05-13T11:46:21.818000,train,train
+c0058,img000421,septoria,Apple iPhone 6,2019-05-13T11:46:22.387000,train,train
+c0059,img000758,septoria,NIKON CORPORATION NIKON D3200,2019-07-04T11:27:32.100000,train,train
+c0059,img000422,septoria,NIKON CORPORATION NIKON D3200,2019-07-04T11:30:29.100000,train,train
+c0059,img000433,septoria,NIKON CORPORATION NIKON D3200,2019-07-04T11:31:18.700000,train,train
+c0059,img000442,septoria,NIKON CORPORATION NIKON D3200,2019-07-04T11:33:16.500000,train,train
+c0060,img000423,septoria,Apple iPhone 6,2019-05-13T12:48:48.730000,test,train
+c0060,img000424,septoria,Apple iPhone 6,2019-05-13T12:49:10.664000,test,train
+c0060,img000425,septoria,Apple iPhone 6,2019-05-13T12:50:03.046000,test,train
+c0060,img000426,septoria,Apple iPhone 6,2019-05-13T12:50:12.694000,test,train
+c0060,img000427,septoria,Apple iPhone 6,2019-05-13T12:50:39.364000,test,train
+c0060,img000428,septoria,Apple iPhone 6,2019-05-13T12:52:27.893000,train,train
+c0060,img000429,septoria,Apple iPhone 6,2019-05-13T12:52:32.523000,train,train
+c0061,img000430,septoria,Apple iPhone 7,2019-06-18T13:25:56.723000,train,train
+c0061,img000431,septoria,Apple iPhone 7,2019-06-18T13:26:46.444000,train,train
+c0061,img000432,septoria,Apple iPhone 7,2019-06-18T13:28:15.546000,train,train
+c0062,img000434,septoria,Apple iPhone 7,2019-06-18T13:40:29.901000,train,train
+c0063,img000435,septoria,Apple iPhone 7,2019-06-18T13:51:51.223000,train,train
+c0064,img000443,septoria,Apple iPhone 7,2019-06-18T16:00:44.998000,train,train
+c0064,img000444,septoria,Apple iPhone 7,2019-06-18T16:03:20.464000,test,train
+c0064,img000445,septoria,Apple iPhone 7,2019-06-18T16:05:41.324000,val,train
+c0064,img000446,septoria,Apple iPhone 7,2019-06-18T16:10:18.083000,train,train
+c0065,img000447,septoria,Apple iPhone 7,2019-06-19T09:41:47.973000,train,train
+c0066,img000448,septoria,Apple iPhone 7,2019-06-19T09:57:57.604000,train,train
+c0066,img000449,septoria,Apple iPhone 7,2019-06-19T10:01:40.385000,train,train
+c0067,img000450,septoria,Apple iPhone 7,2019-06-19T11:05:01.478000,train,train
+c0067,img000451,septoria,Apple iPhone 7,2019-06-19T11:07:46.816000,test,train
+c0068,img000452,septoria,Apple iPhone 7,2019-06-19T11:15:09.681000,test,test
+c0068,img000453,septoria,Apple iPhone 7,2019-06-19T11:17:22.550000,train,test
+c0069,img000454,septoria,Apple iPhone 7,2019-06-19T13:25:09.820000,train,train
+c0069,img000455,septoria,Apple iPhone 7,2019-06-19T13:27:15.918000,train,train
+c0069,img000456,septoria,Apple iPhone 7,2019-06-19T13:29:36.266000,train,train
+c0069,img000457,septoria,Apple iPhone 7,2019-06-19T13:30:09.529000,train,train
+c0070,img000458,septoria,Apple iPhone 7,2019-06-19T13:39:34.884000,train,train
+c0071,img000459,septoria,Apple iPhone 7,2019-06-19T13:51:47.303000,train,val
+c0071,img000460,septoria,Apple iPhone 7,2019-06-19T13:52:37.736000,train,val
+c0071,img000461,septoria,Apple iPhone 7,2019-06-19T13:53:48.230000,train,val
+c0071,img000463,septoria,Apple iPhone 7,2019-06-19T13:57:22.078000,train,val
+c0072,img000462,septoria,NIKON CORPORATION NIKON D3200,2019-07-04T11:10:35.100000,val,test
+c0072,img000484,septoria,NIKON CORPORATION NIKON D3200,2019-07-04T11:11:56.100000,train,test
+c0072,img000490,septoria,NIKON CORPORATION NIKON D3200,2019-07-04T11:11:58.300000,train,test
+c0072,img000614,septoria,NIKON CORPORATION NIKON D3200,2019-07-04T11:14:34.100000,train,test
+c0072,img000619,septoria,NIKON CORPORATION NIKON D3200,2019-07-04T11:14:42,train,test
+c0073,img000464,septoria,Apple iPhone 7,2019-06-10T11:33:17.566000,train,test
+c0073,img000466,septoria,Apple iPhone 7,2019-06-10T11:36:02.373000,test,test
+c0074,img000465,septoria,NIKON CORPORATION NIKON D3200,2019-07-04T13:03:49.300000,train,val
+c0074,img000476,septoria,NIKON CORPORATION NIKON D3200,2019-07-04T13:06:09.300000,train,val
+c0074,img000479,septoria,NIKON CORPORATION NIKON D3200,2019-07-04T13:07:04.100000,train,val
+c0074,img000480,septoria,NIKON CORPORATION NIKON D3200,2019-07-04T13:07:13.800000,train,val
+c0074,img000487,septoria,NIKON CORPORATION NIKON D3200,2019-07-04T13:08:53.100000,train,val
+c0074,img000494,septoria,NIKON CORPORATION NIKON D3200,2019-07-04T13:11:52,train,val
+c0074,img000505,septoria,NIKON CORPORATION NIKON D3200,2019-07-04T13:15:48.100000,train,val
+c0074,img000519,septoria,NIKON CORPORATION NIKON D3200,2019-07-04T13:19:25.100000,train,val
+c0075,img000467,septoria,Apple iPhone 7,2019-06-10T11:42:17.613000,train,test
+c0075,img000468,septoria,Apple iPhone 7,2019-06-10T11:45:52.429000,train,test
+c0075,img000469,septoria,Apple iPhone 7,2019-06-10T11:46:34.276000,train,test
+c0075,img000470,septoria,Apple iPhone 7,2019-06-10T11:47:57.513000,train,test
+c0075,img000471,septoria,Apple iPhone 7,2019-06-10T11:50:13.258000,test,test
+c0075,img000472,septoria,Apple iPhone 7,2019-06-10T11:51:36.661000,train,test
+c0075,img000473,septoria,Apple iPhone 7,2019-06-10T11:52:47.228000,train,test
+c0075,img000474,septoria,Apple iPhone 7,2019-06-10T11:53:27.603000,train,test
+c0075,img000475,septoria,Apple iPhone 7,2019-06-10T11:54:02.643000,train,test
+c0075,img000477,septoria,Apple iPhone 7,2019-06-10T11:57:51.138000,train,test
+c0075,img000478,septoria,Apple iPhone 7,2019-06-10T11:58:03.650000,train,test
+c0075,img000481,septoria,Apple iPhone 7,2019-06-10T12:02:30.520000,test,test
+c0076,img000482,septoria,NIKON CORPORATION NIKON D3200,2019-07-16T14:12:50.900000,test,val
+c0076,img000483,septoria,NIKON CORPORATION NIKON D3200,2019-07-16T14:14:35.900000,train,val
+c0077,img000485,septoria,NIKON CORPORATION NIKON D3200,2019-07-16T14:20:46,val,train
+c0077,img000486,septoria,NIKON CORPORATION NIKON D3200,2019-07-16T14:22:24.900000,train,train
+c0077,img000488,septoria,NIKON CORPORATION NIKON D3200,2019-07-16T14:26:37.800000,train,train
+c0077,img000489,septoria,NIKON CORPORATION NIKON D3200,2019-07-16T14:27:49.100000,val,train
+c0078,img000491,septoria,NIKON CORPORATION NIKON D3200,2019-07-16T14:37:03.200000,test,train
+c0079,img000492,septoria,NIKON CORPORATION NIKON D3200,2019-07-16T14:46:41.200000,train,train
+c0080,img000493,septoria,NIKON CORPORATION NIKON D3200,2019-07-16T15:12:15.100000,train,test
+c0081,img000495,septoria,NIKON CORPORATION NIKON D3200,2019-07-16T15:17:58.700000,train,test
+c0082,img000496,septoria,NIKON CORPORATION NIKON D3200,2019-07-16T15:24:04.500000,train,train
+c0083,img000497,septoria,NIKON CORPORATION NIKON D3200,2019-07-16T15:29:41.900000,test,train
+c0083,img000498,septoria,NIKON CORPORATION NIKON D3200,2019-07-16T15:32:48.200000,train,train
+c0083,img000499,septoria,NIKON CORPORATION NIKON D3200,2019-07-16T15:35:28.100000,train,train
+c0083,img000500,septoria,NIKON CORPORATION NIKON D3200,2019-07-16T15:39:51,train,train
+c0083,img000501,septoria,NIKON CORPORATION NIKON D3200,2019-07-16T15:42:56.700000,train,train
+c0083,img000502,septoria,NIKON CORPORATION NIKON D3200,2019-07-16T15:44:52.600000,train,train
+c0084,img000503,septoria,NIKON CORPORATION NIKON D3200,2019-07-16T15:50:49,train,train
+c0084,img000504,septoria,NIKON CORPORATION NIKON D3200,2019-07-16T15:54:39.100000,train,train
+c0085,img000584,septoria,NIKON CORPORATION NIKON D3200,2019-07-15T12:44:25.700000,train,train
+c0085,img000585,septoria,NIKON CORPORATION NIKON D3200,2019-07-15T12:47:16.700000,train,train
+c0085,img000586,septoria,NIKON CORPORATION NIKON D3200,2019-07-15T12:48:38.400000,train,train
+c0085,img000587,septoria,NIKON CORPORATION NIKON D3200,2019-07-15T12:50:44,val,train
+c0085,img000506,septoria,NIKON CORPORATION NIKON D3200,2019-07-15T12:51:07.900000,val,train
+c0085,img000507,septoria,NIKON CORPORATION NIKON D3200,2019-07-15T12:52:38.800000,train,train
+c0085,img000508,septoria,NIKON CORPORATION NIKON D3200,2019-07-15T12:54:15.600000,train,train
+c0086,img000509,septoria,NIKON CORPORATION NIKON D3200,2019-07-15T13:54:06.700000,train,train
+c0086,img000510,septoria,NIKON CORPORATION NIKON D3200,2019-07-15T13:56:07.600000,train,train
+c0086,img000511,septoria,NIKON CORPORATION NIKON D3200,2019-07-15T13:57:45.300000,train,train
+c0086,img000512,septoria,NIKON CORPORATION NIKON D3200,2019-07-15T13:59:42.800000,train,train
+c0086,img000513,septoria,NIKON CORPORATION NIKON D3200,2019-07-15T14:01:17.800000,train,train
+c0086,img000514,septoria,NIKON CORPORATION NIKON D3200,2019-07-15T14:02:19,val,train
+c0086,img000515,septoria,NIKON CORPORATION NIKON D3200,2019-07-15T14:03:13.600000,val,train
+c0086,img000516,septoria,NIKON CORPORATION NIKON D3200,2019-07-15T14:04:19.100000,train,train
+c0086,img000517,septoria,NIKON CORPORATION NIKON D3200,2019-07-15T14:05:48.700000,train,train
+c0086,img000518,septoria,NIKON CORPORATION NIKON D3200,2019-07-15T14:08:05.500000,train,train
+c0086,img000520,septoria,NIKON CORPORATION NIKON D3200,2019-07-15T14:10:44.300000,test,train
+c0086,img000521,septoria,NIKON CORPORATION NIKON D3200,2019-07-15T14:12:07.100000,val,train
+c0086,img000522,septoria,NIKON CORPORATION NIKON D3200,2019-07-15T14:13:27.100000,val,train
+c0086,img000523,septoria,NIKON CORPORATION NIKON D3200,2019-07-15T14:15:29.100000,train,train
+c0086,img000524,septoria,NIKON CORPORATION NIKON D3200,2019-07-15T14:16:56.900000,val,train
+c0086,img000525,septoria,NIKON CORPORATION NIKON D3200,2019-07-15T14:18:21,val,train
+c0086,img000526,septoria,NIKON CORPORATION NIKON D3200,2019-07-15T14:19:57.800000,train,train
+c0086,img000528,septoria,NIKON CORPORATION NIKON D3200,2019-07-15T14:24:20.600000,train,train
+c0086,img000529,septoria,NIKON CORPORATION NIKON D3200,2019-07-15T14:26:06.900000,test,train
+c0086,img000530,septoria,NIKON CORPORATION NIKON D3200,2019-07-15T14:26:55,test,train
+c0086,img000531,septoria,NIKON CORPORATION NIKON D3200,2019-07-15T14:29:09,train,train
+c0086,img000532,septoria,NIKON CORPORATION NIKON D3200,2019-07-15T14:31:29.100000,train,train
+c0086,img000533,septoria,NIKON CORPORATION NIKON D3200,2019-07-15T14:32:36.200000,train,train
+c0086,img000535,septoria,NIKON CORPORATION NIKON D3200,2019-07-15T14:34:55.100000,train,train
+c0086,img000536,septoria,NIKON CORPORATION NIKON D3200,2019-07-15T14:35:58.100000,train,train
+c0086,img000537,septoria,NIKON CORPORATION NIKON D3200,2019-07-15T14:37:38.800000,train,train
+c0086,img000538,septoria,NIKON CORPORATION NIKON D3200,2019-07-15T14:37:43.700000,train,train
+c0086,img000539,septoria,NIKON CORPORATION NIKON D3200,2019-07-15T14:40:34.100000,train,train
+c0086,img000540,septoria,NIKON CORPORATION NIKON D3200,2019-07-15T14:41:01.100000,train,train
+c0086,img000541,septoria,NIKON CORPORATION NIKON D3200,2019-07-15T14:43:59.800000,train,train
+c0086,img000542,septoria,NIKON CORPORATION NIKON D3200,2019-07-15T14:45:21.800000,train,train
+c0086,img000543,septoria,NIKON CORPORATION NIKON D3200,2019-07-15T14:45:59,train,train
+c0086,img000544,septoria,NIKON CORPORATION NIKON D3200,2019-07-15T14:48:52,train,train
+c0086,img000545,septoria,NIKON CORPORATION NIKON D3200,2019-07-15T14:49:18.600000,train,train
+c0086,img000546,septoria,NIKON CORPORATION NIKON D3200,2019-07-15T14:49:58.200000,train,train
+c0086,img000547,septoria,NIKON CORPORATION NIKON D3200,2019-07-15T14:51:47.500000,train,train
+c0086,img000548,septoria,NIKON CORPORATION NIKON D3200,2019-07-15T14:53:27.800000,val,train
+c0086,img000549,septoria,NIKON CORPORATION NIKON D3200,2019-07-15T14:55:31.700000,train,train
+c0086,img000550,septoria,NIKON CORPORATION NIKON D3200,2019-07-15T14:57:29.100000,test,train
+c0086,img000551,septoria,NIKON CORPORATION NIKON D3200,2019-07-15T14:59:01.900000,train,train
+c0086,img000552,septoria,NIKON CORPORATION NIKON D3200,2019-07-15T15:01:01.200000,train,train
+c0086,img000553,septoria,NIKON CORPORATION NIKON D3200,2019-07-15T15:02:14.600000,train,train
+c0086,img000554,septoria,NIKON CORPORATION NIKON D3200,2019-07-15T15:05:39.700000,train,train
+c0086,img000665,septoria,NIKON CORPORATION NIKON D3200,2019-07-15T15:05:58,train,train
+c0086,img000666,septoria,NIKON CORPORATION NIKON D3200,2019-07-15T15:06:44.700000,train,train
+c0086,img000667,septoria,NIKON CORPORATION NIKON D3200,2019-07-15T15:07:01.100000,train,train
+c0086,img000668,septoria,NIKON CORPORATION NIKON D3200,2019-07-15T15:07:27.300000,train,train
+c0087,img000527,septoria,NIKON CORPORATION NIKON D3200,2019-07-04T13:25:13.100000,test,train
+c0087,img000534,septoria,NIKON CORPORATION NIKON D3200,2019-07-04T13:27:37,val,train
+c0087,img000588,septoria,NIKON CORPORATION NIKON D3200,2019-07-04T13:32:13.100000,train,train
+c0087,img000589,septoria,NIKON CORPORATION NIKON D3200,2019-07-04T13:37:10.800000,train,train
+c0087,img000590,septoria,NIKON CORPORATION NIKON D3200,2019-07-04T13:40:30.300000,train,train
+c0088,img000555,septoria,NIKON CORPORATION NIKON D3200,2019-07-15T12:00:29.200000,train,train
+c0088,img000556,septoria,NIKON CORPORATION NIKON D3200,2019-07-15T12:01:02.300000,train,train
+c0088,img000557,septoria,NIKON CORPORATION NIKON D3200,2019-07-15T12:01:33.300000,train,train
+c0088,img000558,septoria,NIKON CORPORATION NIKON D3200,2019-07-15T12:02:13.900000,train,train
+c0088,img000559,septoria,NIKON CORPORATION NIKON D3200,2019-07-15T12:02:25.900000,train,train
+c0088,img000561,septoria,NIKON CORPORATION NIKON D3200,2019-07-15T12:06:10.400000,train,train
+c0088,img000562,septoria,NIKON CORPORATION NIKON D3200,2019-07-15T12:07:20,train,train
+c0088,img000563,septoria,NIKON CORPORATION NIKON D3200,2019-07-15T12:07:38.400000,train,train
+c0088,img000564,septoria,NIKON CORPORATION NIKON D3200,2019-07-15T12:08:28.800000,train,train
+c0088,img000565,septoria,NIKON CORPORATION NIKON D3200,2019-07-15T12:09:00.500000,train,train
+c0088,img000566,septoria,NIKON CORPORATION NIKON D3200,2019-07-15T12:09:33,train,train
+c0088,img000568,septoria,NIKON CORPORATION NIKON D3200,2019-07-15T12:11:32.300000,val,train
+c0088,img000569,septoria,NIKON CORPORATION NIKON D3200,2019-07-15T12:12:55.100000,train,train
+c0088,img000570,septoria,NIKON CORPORATION NIKON D3200,2019-07-15T12:13:55.100000,train,train
+c0088,img000571,septoria,NIKON CORPORATION NIKON D3200,2019-07-15T12:14:33.400000,train,train
+c0088,img000572,septoria,NIKON CORPORATION NIKON D3200,2019-07-15T12:15:21,train,train
+c0088,img000574,septoria,NIKON CORPORATION NIKON D3200,2019-07-15T12:18:34.100000,train,train
+c0088,img000575,septoria,NIKON CORPORATION NIKON D3200,2019-07-15T12:21:38.700000,train,train
+c0088,img000576,septoria,NIKON CORPORATION NIKON D3200,2019-07-15T12:23:13.100000,val,train
+c0088,img000577,septoria,NIKON CORPORATION NIKON D3200,2019-07-15T12:25:37.100000,val,train
+c0088,img000579,septoria,NIKON CORPORATION NIKON D3200,2019-07-15T12:29:08,train,train
+c0088,img000580,septoria,NIKON CORPORATION NIKON D3200,2019-07-15T12:33:02.200000,test,train
+c0089,img000560,septoria,NIKON CORPORATION NIKON D3200,2019-07-04T09:07:09.100000,train,train
+c0089,img000567,septoria,NIKON CORPORATION NIKON D3200,2019-07-04T09:10:09.700000,train,train
+c0089,img000573,septoria,NIKON CORPORATION NIKON D3200,2019-07-04T09:12:29.500000,train,train
+c0089,img000578,septoria,NIKON CORPORATION NIKON D3200,2019-07-04T09:14:25.800000,val,train
+c0089,img000582,septoria,NIKON CORPORATION NIKON D3200,2019-07-04T09:16:04.400000,test,train
+c0089,img000583,septoria,NIKON CORPORATION NIKON D3200,2019-07-04T09:16:16.500000,test,train
+c0090,img000581,septoria,NIKON CORPORATION NIKON D3200,2019-07-15T12:38:59.800000,train,val
+c0091,img000591,septoria,NIKON CORPORATION NIKON D3200,2019-07-04T13:49:22.100000,train,train
+c0091,img000592,septoria,NIKON CORPORATION NIKON D3200,2019-07-04T13:49:34,train,train
+c0091,img000593,septoria,NIKON CORPORATION NIKON D3200,2019-07-04T13:50:12.500000,train,train
+c0092,img000594,septoria,NIKON CORPORATION NIKON D3200,2019-07-04T13:55:48.800000,train,train
+c0093,img000595,septoria,NIKON CORPORATION NIKON D3200,2019-07-04T09:21:30.200000,train,train
+c0094,img000596,septoria,NIKON CORPORATION NIKON D3200,2019-07-04T14:42:54,test,test
+c0095,img000597,septoria,NIKON CORPORATION NIKON D3200,2019-07-04T14:57:09.200000,train,train
+c0096,img000598,septoria,NIKON CORPORATION NIKON D3200,2019-07-04T15:06:02.300000,test,val
+c0097,img000599,septoria,NIKON CORPORATION NIKON D3200,2019-07-04T15:12:02.200000,val,train
+c0097,img000600,septoria,NIKON CORPORATION NIKON D3200,2019-07-04T15:16:26.100000,test,train
+c0097,img000601,septoria,NIKON CORPORATION NIKON D3200,2019-07-04T15:18:03.100000,train,train
+c0097,img000602,septoria,NIKON CORPORATION NIKON D3200,2019-07-04T15:22:52.200000,train,train
+c0097,img000603,septoria,NIKON CORPORATION NIKON D3200,2019-07-04T15:23:56.200000,train,train
+c0098,img000604,septoria,NIKON CORPORATION NIKON D3200,2019-07-04T15:30:21.100000,train,train
+c0098,img000605,septoria,NIKON CORPORATION NIKON D3200,2019-07-04T15:34:02.800000,train,train
+c0099,img000606,septoria,NIKON CORPORATION NIKON D3200,2019-07-03T13:46:49.700000,train,train
+c0099,img000607,septoria,NIKON CORPORATION NIKON D3200,2019-07-03T13:49:09.300000,val,train
+c0099,img000608,septoria,NIKON CORPORATION NIKON D3200,2019-07-03T13:50:28.100000,train,train
+c0099,img000609,septoria,NIKON CORPORATION NIKON D3200,2019-07-03T13:50:45,train,train
+c0099,img000610,septoria,NIKON CORPORATION NIKON D3200,2019-07-03T13:51:37.600000,train,train
+c0099,img000611,septoria,NIKON CORPORATION NIKON D3200,2019-07-03T13:53:43,test,train
+c0099,img000612,septoria,NIKON CORPORATION NIKON D3200,2019-07-03T13:53:57.100000,test,train
+c0099,img000613,septoria,NIKON CORPORATION NIKON D3200,2019-07-03T13:54:44.400000,test,train
+c0099,img000616,septoria,NIKON CORPORATION NIKON D3200,2019-07-03T13:58:13.900000,test,train
+c0099,img000617,septoria,NIKON CORPORATION NIKON D3200,2019-07-03T13:59:59.500000,val,train
+c0099,img000618,septoria,NIKON CORPORATION NIKON D3200,2019-07-03T14:00:39.300000,val,train
+c0099,img000620,septoria,NIKON CORPORATION NIKON D3200,2019-07-03T14:03:30.800000,train,train
+c0099,img000621,septoria,NIKON CORPORATION NIKON D3200,2019-07-03T14:03:35.900000,train,train
+c0099,img000622,septoria,NIKON CORPORATION NIKON D3200,2019-07-03T14:05:17.700000,train,train
+c0099,img000623,septoria,NIKON CORPORATION NIKON D3200,2019-07-03T14:08:18.700000,train,train
+c0099,img000624,septoria,NIKON CORPORATION NIKON D3200,2019-07-03T14:09:05.600000,train,train
+c0099,img000625,septoria,NIKON CORPORATION NIKON D3200,2019-07-03T14:09:32.300000,train,train
+c0099,img000626,septoria,NIKON CORPORATION NIKON D3200,2019-07-03T14:09:50.400000,train,train
+c0099,img000627,septoria,NIKON CORPORATION NIKON D3200,2019-07-03T14:10:58.500000,val,train
+c0099,img000628,septoria,NIKON CORPORATION NIKON D3200,2019-07-03T14:11:32.300000,val,train
+c0099,img000629,septoria,NIKON CORPORATION NIKON D3200,2019-07-03T14:12:47.400000,val,train
+c0100,img000615,septoria,NIKON CORPORATION NIKON D3200,2019-07-04T09:30:24,val,train
+c0100,img000634,septoria,NIKON CORPORATION NIKON D3200,2019-07-04T09:34:18.100000,train,train
+c0100,img000640,septoria,NIKON CORPORATION NIKON D3200,2019-07-04T09:36:04.100000,test,train
+c0101,img000630,septoria,NIKON CORPORATION NIKON D3200,2019-07-03T14:18:07.100000,train,val
+c0101,img000631,septoria,NIKON CORPORATION NIKON D3200,2019-07-03T14:21:20.500000,train,val
+c0101,img000632,septoria,NIKON CORPORATION NIKON D3200,2019-07-03T14:21:39.100000,train,val
+c0101,img000633,septoria,NIKON CORPORATION NIKON D3200,2019-07-03T14:22:02.500000,train,val
+c0101,img000635,septoria,NIKON CORPORATION NIKON D3200,2019-07-03T14:23:37.100000,train,val
+c0101,img000636,septoria,NIKON CORPORATION NIKON D3200,2019-07-03T14:25:44.400000,train,val
+c0101,img000637,septoria,NIKON CORPORATION NIKON D3200,2019-07-03T14:26:22.200000,train,val
+c0101,img000638,septoria,NIKON CORPORATION NIKON D3200,2019-07-03T14:27:35.100000,train,val
+c0101,img000639,septoria,NIKON CORPORATION NIKON D3200,2019-07-03T14:28:36.700000,test,val
+c0101,img000641,septoria,NIKON CORPORATION NIKON D3200,2019-07-03T14:32:00.600000,train,val
+c0101,img000642,septoria,NIKON CORPORATION NIKON D3200,2019-07-03T14:34:01,val,val
+c0101,img000643,septoria,NIKON CORPORATION NIKON D3200,2019-07-03T14:36:02.100000,test,val
+c0101,img000644,septoria,NIKON CORPORATION NIKON D3200,2019-07-03T14:36:32.800000,test,val
+c0101,img000645,septoria,NIKON CORPORATION NIKON D3200,2019-07-03T14:38:45.900000,val,val
+c0101,img000646,septoria,NIKON CORPORATION NIKON D3200,2019-07-03T14:38:48.800000,val,val
+c0101,img000647,septoria,NIKON CORPORATION NIKON D3200,2019-07-03T14:39:45.100000,val,val
+c0101,img000648,septoria,NIKON CORPORATION NIKON D3200,2019-07-03T14:42:12.100000,train,val
+c0101,img000649,septoria,NIKON CORPORATION NIKON D3200,2019-07-03T14:42:49.100000,train,val
+c0101,img000650,septoria,NIKON CORPORATION NIKON D3200,2019-07-03T14:44:25.100000,train,val
+c0101,img000651,septoria,NIKON CORPORATION NIKON D3200,2019-07-03T14:48:41.800000,val,val
+c0101,img000652,septoria,NIKON CORPORATION NIKON D3200,2019-07-03T14:49:30.100000,val,val
+c0101,img000653,septoria,NIKON CORPORATION NIKON D3200,2019-07-03T14:50:38.100000,test,val
+c0101,img000654,septoria,NIKON CORPORATION NIKON D3200,2019-07-03T14:52:16.600000,val,val
+c0101,img000655,septoria,NIKON CORPORATION NIKON D3200,2019-07-03T14:52:54.400000,val,val
+c0101,img000656,septoria,NIKON CORPORATION NIKON D3200,2019-07-03T14:54:12.100000,train,val
+c0101,img000657,septoria,NIKON CORPORATION NIKON D3200,2019-07-03T14:56:42.600000,test,val
+c0101,img000658,septoria,NIKON CORPORATION NIKON D3200,2019-07-03T14:57:21.500000,test,val
+c0101,img000659,septoria,NIKON CORPORATION NIKON D3200,2019-07-03T14:58:48.800000,train,val
+c0101,img000660,septoria,NIKON CORPORATION NIKON D3200,2019-07-03T14:58:50.300000,train,val
+c0101,img000661,septoria,NIKON CORPORATION NIKON D3200,2019-07-03T15:00:51.100000,test,val
+c0101,img000662,septoria,NIKON CORPORATION NIKON D3200,2019-07-03T15:02:18.200000,train,val
+c0101,img000663,septoria,NIKON CORPORATION NIKON D3200,2019-07-03T15:03:32.400000,train,val
+c0101,img000664,septoria,NIKON CORPORATION NIKON D3200,2019-07-03T15:05:03.500000,train,val
+c0102,img000756,septoria,Apple iPhone 7,2019-05-13T11:27:15.445000,train,train
+c0102,img000755,septoria,Apple iPhone 7,2019-05-13T11:27:47.948000,train,train
+c0102,img000754,septoria,Apple iPhone 7,2019-05-13T11:28:13.333000,train,train
+c0102,img000753,septoria,Apple iPhone 7,2019-05-13T11:28:52.570000,train,train
+c0102,img000752,septoria,Apple iPhone 7,2019-05-13T11:30:26.220000,train,train
+c0102,img000751,septoria,Apple iPhone 7,2019-05-13T11:31:21.731000,train,train
+c0102,img000750,septoria,Apple iPhone 7,2019-05-13T11:32:20.872000,train,train
+c0102,img000749,septoria,Apple iPhone 7,2019-05-13T11:32:48.454000,train,train
+c0102,img000748,septoria,Apple iPhone 7,2019-05-13T11:33:48.875000,val,train
+c0102,img000746,septoria,Apple iPhone 7,2019-05-13T11:34:44.667000,val,train
+c0102,img000745,septoria,Apple iPhone 7,2019-05-13T11:35:13.030000,val,train
+c0102,img000744,septoria,Apple iPhone 7,2019-05-13T11:36:10.122000,val,train
+c0102,img000743,septoria,Apple iPhone 7,2019-05-13T11:37:00.306000,val,train
+c0102,img000742,septoria,Apple iPhone 7,2019-05-13T11:37:51.089000,val,train
+c0102,img000741,septoria,Apple iPhone 7,2019-05-13T11:38:44.915000,val,train
+c0102,img000740,septoria,Apple iPhone 7,2019-05-13T11:39:33.429000,val,train
+c0102,img000739,septoria,Apple iPhone 7,2019-05-13T11:40:27.165000,val,train
+c0102,img000738,septoria,Apple iPhone 7,2019-05-13T11:41:06.432000,val,train
+c0102,img000669,septoria,Apple iPhone 7,2019-05-13T11:41:12.400000,val,train
+c0102,img000670,septoria,Apple iPhone 7,2019-05-13T11:41:54.197000,val,train
+c0102,img000671,septoria,Apple iPhone 7,2019-05-13T11:43:39.513000,test,train
+c0102,img000672,septoria,Apple iPhone 7,2019-05-13T11:44:26.851000,test,train
+c0102,img000718,septoria,Apple iPhone 7,2019-05-13T11:46:26.994000,train,train
+c0102,img000717,septoria,Apple iPhone 7,2019-05-13T11:46:52.360000,train,train
+c0102,img000716,septoria,Apple iPhone 7,2019-05-13T11:47:30.227000,train,train
+c0102,img000715,septoria,Apple iPhone 7,2019-05-13T11:48:56.241000,train,train
+c0103,img000713,septoria,Apple iPhone 7,2019-05-13T11:57:23.243000,train,train
+c0103,img000711,septoria,Apple iPhone 7,2019-05-13T11:59:28.539000,val,train
+c0103,img000710,septoria,Apple iPhone 7,2019-05-13T12:01:00.123000,train,train
+c0103,img000673,septoria,Apple iPhone 7,2019-05-13T12:02:54.224000,train,train
+c0103,img000674,septoria,Apple iPhone 7,2019-05-13T12:03:47.852000,train,train
+c0103,img000675,septoria,Apple iPhone 7,2019-05-13T12:05:01.151000,test,train
+c0103,img000676,septoria,Apple iPhone 7,2019-05-13T12:05:21.688000,test,train
+c0103,img000677,septoria,Apple iPhone 7,2019-05-13T12:07:47.580000,train,train
+c0103,img000678,septoria,Apple iPhone 7,2019-05-13T12:09:43.915000,test,train
+c0104,img000679,septoria,Apple iPhone 7,2019-05-13T12:15:55.728000,val,test
+c0104,img000680,septoria,Apple iPhone 7,2019-05-13T12:16:49.239000,val,test
+c0104,img000681,septoria,Apple iPhone 7,2019-05-13T12:18:12.451000,test,test
+c0104,img000682,septoria,Apple iPhone 7,2019-05-13T12:20:39.243000,train,test
+c0104,img000683,septoria,Apple iPhone 7,2019-05-13T12:21:31.765000,train,test
+c0104,img000684,septoria,Apple iPhone 7,2019-05-13T12:22:19.573000,train,test
+c0104,img000685,septoria,Apple iPhone 7,2019-05-13T12:23:13.743000,train,test
+c0104,img000686,septoria,Apple iPhone 7,2019-05-13T12:25:27.701000,train,test
+c0104,img000687,septoria,Apple iPhone 7,2019-05-13T12:26:05.348000,train,test
+c0104,img000689,septoria,Apple iPhone 7,2019-05-13T12:29:50.487000,train,test
+c0104,img000690,septoria,Apple iPhone 7,2019-05-13T12:30:24.325000,train,test
+c0104,img000691,septoria,Apple iPhone 7,2019-05-13T12:31:36.058000,test,test
+c0104,img000692,septoria,Apple iPhone 7,2019-05-13T12:34:36.165000,train,test
+c0104,img000693,septoria,Apple iPhone 7,2019-05-13T12:35:42.080000,train,test
+c0104,img000695,septoria,Apple iPhone 7,2019-05-13T12:39:20.331000,test,test
+c0104,img000696,septoria,Apple iPhone 7,2019-05-13T12:41:10.833000,train,test
+c0104,img000697,septoria,Apple iPhone 7,2019-05-13T12:41:22.680000,train,test
+c0104,img000698,septoria,Apple iPhone 7,2019-05-13T12:45:03.594000,test,test
+c0104,img000699,septoria,Apple iPhone 7,2019-05-13T12:47:12.974000,train,test
+c0104,img000700,septoria,Apple iPhone 7,2019-05-13T12:47:56.583000,train,test
+c0104,img000701,septoria,Apple iPhone 7,2019-05-13T12:49:53.443000,train,test
+c0104,img000702,septoria,Apple iPhone 7,2019-05-13T12:51:48.335000,val,test
+c0104,img000703,septoria,Apple iPhone 7,2019-05-13T12:53:37.951000,val,test
+c0104,img000704,septoria,Apple iPhone 7,2019-05-13T12:55:25.513000,train,test
+c0104,img000705,septoria,Apple iPhone 7,2019-05-13T12:55:50.274000,train,test
+c0104,img000706,septoria,Apple iPhone 7,2019-05-13T12:56:23.674000,train,test
+c0104,img000707,septoria,Apple iPhone 7,2019-05-13T12:58:27.053000,train,test
+c0104,img000708,septoria,Apple iPhone 7,2019-05-13T12:59:28.633000,train,test
+c0105,img000688,septoria,NIKON CORPORATION NIKON D3200,2019-07-04T09:56:17.200000,train,train
+c0105,img000694,septoria,NIKON CORPORATION NIKON D3200,2019-07-04T09:57:46.100000,train,train
+c0106,img000709,septoria,NIKON CORPORATION NIKON D3200,2019-07-04T10:05:51,train,train
+c0106,img000712,septoria,NIKON CORPORATION NIKON D3200,2019-07-04T10:07:33.700000,train,train
+c0106,img000714,septoria,NIKON CORPORATION NIKON D3200,2019-07-04T10:08:12.800000,train,train
+c0106,img000733,septoria,NIKON CORPORATION NIKON D3200,2019-07-04T10:12:51,test,train
+c0107,img000720,septoria,Apple iPhone 7,2019-05-13T11:19:30.821000,test,train
+c0107,img000719,septoria,Apple iPhone 7,2019-05-13T11:20:38.531000,train,train
+c0108,img000721,septoria,Apple iPhone 7,2019-07-10T12:50:32.193000,train,train
+c0109,img000722,septoria,Apple iPhone 7,2019-07-10T12:40:22.243000,train,train
+c0110,img000725,septoria,Apple iPhone 7,2019-07-10T12:23:41.445000,val,test
+c0110,img000724,septoria,Apple iPhone 7,2019-07-10T12:27:59.196000,train,test
+c0110,img000723,septoria,Apple iPhone 7,2019-07-10T12:28:30.919000,train,test
+c0111,img000726,septoria,Apple iPhone 7,2019-07-10T12:12:49.292000,test,train
+c0112,img000729,septoria,Apple iPhone 7,2019-07-10T10:50:31.412000,train,train
+c0112,img000728,septoria,Apple iPhone 7,2019-07-10T10:53:03.957000,train,train
+c0112,img000727,septoria,Apple iPhone 7,2019-07-10T10:56:30.358000,train,train
+c0113,img000730,septoria,Apple iPhone 7,2019-07-10T10:38:10.646000,train,train
+c0114,img000732,septoria,Apple iPhone 7,2019-07-10T10:06:10.113000,test,train
+c0114,img000731,septoria,Apple iPhone 7,2019-07-10T10:07:05.329000,test,train
+c0115,img000734,septoria,Apple iPhone 7,2019-07-10T09:57:17.180000,train,train
+c0116,img000736,septoria,Apple iPhone 7,2019-07-09T15:37:35.169000,val,val
+c0116,img000735,septoria,Apple iPhone 7,2019-07-09T15:41:44.454000,train,val
+c0117,img000737,septoria,Apple iPhone 7,2019-07-09T14:47:21.700000,test,val
+c0118,img000747,septoria,NIKON CORPORATION NIKON D3200,2019-07-04T10:19:32.100000,train,val
+c0119,img000757,septoria,NIKON CORPORATION NIKON D3200,2019-07-04T10:43:05.300000,train,test
+c0120,img000996,yellow_rust,Apple iPhone 7,2019-06-18T12:19:40.498000,val,test
+c0120,img000997,yellow_rust,Apple iPhone 7,2019-06-18T12:20:32.892000,val,test
+c0120,img000998,yellow_rust,Apple iPhone 7,2019-06-18T12:22:02.078000,train,test
+c0120,img000760,yellow_rust,Apple iPhone 7,2019-06-18T12:22:53.514000,train,test
+c0120,img000761,yellow_rust,Apple iPhone 7,2019-06-18T12:24:00.060000,test,test
+c0120,img000762,yellow_rust,Apple iPhone 7,2019-06-18T12:27:18.824000,test,test
+c0120,img000763,yellow_rust,Apple iPhone 7,2019-06-18T12:30:49.511000,train,test
+c0120,img000764,yellow_rust,Apple iPhone 7,2019-06-18T12:30:51.123000,train,test
+c0120,img000765,yellow_rust,Apple iPhone 7,2019-06-18T12:33:34.040000,test,test
+c0121,img000766,yellow_rust,Apple iPhone 7,2019-06-18T12:43:33.506000,train,train
+c0121,img000767,yellow_rust,Apple iPhone 7,2019-06-18T12:45:08.909000,train,train
+c0121,img000768,yellow_rust,Apple iPhone 7,2019-06-18T12:46:07.041000,train,train
+c0122,img000769,yellow_rust,Apple iPhone 7,2019-06-18T10:55:01.140000,train,train
+c0122,img000770,yellow_rust,Apple iPhone 7,2019-06-18T10:55:03.462000,train,train
+c0122,img000775,yellow_rust,Apple iPhone 7,2019-06-18T10:56:39.282000,test,train
+c0122,img000778,yellow_rust,Apple iPhone 7,2019-06-18T10:58:29.692000,val,train
+c0122,img000801,yellow_rust,Apple iPhone 7,2019-06-18T11:01:49.789000,val,train
+c0122,img000816,yellow_rust,Apple iPhone 7,2019-06-18T11:04:33.165000,train,train
+c0122,img000817,yellow_rust,Apple iPhone 7,2019-06-18T11:04:35.805000,train,train
+c0122,img000820,yellow_rust,Apple iPhone 7,2019-06-18T11:04:50.485000,train,train
+c0122,img000829,yellow_rust,Apple iPhone 7,2019-06-18T11:05:34.709000,train,train
+c0122,img000838,yellow_rust,Apple iPhone 7,2019-06-18T11:06:18.810000,train,train
+c0122,img000846,yellow_rust,Apple iPhone 7,2019-06-18T11:07:19.234000,test,train
+c0122,img000854,yellow_rust,Apple iPhone 7,2019-06-18T11:09:54.392000,val,train
+c0122,img000879,yellow_rust,Apple iPhone 7,2019-06-18T11:14:43.960000,train,train
+c0122,img000881,yellow_rust,Apple iPhone 7,2019-06-18T11:15:10.958000,train,train
+c0122,img000909,yellow_rust,Apple iPhone 7,2019-06-18T11:19:56.638000,train,train
+c0123,img000771,yellow_rust,NIKON CORPORATION NIKON D3200,2019-07-02T13:39:29.100000,val,train
+c0124,img000772,yellow_rust,NIKON CORPORATION NIKON D3200,2019-07-02T13:45:06.900000,train,train
+c0125,img000773,yellow_rust,NIKON CORPORATION NIKON D3200,2019-07-02T13:51:11.800000,train,train
+c0126,img000774,yellow_rust,NIKON CORPORATION NIKON D3200,2019-07-02T13:57:38.900000,train,test
+c0127,img000776,yellow_rust,NIKON CORPORATION NIKON D3200,2019-07-02T14:07:54.500000,test,train
+c0127,img000777,yellow_rust,NIKON CORPORATION NIKON D3200,2019-07-02T14:10:30.300000,train,train
+c0128,img000779,yellow_rust,NIKON CORPORATION NIKON D3200,2019-07-02T14:16:25.400000,train,train
+c0129,img000780,yellow_rust,NIKON CORPORATION NIKON D3200,2019-07-02T14:26:47.300000,train,train
+c0129,img000781,yellow_rust,NIKON CORPORATION NIKON D3200,2019-07-02T14:27:10,train,train
+c0129,img000782,yellow_rust,NIKON CORPORATION NIKON D3200,2019-07-02T14:29:00.300000,train,train
+c0129,img000783,yellow_rust,NIKON CORPORATION NIKON D3200,2019-07-02T14:30:17.700000,test,train
+c0129,img000784,yellow_rust,NIKON CORPORATION NIKON D3200,2019-07-02T14:30:53.100000,test,train
+c0129,img000785,yellow_rust,NIKON CORPORATION NIKON D3200,2019-07-02T14:35:30.500000,val,train
+c0129,img000866,yellow_rust,NIKON CORPORATION NIKON D3200,2019-07-02T14:37:55.400000,train,train
+c0129,img000786,yellow_rust,NIKON CORPORATION NIKON D3200,2019-07-02T14:41:25.600000,train,train
+c0129,img000867,yellow_rust,NIKON CORPORATION NIKON D3200,2019-07-02T14:43:55,train,train
+c0129,img000787,yellow_rust,NIKON CORPORATION NIKON D3200,2019-07-02T14:45:14.900000,train,train
+c0130,img000788,yellow_rust,NIKON CORPORATION NIKON D3200,2019-07-02T15:01:41.400000,train,train
+c0130,img000869,yellow_rust,NIKON CORPORATION NIKON D3200,2019-07-02T15:02:01.100000,train,train
+c0130,img000789,yellow_rust,NIKON CORPORATION NIKON D3200,2019-07-02T15:05:01.200000,val,train
+c0130,img000870,yellow_rust,NIKON CORPORATION NIKON D3200,2019-07-02T15:05:40.400000,val,train
+c0131,img000872,yellow_rust,NIKON CORPORATION NIKON D3200,2019-07-02T15:49:56.200000,train,train
+c0131,img000873,yellow_rust,NIKON CORPORATION NIKON D3200,2019-07-02T15:50:01.600000,train,train
+c0131,img000874,yellow_rust,NIKON CORPORATION NIKON D3200,2019-07-02T15:52:04.200000,train,train
+c0131,img000875,yellow_rust,NIKON CORPORATION NIKON D3200,2019-07-02T15:53:16.900000,train,train
+c0131,img000876,yellow_rust,NIKON CORPORATION NIKON D3200,2019-07-02T15:55:16.100000,test,train
+c0131,img000877,yellow_rust,NIKON CORPORATION NIKON D3200,2019-07-02T15:55:23.400000,test,train
+c0131,img000878,yellow_rust,NIKON CORPORATION NIKON D3200,2019-07-02T15:58:32.700000,train,train
+c0131,img000880,yellow_rust,NIKON CORPORATION NIKON D3200,2019-07-02T16:02:15.600000,train,train
+c0131,img000882,yellow_rust,NIKON CORPORATION NIKON D3200,2019-07-02T16:02:48.400000,train,train
+c0131,img000883,yellow_rust,NIKON CORPORATION NIKON D3200,2019-07-02T16:03:44.700000,train,train
+c0131,img000790,yellow_rust,NIKON CORPORATION NIKON D3200,2019-07-02T16:07:09.900000,test,train
+c0131,img000884,yellow_rust,NIKON CORPORATION NIKON D3200,2019-07-02T16:08:14.300000,test,train
+c0131,img000885,yellow_rust,NIKON CORPORATION NIKON D3200,2019-07-02T16:08:27.100000,test,train
+c0131,img000886,yellow_rust,NIKON CORPORATION NIKON D3200,2019-07-02T16:08:55.400000,test,train
+c0131,img000887,yellow_rust,NIKON CORPORATION NIKON D3200,2019-07-02T16:10:59.500000,train,train
+c0131,img000888,yellow_rust,NIKON CORPORATION NIKON D3200,2019-07-02T16:11:47.100000,train,train
+c0131,img000889,yellow_rust,NIKON CORPORATION NIKON D3200,2019-07-02T16:12:43.200000,train,train
+c0132,img000892,yellow_rust,NIKON CORPORATION NIKON D3200,2019-07-02T16:41:14.100000,train,train
+c0132,img000893,yellow_rust,NIKON CORPORATION NIKON D3200,2019-07-02T16:45:08,train,train
+c0132,img000791,yellow_rust,NIKON CORPORATION NIKON D3200,2019-07-02T16:45:57.800000,train,train
+c0132,img000894,yellow_rust,NIKON CORPORATION NIKON D3200,2019-07-02T16:47:39.600000,train,train
+c0132,img000895,yellow_rust,NIKON CORPORATION NIKON D3200,2019-07-02T16:51:45.200000,train,train
+c0133,img000792,yellow_rust,NIKON CORPORATION NIKON D3200,2019-07-16T10:56:13.100000,train,train
+c0134,img000793,yellow_rust,NIKON CORPORATION NIKON D3200,2019-07-16T11:20:57.200000,train,test
+c0134,img000899,yellow_rust,NIKON CORPORATION NIKON D3200,2019-07-16T11:21:28.700000,train,test
+c0134,img000900,yellow_rust,NIKON CORPORATION NIKON D3200,2019-07-16T11:25:49.900000,train,test
+c0135,img000794,yellow_rust,NIKON CORPORATION NIKON D3200,2019-07-16T11:43:25.300000,train,train
+c0135,img000901,yellow_rust,NIKON CORPORATION NIKON D3200,2019-07-16T11:47:36.500000,train,train
+c0136,img000795,yellow_rust,NIKON CORPORATION NIKON D3200,2019-07-16T12:10:36.300000,train,train
+c0136,img000902,yellow_rust,NIKON CORPORATION NIKON D3200,2019-07-16T12:12:49.200000,train,train
+c0136,img000796,yellow_rust,NIKON CORPORATION NIKON D3200,2019-07-16T12:17:18.100000,train,train
+c0137,img000797,yellow_rust,NIKON CORPORATION NIKON D3200,2019-07-16T12:24:36.600000,train,train
+c0138,img000798,yellow_rust,NIKON CORPORATION NIKON D3200,2019-07-16T12:31:50,train,test
+c0138,img000799,yellow_rust,NIKON CORPORATION NIKON D3200,2019-07-16T12:34:55.400000,train,test
+c0139,img000800,yellow_rust,NIKON CORPORATION NIKON D3200,2019-07-16T13:15:45.200000,val,train
+c0139,img000903,yellow_rust,NIKON CORPORATION NIKON D3200,2019-07-16T13:20:02.100000,test,train
+c0139,img000802,yellow_rust,NIKON CORPORATION NIKON D3200,2019-07-16T13:22:20.800000,val,train
+c0139,img000803,yellow_rust,NIKON CORPORATION NIKON D3200,2019-07-16T13:23:20.500000,val,train
+c0139,img000804,yellow_rust,NIKON CORPORATION NIKON D3200,2019-07-16T13:27:53,val,train
+c0139,img000805,yellow_rust,NIKON CORPORATION NIKON D3200,2019-07-16T13:32:06.100000,train,train
+c0140,img000806,yellow_rust,SAMSUNG SM-G800F,2018-07-06T08:18:10,train,train
+c0140,img000807,yellow_rust,SAMSUNG SM-G800F,2018-07-06T08:19:35,train,train
+c0141,img000808,yellow_rust,Apple iPhone 7,2019-05-01T10:22:41.697000,train,val
+c0141,img000809,yellow_rust,Apple iPhone 7,2019-05-01T10:27:29.511000,test,val
+c0141,img000810,yellow_rust,Apple iPhone 7,2019-05-01T10:29:02.854000,train,val
+c0141,img000811,yellow_rust,Apple iPhone 7,2019-05-01T10:29:08.967000,train,val
+c0141,img000812,yellow_rust,Apple iPhone 7,2019-05-01T10:30:38.654000,train,val
+c0141,img000813,yellow_rust,Apple iPhone 7,2019-05-01T10:31:24.503000,train,val
+c0141,img000814,yellow_rust,Apple iPhone 7,2019-05-01T10:32:00.289000,train,val
+c0141,img000815,yellow_rust,Apple iPhone 7,2019-05-01T10:32:02.991000,train,val
+c0142,img000818,yellow_rust,Apple iPhone 7,2019-05-01T10:39:07.857000,val,val
+c0142,img000819,yellow_rust,Apple iPhone 7,2019-05-01T10:39:29.898000,val,val
+c0143,img000843,yellow_rust,NIKON CORPORATION NIKON D3200,2019-07-03T09:17:03.100000,train,train
+c0143,img000844,yellow_rust,NIKON CORPORATION NIKON D3200,2019-07-03T09:20:48.800000,train,train
+c0143,img000845,yellow_rust,NIKON CORPORATION NIKON D3200,2019-07-03T09:23:35.100000,test,train
+c0143,img000847,yellow_rust,NIKON CORPORATION NIKON D3200,2019-07-03T09:27:26,train,train
+c0144,img000848,yellow_rust,NIKON CORPORATION NIKON D3200,2019-07-03T09:33:50.300000,test,train
+c0144,img000849,yellow_rust,NIKON CORPORATION NIKON D3200,2019-07-03T09:34:53.400000,train,train
+c0145,img000850,yellow_rust,NIKON CORPORATION NIKON D3200,2019-07-03T09:40:16.700000,train,test
+c0146,img000851,yellow_rust,NIKON CORPORATION NIKON D3200,2019-07-03T09:45:49.100000,train,train
+c0146,img000852,yellow_rust,NIKON CORPORATION NIKON D3200,2019-07-03T09:48:30.400000,train,train
+c0146,img000853,yellow_rust,NIKON CORPORATION NIKON D3200,2019-07-03T09:48:36.100000,train,train
+c0147,img000855,yellow_rust,NIKON CORPORATION NIKON D3200,2019-07-03T09:56:38.700000,train,val
+c0147,img000856,yellow_rust,NIKON CORPORATION NIKON D3200,2019-07-03T10:01:20.200000,train,val
+c0148,img000857,yellow_rust,NIKON CORPORATION NIKON D3200,2019-07-03T10:07:17.100000,train,train
+c0148,img000858,yellow_rust,NIKON CORPORATION NIKON D3200,2019-07-03T10:09:24.400000,val,train
+c0149,img000859,yellow_rust,NIKON CORPORATION NIKON D3200,2019-07-03T10:15:36.300000,train,train
+c0150,img000860,yellow_rust,NIKON CORPORATION NIKON D3200,2019-07-03T10:24:55.500000,test,train
+c0150,img000861,yellow_rust,NIKON CORPORATION NIKON D3200,2019-07-03T10:25:15,test,train
+c0150,img000862,yellow_rust,NIKON CORPORATION NIKON D3200,2019-07-03T10:25:22.300000,test,train
+c0150,img000863,yellow_rust,NIKON CORPORATION NIKON D3200,2019-07-03T10:25:49.400000,test,train
+c0151,img000864,yellow_rust,NIKON CORPORATION NIKON D3200,2019-07-03T09:02:48.200000,train,train
+c0152,img000865,yellow_rust,NIKON CORPORATION NIKON D3200,2019-07-03T09:08:06.900000,train,train
+c0153,img000868,yellow_rust,NIKON CORPORATION NIKON D3200,2019-07-02T14:54:00.200000,train,test
+c0154,img000871,yellow_rust,NIKON CORPORATION NIKON D3200,2019-07-02T15:43:12.400000,train,train
+c0155,img000890,yellow_rust,NIKON CORPORATION NIKON D3200,2019-07-02T16:19:43.300000,train,train
+c0155,img000891,yellow_rust,NIKON CORPORATION NIKON D3200,2019-07-02T16:23:22,train,train
+c0156,img000896,yellow_rust,NIKON CORPORATION NIKON D3200,2019-07-02T17:04:25.100000,train,train
+c0157,img000897,yellow_rust,NIKON CORPORATION NIKON D3200,2019-07-16T10:45:26.400000,test,train
+c0157,img000898,yellow_rust,NIKON CORPORATION NIKON D3200,2019-07-16T10:49:39.400000,train,train
+c0158,img000904,yellow_rust,samsung SM-G950F,2019-06-18T14:35:55.058500,train,test
+c0158,img000905,yellow_rust,samsung SM-G950F,2019-06-18T14:38:54.007000,val,test
+c0158,img000906,yellow_rust,samsung SM-G950F,2019-06-18T14:41:09.035900,train,test
+c0159,img000907,yellow_rust,samsung SM-G950F,2019-06-18T15:19:12.095700,train,train
+c0159,img000908,yellow_rust,samsung SM-G950F,2019-06-18T15:21:20.031100,train,train
+c0159,img000910,yellow_rust,samsung SM-G950F,2019-06-18T15:24:03.089700,train,train
+c0159,img000911,yellow_rust,samsung SM-G950F,2019-06-18T15:24:10.017900,train,train
+c0160,img000912,yellow_rust,samsung SM-G950F,2019-06-18T15:31:25.055300,test,train
+c0161,img000913,yellow_rust,Apple iPhone SE,2019-06-18T11:52:06.547000,test,train
+c0162,img000914,yellow_rust,Apple iPhone SE,2019-06-18T11:57:48.709000,train,train
+c0163,img000915,yellow_rust,Apple iPhone SE,2019-06-18T15:22:59.686000,test,train
+c0163,img000916,yellow_rust,Apple iPhone SE,2019-06-18T15:24:01.673000,val,train
+c0163,img000917,yellow_rust,Apple iPhone SE,2019-06-18T15:25:02.296000,train,train
+c0163,img000918,yellow_rust,Apple iPhone SE,2019-06-18T15:28:14.083000,train,train
+c0163,img000919,yellow_rust,Apple iPhone SE,2019-06-18T15:31:02.510000,val,train
+c0163,img000920,yellow_rust,Apple iPhone SE,2019-06-18T15:33:10.035000,train,train
+c0163,img000921,yellow_rust,Apple iPhone SE,2019-06-18T15:35:41.859000,train,train
+c0164,img000922,yellow_rust,Apple iPhone 7,2019-06-04T11:04:19.031000,test,train
+c0164,img000923,yellow_rust,Apple iPhone 7,2019-06-04T11:07:08.014000,train,train
+c0164,img000924,yellow_rust,Apple iPhone 7,2019-06-04T11:08:30.470000,val,train
+c0164,img000925,yellow_rust,Apple iPhone 7,2019-06-04T11:11:46.531000,val,train
+c0164,img000926,yellow_rust,Apple iPhone 7,2019-06-04T11:11:50.295000,val,train
+c0164,img000927,yellow_rust,Apple iPhone 7,2019-06-04T11:12:14.808000,val,train
+c0164,img000928,yellow_rust,Apple iPhone 7,2019-06-04T11:15:08.626000,test,train
+c0164,img000929,yellow_rust,Apple iPhone 7,2019-06-04T11:16:06.834000,test,train
+c0164,img000930,yellow_rust,Apple iPhone 7,2019-06-04T11:17:29.866000,train,train
+c0164,img000931,yellow_rust,Apple iPhone 7,2019-06-04T11:18:31.058000,train,train
+c0164,img000932,yellow_rust,Apple iPhone 7,2019-06-04T11:18:40.558000,train,train
+c0164,img000933,yellow_rust,Apple iPhone 7,2019-06-04T11:19:07.072000,train,train
+c0164,img000935,yellow_rust,Apple iPhone 7,2019-06-04T11:23:44.939000,train,train
+c0164,img000936,yellow_rust,Apple iPhone 7,2019-06-04T11:24:45.213000,train,train
+c0164,img000937,yellow_rust,Apple iPhone 7,2019-06-04T11:25:00.801000,train,train
+c0164,img000938,yellow_rust,Apple iPhone 7,2019-06-04T11:26:16.286000,val,train
+c0164,img000939,yellow_rust,Apple iPhone 7,2019-06-04T11:27:55.575000,train,train
+c0164,img000940,yellow_rust,Apple iPhone 7,2019-06-04T11:29:23.446000,test,train
+c0164,img000941,yellow_rust,Apple iPhone 7,2019-06-04T11:32:46.512000,train,train
+c0164,img000942,yellow_rust,Apple iPhone 7,2019-06-04T11:33:29.212000,train,train
+c0164,img000943,yellow_rust,Apple iPhone 7,2019-06-04T11:35:49.019000,test,train
+c0164,img000944,yellow_rust,Apple iPhone 7,2019-06-04T11:38:28.412000,train,train
+c0164,img000945,yellow_rust,Apple iPhone 7,2019-06-04T11:38:47.182000,train,train
+c0164,img000946,yellow_rust,Apple iPhone 7,2019-06-04T11:39:30.817000,train,train
+c0164,img000947,yellow_rust,Apple iPhone 7,2019-06-04T11:40:52.254000,train,train
+c0165,img000949,yellow_rust,Apple iPhone 7,2019-06-04T11:47:12.134000,val,test
+c0165,img000950,yellow_rust,Apple iPhone 7,2019-06-04T11:48:16.021000,test,test
+c0165,img000951,yellow_rust,Apple iPhone 7,2019-06-04T11:51:59.597000,train,test
+c0165,img000952,yellow_rust,Apple iPhone 7,2019-06-04T11:52:36.690000,train,test
+c0165,img000953,yellow_rust,Apple iPhone 7,2019-06-04T11:55:06.546000,train,test
+c0165,img000954,yellow_rust,Apple iPhone 7,2019-06-04T11:55:24.778000,train,test
+c0165,img000955,yellow_rust,Apple iPhone 7,2019-06-04T11:59:34.287000,train,test
+c0165,img000956,yellow_rust,Apple iPhone 7,2019-06-04T12:00:31.453000,train,test
+c0165,img000957,yellow_rust,Apple iPhone 7,2019-06-04T12:00:59.359000,train,test
+c0165,img000958,yellow_rust,Apple iPhone 7,2019-06-04T12:03:26.344000,train,test
+c0165,img000959,yellow_rust,Apple iPhone 7,2019-06-04T12:04:39.049000,train,test
+c0165,img000960,yellow_rust,Apple iPhone 7,2019-06-04T12:05:26.090000,train,test
+c0165,img000961,yellow_rust,Apple iPhone 7,2019-06-04T12:05:49.716000,train,test
+c0165,img000962,yellow_rust,Apple iPhone 7,2019-06-04T12:07:21.598000,train,test
+c0165,img000963,yellow_rust,Apple iPhone 7,2019-06-04T12:08:31.087000,train,test
+c0165,img000964,yellow_rust,Apple iPhone 7,2019-06-04T12:09:04.959000,train,test
+c0165,img000965,yellow_rust,Apple iPhone 7,2019-06-04T12:09:56.573000,train,test
+c0165,img000966,yellow_rust,Apple iPhone 7,2019-06-04T12:14:46.899000,train,test
+c0166,img000967,yellow_rust,Apple iPhone 7,2019-06-04T12:21:08.512000,val,train
+c0166,img000968,yellow_rust,Apple iPhone 7,2019-06-04T12:22:37.181000,train,train
+c0166,img000969,yellow_rust,Apple iPhone 7,2019-06-04T12:22:47.501000,train,train
+c0166,img000970,yellow_rust,Apple iPhone 7,2019-06-04T12:22:56.251000,train,train
+c0166,img000971,yellow_rust,Apple iPhone 7,2019-06-04T12:24:52.018000,train,train
+c0167,img000973,yellow_rust,Apple iPhone 7,2019-06-18T11:29:57.156000,test,train
+c0167,img000974,yellow_rust,Apple iPhone 7,2019-06-18T11:31:20.240000,train,train
+c0167,img000975,yellow_rust,Apple iPhone 7,2019-06-18T11:31:29.557000,train,train
+c0167,img000976,yellow_rust,Apple iPhone 7,2019-06-18T11:32:48.152000,train,train
+c0167,img000977,yellow_rust,Apple iPhone 7,2019-06-18T11:34:06.195000,train,train
+c0167,img000978,yellow_rust,Apple iPhone 7,2019-06-18T11:34:18.919000,train,train
+c0167,img000979,yellow_rust,Apple iPhone 7,2019-06-18T11:37:22.211000,train,train
+c0167,img000980,yellow_rust,Apple iPhone 7,2019-06-18T11:37:34.193000,train,train
+c0167,img000981,yellow_rust,Apple iPhone 7,2019-06-18T11:39:27.911000,test,train
+c0167,img000983,yellow_rust,Apple iPhone 7,2019-06-18T11:43:26.682000,val,train
+c0167,img000984,yellow_rust,Apple iPhone 7,2019-06-18T11:43:52.832000,val,train
+c0167,img000985,yellow_rust,Apple iPhone 7,2019-06-18T11:44:13.178000,val,train
+c0168,img000986,yellow_rust,Apple iPhone 7,2019-06-18T11:50:01.027000,val,train
+c0168,img000987,yellow_rust,Apple iPhone 7,2019-06-18T11:51:26.731000,train,train
+c0168,img000989,yellow_rust,Apple iPhone 7,2019-06-18T11:54:03.668000,val,train
+c0168,img000991,yellow_rust,Apple iPhone 7,2019-06-18T11:57:46.869000,train,train
+c0168,img000992,yellow_rust,Apple iPhone 7,2019-06-18T12:00:45.057000,train,train
+c0168,img000993,yellow_rust,Apple iPhone 7,2019-06-18T12:05:19.048000,train,train
+c0168,img000994,yellow_rust,Apple iPhone 7,2019-06-18T12:06:31.128000,train,train
+c0168,img000995,yellow_rust,Apple iPhone 7,2019-06-18T12:09:23.982000,train,train
