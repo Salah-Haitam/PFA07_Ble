@@ -1,0 +1,3 @@
+fp32 xnnpack=true
+fp16 xnnpack=true
+int8 xnnpack=false

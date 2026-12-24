@@ -1,0 +1,16 @@
+INFO: STARTING!
+INFO: Log parameter values verbosely: [0]
+INFO: Min num runs: [1]
+INFO: Num threads: [4]
+INFO: Min warmup runs: [0]
+INFO: Graph: [modele_int8.tflite]
+INFO: Signature to run: []
+INFO: #threads used for CPU inference: [4]
+INFO: Loaded model modele_int8.tflite
+INFO: Initialized TensorFlow Lite runtime.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+VERBOSE: Replacing 102 out of 122 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 41 partitions for subgraph 0.
+ERROR: failed to create XNNPACK runtime
+ERROR: Node number 123 (TfLiteXNNPackDelegate) failed to prepare.
+ERROR: Failed to allocate tensors!
+ERROR: Benchmarking failed.

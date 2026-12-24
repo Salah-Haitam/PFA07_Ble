@@ -1,0 +1,23 @@
+INFO: STARTING!
+INFO: Log parameter values verbosely: [0]
+INFO: Min num runs: [1]
+INFO: Num threads: [4]
+INFO: Min warmup runs: [0]
+INFO: Graph: [modele_fp16.tflite]
+INFO: Signature to run: []
+INFO: #threads used for CPU inference: [4]
+INFO: Loaded model modele_fp16.tflite
+INFO: Initialized TensorFlow Lite runtime.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+VERBOSE: Replacing 249 out of 249 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 1 partitions for subgraph 0.
+INFO: The input model file size (MB): 6.04826
+INFO: Initialized session in 23.442ms.
+INFO: Running benchmark for at least 0 iterations and at least 0.5 seconds but terminate if exceeding 150 seconds.
+INFO: count=41 first=21735 curr=12103 min=11102 max=21735 avg=12073.1 std=1654 p5=11222 median=11720 p95=14039
+
+INFO: Running benchmark for at least 1 iterations and at least 1 seconds but terminate if exceeding 150 seconds.
+INFO: count=81 first=11849 curr=18075 min=10986 max=18075 avg=12445.4 std=1419 p5=11303 median=12071 p95=15418
+
+INFO: Inference timings in us: Init: 23442, First inference: 21735, Warmup (avg): 12073.1, Inference (avg): 12445.4
+INFO: Note: as the benchmark tool itself affects memory footprint, the following is only APPROXIMATE to the actual memory footprint of the model at runtime. Take the information at your discretion.
+INFO: Memory footprint delta from the start of the tool (MB): init=25.0898 overall=26.1211

@@ -1,0 +1,2 @@
+debut 2026-12-24T17:26:11 level:66 temperature:272 avion=0 mWakefulness=Awake
+fin 2026-12-24T17:30:35 level:68 temperature:274 avion=0 mWakefulness=Awake

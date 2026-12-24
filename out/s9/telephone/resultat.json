@@ -1,0 +1,665 @@
+{
+ "avenant": "docs/avenant_S8_v3_telephone.md",
+ "statut": "exploratoire (modele de reference actuel, pas le modele final)",
+ "modele_keras": "out/s5s6/e1_mobilenetv3/seed_42/degel/modele.keras",
+ "lot": "50 images de validation, 10 par classe, graine 20261206",
+ "tolerances_proba": {
+  "fp32": 0.001,
+  "fp16": 0.001,
+  "int8": 0.01
+ },
+ "formats": {
+  "fp32": {
+   "sha256": "cfe6d4f82ffd691575040d71a94fbebc07429a16c4bf1035bcee197f772213b8",
+   "taille_octets": 11938244,
+   "moteur_pc": "XNNPACK (defaut)"
+  },
+  "fp16": {
+   "sha256": "ac8bb79db750b539e7592abc52040e63ec6d7d5cb784f8110dd679aa2dce67f7",
+   "taille_octets": 6048260,
+   "moteur_pc": "XNNPACK (defaut)"
+  },
+  "int8": {
+   "sha256": "5f8e32b21ac5c0de549edd839b2018a18d47ce38ea343d912e5dc8e58b41ce17",
+   "taille_octets": 3518808,
+   "moteur_pc": "noyaux LiteRT sans delegue (XNNPACK refuse le graphe)"
+  }
+ },
+ "sessions": {
+  "session_1": {
+   "appareil": "SM-A525F | Android 14 | SM7125 | samsung/a52qnsxx/a52q:14/UP1A.231005.007/A525FXXSCFYF1:user/release-keys",
+   "etat": {
+    "debut": {
+     "heure": "2026-12-24T17:26:11",
+     "niveau_batterie": "66",
+     "temperature_batterie_C": 27.2,
+     "mode_avion": "0",
+     "ecran": "Awake"
+    },
+    "fin": {
+     "heure": "2026-12-24T17:30:35",
+     "niveau_batterie": "68",
+     "temperature_batterie_C": 27.4,
+     "mode_avion": "0",
+     "ecran": "Awake"
+    }
+   },
+   "delegue": [
+    "fp32 xnnpack=true",
+    "fp16 xnnpack=true",
+    "int8 xnnpack=false",
+    ""
+   ],
+   "erreurs": null,
+   "formats": {
+    "fp32": {
+     "images_lues": 50,
+     "classes_identiques_pc": "50/50",
+     "ecart_proba_max": 1.9702472892069167e-06,
+     "ecart_logits_max": 1.7658532715181252e-05,
+     "parite_ok": true,
+     "par_classe": {
+      "brown_rust": {
+       "images": 10,
+       "classes_identiques": 10,
+       "ecart_proba_max": 6.666551966016954e-07,
+       "justes_telephone": 9
+      },
+      "healthy": {
+       "images": 10,
+       "classes_identiques": 10,
+       "ecart_proba_max": 1.9702472892069167e-06,
+       "justes_telephone": 8
+      },
+      "powdery_mildew": {
+       "images": 10,
+       "classes_identiques": 10,
+       "ecart_proba_max": 1.412759495666993e-06,
+       "justes_telephone": 9
+      },
+      "septoria": {
+       "images": 10,
+       "classes_identiques": 10,
+       "ecart_proba_max": 4.3175319885957464e-07,
+       "justes_telephone": 9
+      },
+      "yellow_rust": {
+       "images": 10,
+       "classes_identiques": 10,
+       "ecart_proba_max": 1.1575700580301884e-06,
+       "justes_telephone": 8
+      }
+     },
+     "latence": {
+      "4_threads": {
+       "mesures": 100,
+       "min_ms": 10.554,
+       "max_ms": 13.986,
+       "moyenne_ms": 11.584200000000001,
+       "mediane_ms": 11.61,
+       "p95_ms": 12.831,
+       "memoire_pic_mo": 37.6562
+      },
+      "1_thread": {
+       "mesures": 100,
+       "min_ms": 18.637,
+       "max_ms": 19.187,
+       "moyenne_ms": 18.863799999999998,
+       "mediane_ms": 18.849,
+       "p95_ms": 19.058,
+       "memoire_pic_mo": 37.6445
+      }
+     }
+    },
+    "fp16": {
+     "images_lues": 50,
+     "classes_identiques_pc": "50/50",
+     "ecart_proba_max": 2.2915345834206846e-06,
+     "ecart_logits_max": 2.66889282229954e-05,
+     "parite_ok": true,
+     "par_classe": {
+      "brown_rust": {
+       "images": 10,
+       "classes_identiques": 10,
+       "ecart_proba_max": 2.2915345834206846e-06,
+       "justes_telephone": 9
+      },
+      "healthy": {
+       "images": 10,
+       "classes_identiques": 10,
+       "ecart_proba_max": 1.5610792821751929e-06,
+       "justes_telephone": 8
+      },
+      "powdery_mildew": {
+       "images": 10,
+       "classes_identiques": 10,
+       "ecart_proba_max": 1.323674186481938e-06,
+       "justes_telephone": 9
+      },
+      "septoria": {
+       "images": 10,
+       "classes_identiques": 10,
+       "ecart_proba_max": 4.338171605972052e-07,
+       "justes_telephone": 9
+      },
+      "yellow_rust": {
+       "images": 10,
+       "classes_identiques": 10,
+       "ecart_proba_max": 1.7932081342597606e-06,
+       "justes_telephone": 8
+      }
+     },
+     "latence": {
+      "4_threads": {
+       "mesures": 100,
+       "min_ms": 10.958,
+       "max_ms": 24.883,
+       "moyenne_ms": 13.524,
+       "mediane_ms": 13.437,
+       "p95_ms": 17.389,
+       "memoire_pic_mo": 32.2383
+      },
+      "1_thread": {
+       "mesures": 100,
+       "min_ms": 18.887,
+       "max_ms": 23.639,
+       "moyenne_ms": 19.5266,
+       "mediane_ms": 19.359,
+       "p95_ms": 20.558,
+       "memoire_pic_mo": 32.2188
+      }
+     }
+    },
+    "int8": {
+     "images_lues": 50,
+     "classes_identiques_pc": "45/50",
+     "ecart_proba_max": 0.35645355131937473,
+     "ecart_logits_max": 3.3780045062988284,
+     "parite_ok": false,
+     "par_classe": {
+      "brown_rust": {
+       "images": 10,
+       "classes_identiques": 7,
+       "ecart_proba_max": 0.35645355131937473,
+       "justes_telephone": 1
+      },
+      "healthy": {
+       "images": 10,
+       "classes_identiques": 10,
+       "ecart_proba_max": 0.30774897459724543,
+       "justes_telephone": 0
+      },
+      "powdery_mildew": {
+       "images": 10,
+       "classes_identiques": 10,
+       "ecart_proba_max": 0.1637099754439755,
+       "justes_telephone": 9
+      },
+      "septoria": {
+       "images": 10,
+       "classes_identiques": 9,
+       "ecart_proba_max": 0.2236486900838982,
+       "justes_telephone": 8
+      },
+      "yellow_rust": {
+       "images": 10,
+       "classes_identiques": 9,
+       "ecart_proba_max": 0.20765344460720556,
+       "justes_telephone": 7
+      }
+     },
+     "latence": {
+      "4_threads": {
+       "mesures": 100,
+       "min_ms": 29.055,
+       "max_ms": 44.138,
+       "moyenne_ms": 35.1768,
+       "mediane_ms": 35.335,
+       "p95_ms": 41.5,
+       "memoire_pic_mo": 13.5977
+      },
+      "1_thread": {
+       "mesures": 100,
+       "min_ms": 28.716,
+       "max_ms": 29.277,
+       "moyenne_ms": 28.8865,
+       "mediane_ms": 28.874,
+       "p95_ms": 29.065,
+       "memoire_pic_mo": 13.8086
+      }
+     }
+    }
+   }
+  },
+  "session_2": {
+   "appareil": "SM-A525F | Android 14 | SM7125 | samsung/a52qnsxx/a52q:14/UP1A.231005.007/A525FXXSCFYF1:user/release-keys",
+   "etat": {
+    "debut": {
+     "heure": "2026-12-24T17:35:36",
+     "niveau_batterie": "72",
+     "temperature_batterie_C": 27.7,
+     "mode_avion": "0",
+     "ecran": "Awake"
+    },
+    "fin": {
+     "heure": "2026-12-24T17:39:59",
+     "niveau_batterie": "74",
+     "temperature_batterie_C": 28.2,
+     "mode_avion": "0",
+     "ecran": "Awake"
+    }
+   },
+   "delegue": [
+    "fp32 xnnpack=true",
+    "fp16 xnnpack=true",
+    "int8 xnnpack=false",
+    ""
+   ],
+   "erreurs": null,
+   "formats": {
+    "fp32": {
+     "images_lues": 50,
+     "classes_identiques_pc": "50/50",
+     "ecart_proba_max": 1.9702472892069167e-06,
+     "ecart_logits_max": 1.7658532715181252e-05,
+     "parite_ok": true,
+     "par_classe": {
+      "brown_rust": {
+       "images": 10,
+       "classes_identiques": 10,
+       "ecart_proba_max": 6.666551966016954e-07,
+       "justes_telephone": 9
+      },
+      "healthy": {
+       "images": 10,
+       "classes_identiques": 10,
+       "ecart_proba_max": 1.9702472892069167e-06,
+       "justes_telephone": 8
+      },
+      "powdery_mildew": {
+       "images": 10,
+       "classes_identiques": 10,
+       "ecart_proba_max": 1.412759495666993e-06,
+       "justes_telephone": 9
+      },
+      "septoria": {
+       "images": 10,
+       "classes_identiques": 10,
+       "ecart_proba_max": 4.3175319885957464e-07,
+       "justes_telephone": 9
+      },
+      "yellow_rust": {
+       "images": 10,
+       "classes_identiques": 10,
+       "ecart_proba_max": 1.1575700580301884e-06,
+       "justes_telephone": 8
+      }
+     },
+     "latence": {
+      "4_threads": {
+       "mesures": 100,
+       "min_ms": 10.483,
+       "max_ms": 15.92,
+       "moyenne_ms": 11.4155,
+       "mediane_ms": 11.127,
+       "p95_ms": 12.9,
+       "memoire_pic_mo": 37.6758
+      },
+      "1_thread": {
+       "mesures": 100,
+       "min_ms": 18.74,
+       "max_ms": 19.548,
+       "moyenne_ms": 18.9428,
+       "mediane_ms": 18.925,
+       "p95_ms": 19.223,
+       "memoire_pic_mo": 37.6289
+      }
+     }
+    },
+    "fp16": {
+     "images_lues": 50,
+     "classes_identiques_pc": "50/50",
+     "ecart_proba_max": 2.2915345834206846e-06,
+     "ecart_logits_max": 2.66889282229954e-05,
+     "parite_ok": true,
+     "par_classe": {
+      "brown_rust": {
+       "images": 10,
+       "classes_identiques": 10,
+       "ecart_proba_max": 2.2915345834206846e-06,
+       "justes_telephone": 9
+      },
+      "healthy": {
+       "images": 10,
+       "classes_identiques": 10,
+       "ecart_proba_max": 1.5610792821751929e-06,
+       "justes_telephone": 8
+      },
+      "powdery_mildew": {
+       "images": 10,
+       "classes_identiques": 10,
+       "ecart_proba_max": 1.323674186481938e-06,
+       "justes_telephone": 9
+      },
+      "septoria": {
+       "images": 10,
+       "classes_identiques": 10,
+       "ecart_proba_max": 4.338171605972052e-07,
+       "justes_telephone": 9
+      },
+      "yellow_rust": {
+       "images": 10,
+       "classes_identiques": 10,
+       "ecart_proba_max": 1.7932081342597606e-06,
+       "justes_telephone": 8
+      }
+     },
+     "latence": {
+      "4_threads": {
+       "mesures": 100,
+       "min_ms": 10.447,
+       "max_ms": 15.742,
+       "moyenne_ms": 11.1121,
+       "mediane_ms": 10.873,
+       "p95_ms": 13.963,
+       "memoire_pic_mo": 32.2578
+      },
+      "1_thread": {
+       "mesures": 100,
+       "min_ms": 18.678,
+       "max_ms": 19.214,
+       "moyenne_ms": 18.845200000000002,
+       "mediane_ms": 18.829,
+       "p95_ms": 19.083,
+       "memoire_pic_mo": 32.2148
+      }
+     }
+    },
+    "int8": {
+     "images_lues": 50,
+     "classes_identiques_pc": "45/50",
+     "ecart_proba_max": 0.35645355131937473,
+     "ecart_logits_max": 3.3780045062988284,
+     "parite_ok": false,
+     "par_classe": {
+      "brown_rust": {
+       "images": 10,
+       "classes_identiques": 7,
+       "ecart_proba_max": 0.35645355131937473,
+       "justes_telephone": 1
+      },
+      "healthy": {
+       "images": 10,
+       "classes_identiques": 10,
+       "ecart_proba_max": 0.30774897459724543,
+       "justes_telephone": 0
+      },
+      "powdery_mildew": {
+       "images": 10,
+       "classes_identiques": 10,
+       "ecart_proba_max": 0.1637099754439755,
+       "justes_telephone": 9
+      },
+      "septoria": {
+       "images": 10,
+       "classes_identiques": 9,
+       "ecart_proba_max": 0.2236486900838982,
+       "justes_telephone": 8
+      },
+      "yellow_rust": {
+       "images": 10,
+       "classes_identiques": 9,
+       "ecart_proba_max": 0.20765344460720556,
+       "justes_telephone": 7
+      }
+     },
+     "latence": {
+      "4_threads": {
+       "mesures": 100,
+       "min_ms": 27.417,
+       "max_ms": 108.632,
+       "moyenne_ms": 40.9946,
+       "mediane_ms": 35.426,
+       "p95_ms": 105.285,
+       "memoire_pic_mo": 13.6055
+      },
+      "1_thread": {
+       "mesures": 100,
+       "min_ms": 28.555,
+       "max_ms": 29.124,
+       "moyenne_ms": 28.6963,
+       "mediane_ms": 28.69,
+       "p95_ms": 28.793,
+       "memoire_pic_mo": 13.8164
+      }
+     }
+    }
+   }
+  },
+  "session_3": {
+   "appareil": "SM-A525F | Android 14 | SM7125 | samsung/a52qnsxx/a52q:14/UP1A.231005.007/A525FXXSCFYF1:user/release-keys",
+   "etat": {
+    "debut": {
+     "heure": "2026-12-24T17:45:00",
+     "niveau_batterie": "77",
+     "temperature_batterie_C": 28.4,
+     "mode_avion": "0",
+     "ecran": "Awake"
+    },
+    "fin": {
+     "heure": "2026-12-24T17:49:23",
+     "niveau_batterie": "79",
+     "temperature_batterie_C": 29.0,
+     "mode_avion": "0",
+     "ecran": "Awake"
+    }
+   },
+   "delegue": [
+    "fp32 xnnpack=true",
+    "fp16 xnnpack=true",
+    "int8 xnnpack=false",
+    ""
+   ],
+   "erreurs": null,
+   "formats": {
+    "fp32": {
+     "images_lues": 50,
+     "classes_identiques_pc": "50/50",
+     "ecart_proba_max": 1.9702472892069167e-06,
+     "ecart_logits_max": 1.7658532715181252e-05,
+     "parite_ok": true,
+     "par_classe": {
+      "brown_rust": {
+       "images": 10,
+       "classes_identiques": 10,
+       "ecart_proba_max": 6.666551966016954e-07,
+       "justes_telephone": 9
+      },
+      "healthy": {
+       "images": 10,
+       "classes_identiques": 10,
+       "ecart_proba_max": 1.9702472892069167e-06,
+       "justes_telephone": 8
+      },
+      "powdery_mildew": {
+       "images": 10,
+       "classes_identiques": 10,
+       "ecart_proba_max": 1.412759495666993e-06,
+       "justes_telephone": 9
+      },
+      "septoria": {
+       "images": 10,
+       "classes_identiques": 10,
+       "ecart_proba_max": 4.3175319885957464e-07,
+       "justes_telephone": 9
+      },
+      "yellow_rust": {
+       "images": 10,
+       "classes_identiques": 10,
+       "ecart_proba_max": 1.1575700580301884e-06,
+       "justes_telephone": 8
+      }
+     },
+     "latence": {
+      "4_threads": {
+       "mesures": 100,
+       "min_ms": 10.759,
+       "max_ms": 18.641,
+       "moyenne_ms": 12.815700000000001,
+       "mediane_ms": 12.268,
+       "p95_ms": 17.427,
+       "memoire_pic_mo": 37.668
+      },
+      "1_thread": {
+       "mesures": 100,
+       "min_ms": 18.759,
+       "max_ms": 19.74,
+       "moyenne_ms": 19.1711,
+       "mediane_ms": 19.077,
+       "p95_ms": 19.642,
+       "memoire_pic_mo": 37.6211
+      }
+     }
+    },
+    "fp16": {
+     "images_lues": 50,
+     "classes_identiques_pc": "50/50",
+     "ecart_proba_max": 2.2915345834206846e-06,
+     "ecart_logits_max": 2.66889282229954e-05,
+     "parite_ok": true,
+     "par_classe": {
+      "brown_rust": {
+       "images": 10,
+       "classes_identiques": 10,
+       "ecart_proba_max": 2.2915345834206846e-06,
+       "justes_telephone": 9
+      },
+      "healthy": {
+       "images": 10,
+       "classes_identiques": 10,
+       "ecart_proba_max": 1.5610792821751929e-06,
+       "justes_telephone": 8
+      },
+      "powdery_mildew": {
+       "images": 10,
+       "classes_identiques": 10,
+       "ecart_proba_max": 1.323674186481938e-06,
+       "justes_telephone": 9
+      },
+      "septoria": {
+       "images": 10,
+       "classes_identiques": 10,
+       "ecart_proba_max": 4.338171605972052e-07,
+       "justes_telephone": 9
+      },
+      "yellow_rust": {
+       "images": 10,
+       "classes_identiques": 10,
+       "ecart_proba_max": 1.7932081342597606e-06,
+       "justes_telephone": 8
+      }
+     },
+     "latence": {
+      "4_threads": {
+       "mesures": 100,
+       "min_ms": 10.406,
+       "max_ms": 15.776,
+       "moyenne_ms": 10.9484,
+       "mediane_ms": 10.796,
+       "p95_ms": 12.418,
+       "memoire_pic_mo": 32.2422
+      },
+      "1_thread": {
+       "mesures": 100,
+       "min_ms": 18.781,
+       "max_ms": 19.463,
+       "moyenne_ms": 19.005,
+       "mediane_ms": 18.973,
+       "p95_ms": 19.283,
+       "memoire_pic_mo": 32.1992
+      }
+     }
+    },
+    "int8": {
+     "images_lues": 50,
+     "classes_identiques_pc": "45/50",
+     "ecart_proba_max": 0.35645355131937473,
+     "ecart_logits_max": 3.3780045062988284,
+     "parite_ok": false,
+     "par_classe": {
+      "brown_rust": {
+       "images": 10,
+       "classes_identiques": 7,
+       "ecart_proba_max": 0.35645355131937473,
+       "justes_telephone": 1
+      },
+      "healthy": {
+       "images": 10,
+       "classes_identiques": 10,
+       "ecart_proba_max": 0.30774897459724543,
+       "justes_telephone": 0
+      },
+      "powdery_mildew": {
+       "images": 10,
+       "classes_identiques": 10,
+       "ecart_proba_max": 0.1637099754439755,
+       "justes_telephone": 9
+      },
+      "septoria": {
+       "images": 10,
+       "classes_identiques": 9,
+       "ecart_proba_max": 0.2236486900838982,
+       "justes_telephone": 8
+      },
+      "yellow_rust": {
+       "images": 10,
+       "classes_identiques": 9,
+       "ecart_proba_max": 0.20765344460720556,
+       "justes_telephone": 7
+      }
+     },
+     "latence": {
+      "4_threads": {
+       "mesures": 100,
+       "min_ms": 29.474,
+       "max_ms": 108.466,
+       "moyenne_ms": 38.6705,
+       "mediane_ms": 35.874,
+       "p95_ms": 59.685,
+       "memoire_pic_mo": 13.8477
+      },
+      "1_thread": {
+       "mesures": 100,
+       "min_ms": 28.655,
+       "max_ms": 28.918,
+       "moyenne_ms": 28.771,
+       "mediane_ms": 28.768,
+       "p95_ms": 28.871,
+       "memoire_pic_mo": 13.8125
+      }
+     }
+    }
+   }
+  }
+ },
+ "ecart_logits_max_entre_sessions": {
+  "fp32": 0.0,
+  "fp16": 0.0,
+  "int8": 0.0
+ },
+ "formats_sur_telephone": {
+  "fp16": {
+   "concordance_classes_vs_fp32": 1.0,
+   "ecart_proba_max_vs_fp32": 0.01634732131689076,
+   "justes": 43
+  },
+  "int8": {
+   "concordance_classes_vs_fp32": 0.46,
+   "ecart_proba_max_vs_fp32": 0.9958826696806333,
+   "justes": 25
+  },
+  "fp32": {
+   "justes": 43
+  }
+ }
+}
