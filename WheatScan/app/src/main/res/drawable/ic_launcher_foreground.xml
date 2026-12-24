@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <!-- tige -->
+    <path android:fillColor="#FAF9F3" android:pathData="M53,36h2v40h-2z" />
+    <!-- grains : paires de gouttes de part et d'autre de la tige -->
+    <path android:fillColor="#FAF9F3" android:pathData="M54,30c3,3 3,8 0,11c-3,-3 -3,-8 0,-11z" />
+    <path android:fillColor="#FAF9F3" android:pathData="M53,44c-6,0 -9,-4 -10,-8c5,0 9,3 10,8z" />
+    <path android:fillColor="#FAF9F3" android:pathData="M55,44c6,0 9,-4 10,-8c-5,0 -9,3 -10,8z" />
+    <path android:fillColor="#FAF9F3" android:pathData="M53,53c-6,0 -9,-4 -10,-8c5,0 9,3 10,8z" />
+    <path android:fillColor="#FAF9F3" android:pathData="M55,53c6,0 9,-4 10,-8c-5,0 -9,3 -10,8z" />
+    <path android:fillColor="#FAF9F3" android:pathData="M53,62c-6,0 -9,-4 -10,-8c5,0 9,3 10,8z" />
+    <path android:fillColor="#FAF9F3" android:pathData="M55,62c6,0 9,-4 10,-8c-5,0 -9,3 -10,8z" />
+</vector>

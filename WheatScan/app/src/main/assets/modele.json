@@ -1,0 +1,9 @@
+{
+  "nom": "E1 MobileNetV3 degele, graine 42 (reference actuelle du projet PFA07)",
+  "fichier": "modele_e1_float32.tflite",
+  "sha256": "cfe6d4f82ffd691575040d71a94fbebc07429a16c4bf1035bcee197f772213b8",
+  "taille_entree": 224,
+  "normalisation": "brut",
+  "classes": ["brown_rust", "healthy", "powdery_mildew", "septoria", "yellow_rust"],
+  "noms_fr": ["Rouille brune", "Feuille saine", "Oïdium", "Septoriose", "Rouille jaune"]
+}

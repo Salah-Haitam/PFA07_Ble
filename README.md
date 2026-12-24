@@ -32,6 +32,10 @@ projet/
 ├── train_cnn_e0.py               E0 : CNN de référence (graine effective, sorties complètes)
 ├── export_tflite.py              export LiteRT float32, parité Keras / TFLite, contrat Android
 ├── benchmark_pc.py               latence par image sur PC
+├── mesures_telephone.py          Galaxy A52 : lot de parité, FP16/INT8, références PC, comparaisons (moteur et application)
+├── lancer_telephone.sh           Galaxy A52 : envoi, 3 sessions séparées de 5 min, récupération des sorties
+├── preparer_parite_app.py        copie les 50 PNG du lot de parité dans le test instrumenté de WheatScan
+├── WheatScan/                    application Android native (Kotlin, Compose, CameraX, LiteRT), inférence locale
 ├── reproduire.py                 R2 : rejoue toute la chaîne et écrit un journal vérifiable
 ├── Dockerfile                    environnement Linux figé (Python 3.11.9 + requirements.txt)
 ├── data/
@@ -49,6 +53,7 @@ projet/
 │   ├── controle_bn/momentum_0.99/ expérience de contrôle BatchNorm
 │   ├── e0_seances60/             E0 réentraîné sur la partition par séance (R4)
 │   ├── e0_publie_2026-11-14/     E0 tel que publié dans le livrable S3–S4 (référence historique)
+│   ├── s9/telephone/             mesures exploratoires sur le Galaxy A52 : moteur (resultat.md) et application (resultat_app.md)
 │   └── journal_execution.txt     dernier journal de reproduire.py
 └── docs/
     ├── avenant_R1_changement_culture.md   R1 (à signer)
@@ -59,7 +64,8 @@ projet/
     ├── protocole_S8_v2.md                 protocole S8 révisé après l'expertise S8 (la version 1 est conservée)
     ├── protocole_S8_v3.md                 protocole S8 révisé après l'expertise S9 (partition D22 ; v1 et v2 conservées)
     ├── decision_D22_partition_composantes.md   écart à D14 : partition par composantes (proposée)
-    ├── registre_decisions_suite.md        décisions postérieures au registre gelé du 06/12 (D21, D22)
+    ├── registre_decisions_suite.md        décisions postérieures au registre gelé du 06/12 (D21 à D23)
+    ├── avenant_S8_v3_telephone.md         mesures exploratoires sur le Galaxy A52 et application WheatScan (D23)
     ├── methode_R3_inspection.md           inspection des paires limites (R3, D17 à D20)
     ├── methode_R3_revue_humaine.md        revue humaine des 60 paires R3 (D21)
     ├── registre_decisions.md              décisions D01–D20 et règles de modification du protocole
@@ -141,7 +147,7 @@ python benchmark_pc.py --model out/e0/cnn_e0_float32.tflite --threads 4
 
 - **TensorFlow est bloqué sous Windows** par Smart App Control sur le PC de l'équipe : les entraînements passent par Docker (`Dockerfile`).
 - Signatures de R1 et R5 ; validation de la décision R4 par l'encadrant. E0 a déjà été réentraîné sur `out/long2023_seances60` ; si R4 est validée, E1 et E2 utiliseront cette partition.
-- R10 : essai sur le Samsung A52 (adb ne détecte toujours pas l'appareil) et vérification du prétraitement côté Android.
+- Téléphone : les mesures sur le Galaxy A52 et la parité de l'application portent sur le modèle de référence actuel (E1, graine 42). Elles seront refaites sur le modèle final après la campagne S8 (`lancer_telephone.sh`, test `PariteTest`).
 
 ## Données et licences
 
@@ -159,3 +165,17 @@ Les images sont présentes dans `data/` mais **exclues du dépôt Git** à cause
 | E2 EfficientNet-B0 dégelé | 0,835 ± 0,014 | 0,858 ± 0,006 | +0,229 [+0,166 ; +0,297] |
 
 Détails : `out/s5s6/comparaison.md`, protocole `docs/protocole_S5_S6.md`. Les modèles `.keras` de la campagne (565 Mo) sont dans `out/s5s6/` mais pas dans Git.
+
+## Téléphone et application (24/12, Galaxy A52, exploratoire)
+
+Avenant au protocole : `docs/avenant_S8_v3_telephone.md` (D23). Modèle : E1 dégelé, graine 42 (référence actuelle, pas le modèle final). Lot : 50 images de validation, 10 par classe.
+
+| Mesure | Résultat | Détails |
+|---|---|---|
+| Moteur seul, FP32 et FP16 : parité téléphone / PC | 50/50 classes identiques dans les 3 sessions, écart des probabilités ≤ 2,3e-6 | `out/s9/telephone/resultat.md` |
+| Moteur seul, INT8 | **non conforme** : 45/50 classes identiques au PC, 25/50 justes (43/50 en FP32) ; XNNPACK refuse le graphe, 35 ms | idem |
+| Latence du moteur, 4 threads (médiane) | FP32 11 à 12 ms, FP16 11 à 13 ms, mémoire 32 à 38 Mo | idem |
+| Application WheatScan : parité de bout en bout (PNG → décodage → 224 × 224 → logits) | tenseur d'entrée **identique au bit près** à TensorFlow, 50/50 classes, écart des probabilités 2e-6 | `out/s9/telephone/resultat_app.md` |
+| Application : chaîne complète (médiane) | 48 ms, dont 20 ms d'inférence | idem |
+
+L'application est décrite dans `WheatScan/README.md`.

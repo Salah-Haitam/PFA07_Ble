@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Theme de la fenetre (avant que Compose ne dessine) : fond creme, barres claires -->
+    <style name="Theme.WheatScan" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/fond</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+    <color name="fond">#FAF9F3</color>
+    <color name="ble">#4A7C3C</color>
+</resources>

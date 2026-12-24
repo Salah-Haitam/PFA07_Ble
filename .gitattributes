@@ -6,3 +6,7 @@ out/** -text
 *.keras binary
 *.tflite binary
 *.sh text eol=lf
+# script Gradle : toujours en LF (sinon il ne s'execute plus sous Linux / macOS)
+WheatScan/gradlew text eol=lf
+*.jar binary
+*.ttf binary

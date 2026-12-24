@@ -17,6 +17,7 @@ Usage :
   docker exec pfa python mesures_telephone.py preparer
   (envoi et execution : voir lancer_telephone.sh)
   python mesures_telephone.py comparer
+  python mesures_telephone.py comparer-app   (parite de l'application WheatScan : voir WheatScan/README.md)
 """
 import argparse, csv, hashlib, json, random, re, shutil, sys
 from collections import defaultdict
@@ -245,9 +246,68 @@ def comparer(a):
     print("\n".join(L))
 
 
+def comparer_app(a):
+    """Parite de bout en bout de l'application WheatScan (test instrumente PariteTest) : tenseur, probabilites, classes."""
+    out = Path(a.out); ref = json.loads((out / "reference.json").read_text(encoding="utf-8")); A = out / "app" / "parite"
+    imgs = ref["images"]; Lpc = np.array(ref["formats"]["fp32"]["logits_pc"])
+    lignes, stable = [], True
+    for i, r in enumerate(imgs):
+        n = r["n"]
+        ta = np.fromfile(A / f"tenseur_{n}.bin", dtype="<f4"); tp = np.fromfile(out / "entrees" / f"entree_{n}.bin", dtype="<f4")
+        la = np.fromfile(A / f"logits_{n}.bin", dtype="<f4")
+        for k in (2, 3):
+            f = A / f"logits_{n}_p{k}.bin"
+            stable &= f.is_file() and np.array_equal(np.fromfile(f, dtype="<f4"), la)
+        pa, pp = softmax(la), softmax(Lpc[i])
+        lignes.append({"n": n, "id": r["id"], "classe": r["classe"], "ecart_tenseur_max": float(np.abs(ta - tp).max()),
+                       "pixels_differents": int((ta != tp).sum()), "ecart_proba_max": float(np.abs(pa - pp).max()),
+                       "classe_app": CLASSES[int(pa.argmax())], "classe_pc": CLASSES[int(pp.argmax())]})
+    with open(A / "chaine.csv", newline="", encoding="utf-8") as f:
+        ch = list(csv.DictReader(f))
+    def stats(col, passages):
+        v = np.array([float(c[col]) for c in ch if int(c["passage"]) in passages])
+        return {"mediane_ms": float(np.median(v)), "p95_ms": float(np.percentile(v, 95)), "n": int(v.size)}
+    tens = max(l["ecart_tenseur_max"] for l in lignes); prob = max(l["ecart_proba_max"] for l in lignes)
+    acc = sum(l["classe_app"] == l["classe_pc"] for l in lignes)
+    res = {"avenant": "docs/avenant_S8_v3_telephone.md", "statut": "exploratoire (modele de reference actuel E1 FP32)",
+           "appareil": (A / "appareil.txt").read_text(encoding="utf-8").strip(),
+           "tolerances": {"tenseur_niveaux": 2, "proba": TOL_PROBA["fp32"], "classes": "100 %"},
+           "ecart_tenseur_max": tens, "ecart_proba_max": prob, "classes_identiques": f"{acc}/{len(lignes)}",
+           "sorties_identiques_sur_3_passages": bool(stable),
+           "parite_ok": bool(tens <= 2 and prob <= TOL_PROBA["fp32"] and acc == len(lignes)),
+           "chaine_passages_2_3": {k: stats(c, (2, 3)) for k, c in (("totale", "total_ms"), ("pretraitement", "pretraitement_ms"), ("inference", "inference_ms"))},
+           "par_classe": {c: {"images": sum(l["classe"] == c for l in lignes),
+                              "classes_identiques": sum(l["classe"] == c and l["classe_app"] == l["classe_pc"] for l in lignes),
+                              "ecart_tenseur_max": max(l["ecart_tenseur_max"] for l in lignes if l["classe"] == c),
+                              "ecart_proba_max": max(l["ecart_proba_max"] for l in lignes if l["classe"] == c)} for c in CLASSES},
+           "images": lignes}
+    (out / "resultat_app.json").write_text(json.dumps(res, indent=1, ensure_ascii=False), encoding="utf-8", newline="\n")
+    ch23 = res["chaine_passages_2_3"]
+    L = ["# Parité de bout en bout de l'application WheatScan sur le Galaxy A52", "",
+         f"{res['appareil']}. Lot : les 50 images de validation de `lot_parite.csv`, passées par le **vrai pipeline Kotlin** "
+         "de l'application (décodage PNG, orientation EXIF, redimensionnement bilinéaire, inférence LiteRT FP32, 4 threads), "
+         "comparé à TensorFlow sur le PC (`entrees/entree_NN.bin`, `reference.json`).", "",
+         "| Critère (§ 9 v2) | Mesure | Tolérance | Respecté |", "|---|---|---|---|",
+         f"| Tenseur d'entrée, écart max | {tens:.2e} niveau sur 255 | ≤ 2 niveaux | {'oui' if tens <= 2 else '**non**'} |",
+         f"| Probabilités, écart max | {prob:.2e} | ≤ 1e-3 | {'oui' if prob <= 1e-3 else '**non**'} |",
+         f"| Classes prédites | {acc}/{len(lignes)} | 100 % | {'oui' if acc == len(lignes) else '**non**'} |",
+         f"| Sorties identiques sur 3 passages | {'oui' if stable else 'non'} | — | — |", "",
+         "| Classe | Images | Classes identiques | Écart tenseur max | Écart proba max |", "|---|---|---|---|---|"]
+    for c, v in res["par_classe"].items():
+        L.append(f"| {c} | {v['images']} | {v['classes_identiques']} | {v['ecart_tenseur_max']:.1e} | {v['ecart_proba_max']:.1e} |")
+    L += ["", "**Chaîne complète dans l'application** (fichier PNG → logits ; passages 2 et 3, 100 mesures) :", "",
+          "| Étape | Médiane (ms) | P95 (ms) |", "|---|---|---|"]
+    for k, nom in (("totale", "Totale"), ("pretraitement", "Décodage + EXIF + redimensionnement"), ("inference", "Inférence")):
+        L.append(f"| {nom} | {ch23[k]['mediane_ms']:.1f} | {ch23[k]['p95_ms']:.1f} |")
+    L += ["", "L'affichage (Compose) n'est pas inclus dans ces durées. Les photos de l'appareil photo (JPEG) ne sont pas "
+          "comparables au PC : leur décodeur JPEG diffère ; la parité mesurée ici est celle des PNG de validation."]
+    (out / "resultat_app.md").write_text("\n".join(L) + "\n", encoding="utf-8", newline="\n")
+    print("\n".join(L))
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("etape", choices=("preparer", "comparer"))
+    ap.add_argument("etape", choices=("preparer", "comparer", "comparer-app"))
     ap.add_argument("--keras", default="out/s5s6/e1_mobilenetv3/seed_42/degel/modele.keras")
     ap.add_argument("--tflite", default="out/s5s6/e1_mobilenetv3/seed_42/degel/modele_float32.tflite")
     ap.add_argument("--sha-fp32", default="cfe6d4f82ffd691575040d71a94fbebc07429a16c4bf1035bcee197f772213b8")
@@ -255,7 +315,7 @@ def main():
     ap.add_argument("--seances", default="out/r4/seances_long2023.csv"); ap.add_argument("--img", type=int, default=224)
     ap.add_argument("--out", default="out/s9/telephone")
     a = ap.parse_args()
-    preparer(a) if a.etape == "preparer" else comparer(a)
+    {"preparer": preparer, "comparer": comparer, "comparer-app": comparer_app}[a.etape](a)
 
 
 if __name__ == "__main__":

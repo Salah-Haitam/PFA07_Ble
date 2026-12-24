@@ -37,3 +37,13 @@ Le § 9 de la v2 s'applique, avec les écarts du § 3.
 - Script : `mesures_telephone.py` (étapes `preparer` et `comparer`) et `out/s9/telephone/essai_telephone.sh` (exécuté sur le téléphone).
 - Manifestes : `out/s9/telephone/lot_parite.csv`, `out/s9/telephone/calibration_int8.csv`.
 - Résultats : `out/s9/telephone/resultat.json` et `resultat.md`.
+
+## 5. Ajout du 24/12, après les mesures du moteur : application WheatScan
+
+*Section ajoutée après les mesures des §§ 2 à 4. Ces mesures n'ont pas été modifiées.*
+
+L'écart 2 du § 3 (pas de prétraitement sur le téléphone) est levé par l'application de démonstration **WheatScan** (`WheatScan/`, D23). Elle reproduit le prétraitement de l'entraînement en Kotlin.
+
+- **Parité de bout en bout.** Les 50 images du même lot passent par le vrai pipeline de l'application : décodage PNG, orientation EXIF, redimensionnement bilinéaire, puis inférence LiteRT FP32 à 4 threads. Le test est `PariteTest`. Les tolérances sont celles du § 9 de la v2, fixées avant toute mesure : tenseur ≤ 2 niveaux, probabilités ≤ 1e-3, classes 100 %. Résultats : `out/s9/telephone/resultat_app.md`.
+- **Chaîne complète** : durée du fichier jusqu'aux logits, sur 2 passages de 50 images. L'affichage n'est pas inclus.
+- **Contrôle de qualité de la photo** : il a été ajouté après une observation. Une photo noire (objectif couvert) était classée « septoriose » avec une confiance de 99,6 %. L'application rejette désormais, avant tout diagnostic, une photo dont la luminance moyenne est inférieure à 25 ou supérieure à 235, ou dont l'écart-type est inférieur à 10. Ces seuils ont été vérifiés sur les 999 images de Long 2023 : aucune n'est rejetée. Ce contrôle ne remplace pas H5 (calibration et rejet), qui reste à faire.
