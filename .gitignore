@@ -37,3 +37,6 @@ docs/errata_livrable_*.md
 docs/correspondance_commits.md
 docs/presentation.zip
 out/s9/**/*.keras
+# Mesures telephone : tenseurs et modeles regenerables a l'identique (SHA-256 dans lot_parite.csv et reference.json)
+out/s9/telephone/entrees/
+out/s9/telephone/modeles/
