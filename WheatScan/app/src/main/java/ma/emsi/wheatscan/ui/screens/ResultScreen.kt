@@ -164,12 +164,15 @@ private fun Resultat(etat: EtatAnalyse.Termine, onNouvellePhoto: () -> Unit) {
             Text("Nouvelle photo", style = MaterialTheme.typography.labelLarge)
         }
 
-        TextButton(onClick = { details = !details }, modifier = Modifier.align(Alignment.CenterHorizontally)) {
-            Text("Détails techniques")
-            Spacer(Modifier.width(4.dp))
-            Icon(if (details) Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore, contentDescription = null)
+        // Photo rejetee par le controle de qualite : aucun detail (les pourcentages n'auraient aucun sens).
+        if (alerte == null) {
+            TextButton(onClick = { details = !details }, modifier = Modifier.align(Alignment.CenterHorizontally)) {
+                Text("Détails techniques")
+                Spacer(Modifier.width(4.dp))
+                Icon(if (details) Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore, contentDescription = null)
+            }
+            AnimatedVisibility(visible = details) { DetailsTechniques(d) }
         }
-        AnimatedVisibility(visible = details) { DetailsTechniques(d) }
         Spacer(Modifier.height(8.dp))
     }
 }
@@ -228,7 +231,6 @@ private fun DetailsTechniques(d: Diagnostic) {
             Ligne("Prétraitement (décodage, EXIF, 224 × 224)", String.format(Locale.FRANCE, "%.0f ms", d.latencePretraitementMs))
             Ligne("Image source", "${d.largeurImage} × ${d.hauteurImage} px")
             Ligne("Threads CPU", "${d.threads} (XNNPACK)")
-            d.alerteQualite?.let { Ligne("Contrôle qualité", "photo rejetée avant diagnostic") }
             Text("Modèle : ${d.modele}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Text(
                 "Les pourcentages sont les sorties softmax du modèle, non calibrées : ils indiquent un ordre de préférence, " +
