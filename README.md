@@ -21,6 +21,11 @@ projet/
 ├── estimation_r3.py              R3 : taux de fuite selon le plan de sondage stratifié
 ├── recalcul_sans_img000054.py    R3 : macro-F1 de validation recalculé sans l'image de la paire P081
 ├── graphe_fuites.py              R3 / D22 : graphe « même plante possible », composantes, partition sans composante coupée
+├── train_transfert.py            S5–S6 : E1 MobileNetV3 et E2 EfficientNet-B0 (ImageNet), phases gel puis dégel ; options S8 (A, B, C, --sans-test)
+├── comparer_modeles.py           S5–S6 : comparaison multi-graines E0 / E1 / E2 (macro-F1, rappels, bootstrap)
+├── lancer_s5s6.sh                campagne S5–S6 : 3 modèles × 5 graines, comparaison, export, benchmark (Docker)
+├── rejouer_s5s6.sh               rejeu des entraînements S5–S6 dans le conteneur GPU du 22/11 (sorties dans out/s8/rejeu_s5s6/)
+├── comparer_rejeu.py             compare un rejeu aux résultats d'origine (poids, époque, prédictions)
 ├── comparer_variantes.py         S8 : seuil d'adoption (gelé avant les essais), décision A / B / A+B, contrôle C, bootstrap
 ├── evaluer_modele.py             prédiction unique et journalisée du test, après la décision
 ├── h2_robustesse.py              H2 : 7 perturbations × 2 intensités
@@ -32,6 +37,8 @@ projet/
 ├── train_cnn_e0.py               E0 : CNN de référence (graine effective, sorties complètes)
 ├── export_tflite.py              export LiteRT float32, parité Keras / TFLite, contrat Android
 ├── benchmark_pc.py               latence par image sur PC
+├── preparer_essai_android.py     R9 : premier essai Android FP32 sur 10 images de validation fixes (tenseurs, références PC)
+├── comparer_android.py           R9 : compare les sorties du Galaxy A52 aux références PC (logits, classes, latence)
 ├── mesures_telephone.py          Galaxy A52 : lot de parité, FP16/INT8, références PC, comparaisons (moteur et application)
 ├── lancer_telephone.sh           Galaxy A52 : envoi, 3 sessions séparées de 5 min, récupération des sorties
 ├── preparer_parite_app.py        copie les 50 PNG du lot de parité dans le test instrumenté de WheatScan
@@ -179,3 +186,9 @@ Avenant au protocole : `docs/avenant_S8_v3_telephone.md` (D23). Modèle : E1 dé
 | Application : chaîne complète (médiane) | 48 ms, dont 20 ms d'inférence | idem |
 
 L'application est décrite dans `WheatScan/README.md`.
+
+## Application Android
+
+Le dossier `WheatScan/` contient l'application de démonstration **WheatScan** (Kotlin, Jetpack Compose, CameraX, LiteRT). Elle photographie ou importe une feuille et la classe **sur le téléphone, sans réseau** (seule permission : la caméra), avec le modèle E1 dégelé, graine 42 (`app/src/main/assets/modele_e1_float32.tflite`, même fichier que `out/s5s6/e1_mobilenetv3/seed_42/degel/modele_float32.tflite`). Ce n'est pas le modèle final : il sera remplacé après la campagne S8.
+
+Tout est dans **[`WheatScan/README.md`](WheatScan/README.md)** : écrans, modèle et prétraitement identique à l'entraînement, performances mesurées, compilation et installation, tests (sur PC et sur le téléphone), structure du code, choix techniques et limites.
