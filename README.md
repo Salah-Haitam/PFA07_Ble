@@ -156,7 +156,7 @@ python benchmark_pc.py --model out/e0/cnn_e0_float32.tflite --threads 4
 
 - **TensorFlow est bloqué sous Windows** par Smart App Control sur le PC de l'équipe : les entraînements passent par Docker (`Dockerfile`).
 - Signatures de R1 et R5 ; validation de la décision R4 par l'encadrant. E0 a déjà été réentraîné sur `out/long2023_seances60` ; si R4 est validée, E1 et E2 utiliseront cette partition.
-- Téléphone : les mesures sur le Galaxy A52 et la parité de l'application portent sur le modèle de référence actuel (E1, graine 42). Elles seront refaites sur le modèle final après la campagne S8 (`lancer_telephone.sh`, test `PariteTest`).
+- Téléphone : les mesures publiées ci-dessous portent sur le modèle E1 précédent (partition D14, graine 42). Elles sont à refaire avec le modèle retenu par la campagne S8 (`docs/avenant_D26_modele_final_telephone.md`).
 
 ## Données et licences
 
@@ -175,9 +175,22 @@ Les images sont présentes dans `data/` mais **exclues du dépôt Git** à cause
 
 Détails : `out/s5s6/comparaison.md`, protocole `docs/protocole_S5_S6.md`. Les modèles `.keras` de la campagne (565 Mo) sont dans `out/s5s6/` mais pas dans Git.
 
+## Résultats S8 (30/12, partition sans fuite D22, 5 graines)
+
+| Modèle | Macro-F1 validation | Décision |
+|---|---|---|
+| **E1 dégelé (référence, retenu)** | **0,632 ± 0,023** | seuil d'adoption des variantes : 0,655 |
+| A : pondération des classes | 0,620 ± 0,050 | non adoptée |
+| B : augmentation | 0,611 ± 0,025 | non adoptée |
+| C : sans ImageNet | 0,098 | contrôle en échec (une seule classe prédite) |
+
+Test interne, lu une seule fois : macro-F1 **0,643 ± 0,022**, mais 65 feuilles saines sur 95 prédites oïdium. Format retenu : **FP16** (6,05 Mo) ; INT8 rejeté (macro-F1 de 0,21 à 0,24). Le modèle est sensible au flou et à la compression JPEG. Getachew n'a encore été passé dans aucun modèle.
+
+Détails : `out/s9/campagne/decision.md`, `out/s9/h2/`, `out/s9/h5/`, `out/s9/quantification/`, `out/s9/h2_test/`, `out/s9/h5_test/` ; protocole `docs/protocole_S8_v3.md` ; fiche de gel de l'évaluation externe `docs/fiche_gel_S10.md`.
+
 ## Téléphone et application (24/12, Galaxy A52, exploratoire)
 
-Avenant au protocole : `docs/avenant_S8_v3_telephone.md` (D23). Modèle : E1 dégelé, graine 42 (référence actuelle, pas le modèle final). Lot : 50 images de validation, 10 par classe.
+Avenant au protocole : `docs/avenant_S8_v3_telephone.md` (D23). Modèle : E1 dégelé, partition D14, graine 42 (pas le modèle final). Lot : 50 images de validation, 10 par classe.
 
 | Mesure | Résultat | Détails |
 |---|---|---|
@@ -204,6 +217,6 @@ L'application est décrite dans `WheatScan/README.md`.
 
 ## Application Android
 
-Le dossier `WheatScan/` contient l'application de démonstration **WheatScan** (Kotlin, Jetpack Compose, CameraX, LiteRT). Elle photographie ou importe une feuille et la classe **sur le téléphone, sans réseau** (seule permission : la caméra), avec le modèle E1 dégelé, graine 42 (`app/src/main/assets/modele_e1_float32.tflite`, même fichier que `out/s5s6/e1_mobilenetv3/seed_42/degel/modele_float32.tflite`). Ce n'est pas le modèle final : il sera remplacé après la campagne S8.
+Le dossier `WheatScan/` contient l'application de démonstration **WheatScan** (Kotlin, Jetpack Compose, CameraX, LiteRT). Elle photographie ou importe une feuille et la classe **sur le téléphone, sans réseau** (seule permission : la caméra), avec le modèle retenu par la campagne S8 (E1 dégelé, D22, FP16, graine 42 : `app/src/main/assets/modele_e1_d22_fp16.tflite`). Elle applique la température et le seuil d'abstention gelés : si le modèle n'est pas assez sûr, elle n'affiche aucune maladie.
 
 Tout est dans **[`WheatScan/README.md`](WheatScan/README.md)** : écrans, modèle et prétraitement identique à l'entraînement, performances mesurées, compilation et installation, tests (sur PC et sur le téléphone), structure du code, choix techniques et limites.

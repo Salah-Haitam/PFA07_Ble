@@ -45,7 +45,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
@@ -55,18 +54,7 @@ import ma.emsi.wheatscan.ml.Diagnostic
 import ma.emsi.wheatscan.ml.Prediction
 import ma.emsi.wheatscan.ui.EtatAnalyse
 import ma.emsi.wheatscan.ui.theme.ConfianceBasse
-import ma.emsi.wheatscan.ui.theme.ConfianceHaute
-import ma.emsi.wheatscan.ui.theme.ConfianceMoyenne
 import java.util.Locale
-
-const val SEUIL_INCERTAIN = 0.40f
-const val SEUIL_FIABLE = 0.70f
-
-fun couleurConfiance(p: Float): Color = when {
-    p > SEUIL_FIABLE -> ConfianceHaute
-    p >= SEUIL_INCERTAIN -> ConfianceMoyenne
-    else -> ConfianceBasse
-}
 
 private fun pourcent(p: Float) = String.format(Locale.FRANCE, "%.1f %%", p * 100)
 
@@ -97,7 +85,7 @@ private fun Resultat(etat: EtatAnalyse.Termine, onNouvellePhoto: () -> Unit) {
     val d = etat.diagnostic
     val meilleure = d.meilleure
     val alerte = d.alerteQualite
-    val incertain = alerte != null || meilleure.probabilite < SEUIL_INCERTAIN
+    val sansDiagnostic = alerte != null || !d.accepte   // photo rejetee, ou abstention du modele (regle H5)
     var details by rememberSaveable { mutableStateOf(false) }
     val c = MaterialTheme.colorScheme
 
@@ -126,26 +114,29 @@ private fun Resultat(etat: EtatAnalyse.Termine, onNouvellePhoto: () -> Unit) {
                         Text("Photo inutilisable", style = MaterialTheme.typography.headlineSmall, color = ConfianceBasse)
                     }
                     Text(alerte, style = MaterialTheme.typography.bodyLarge, color = c.onSurfaceVariant)
-                } else if (incertain) {
+                } else if (sansDiagnostic) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Icon(Icons.Outlined.WarningAmber, contentDescription = null, tint = ConfianceBasse, modifier = Modifier.size(28.dp))
                         Spacer(Modifier.width(10.dp))
                         Text("Diagnostic incertain", style = MaterialTheme.typography.headlineSmall, color = ConfianceBasse)
                     }
                     Text(
-                        "Diagnostic incertain. Essayez une photo plus nette ou mieux éclairée.",
+                        "Le modèle n'est pas assez sûr pour répondre. Essayez une autre photo, plus nette ou mieux éclairée.",
                         style = MaterialTheme.typography.bodyLarge, color = c.onSurfaceVariant,
                     )
-                    BarreConfiance(meilleure.probabilite, "Classe la plus probable : ${meilleure.nomFr}")
                 } else {
                     Text("Résultat", style = MaterialTheme.typography.labelMedium, color = c.onSurfaceVariant)
                     Text(meilleure.nomFr, style = MaterialTheme.typography.headlineMedium, color = c.onSurface)
-                    BarreConfiance(meilleure.probabilite, "Confiance")
+                    BarreConfiance(meilleure.probabilite, "Probabilité estimée")
+                    Text(
+                        "Estimation d'un modèle expérimental, qui se trompe souvent : ce n'est pas un diagnostic agronomique.",
+                        style = MaterialTheme.typography.bodySmall, color = c.onSurfaceVariant,
+                    )
                 }
             }
         }
 
-        if (!incertain) {
+        if (!sansDiagnostic) {
             Card(colors = CardDefaults.cardColors(containerColor = c.surfaceVariant), modifier = Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Text("Autres possibilités", style = MaterialTheme.typography.titleMedium)
@@ -164,8 +155,8 @@ private fun Resultat(etat: EtatAnalyse.Termine, onNouvellePhoto: () -> Unit) {
             Text("Nouvelle photo", style = MaterialTheme.typography.labelLarge)
         }
 
-        // Photo rejetee par le controle de qualite : aucun detail (les pourcentages n'auraient aucun sens).
-        if (alerte == null) {
+        // Photo rejetee ou abstention : aucun detail, pour ne laisser entendre aucune maladie.
+        if (!sansDiagnostic) {
             TextButton(onClick = { details = !details }, modifier = Modifier.align(Alignment.CenterHorizontally)) {
                 Text("Détails techniques")
                 Spacer(Modifier.width(4.dp))
@@ -182,12 +173,12 @@ private fun BarreConfiance(p: Float, libelle: String) {
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
             Text(libelle, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            Text(pourcent(p), style = MaterialTheme.typography.titleMedium, color = couleurConfiance(p))
+            Text(pourcent(p), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurface)
         }
         LinearProgressIndicator(
             progress = { p },
             modifier = Modifier.fillMaxWidth().height(12.dp).clip(RoundedCornerShape(6.dp)),
-            color = couleurConfiance(p),
+            color = MaterialTheme.colorScheme.primary,
             trackColor = MaterialTheme.colorScheme.surfaceVariant,
             strokeCap = StrokeCap.Round,
             gapSize = 0.dp,
@@ -233,8 +224,8 @@ private fun DetailsTechniques(d: Diagnostic) {
             Ligne("Threads CPU", "${d.threads} (XNNPACK)")
             Text("Modèle : ${d.modele}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Text(
-                "Les pourcentages sont les sorties softmax du modèle, non calibrées : ils indiquent un ordre de préférence, " +
-                    "pas une probabilité garantie. Inférence 100 % locale, sans connexion.",
+                "Pourcentages calibrés par une température fixée sur la validation. Sur d'autres photos, cette calibration peut " +
+                    "être fausse : ce n'est pas une garantie. Inférence 100 % locale, sans connexion.",
                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }

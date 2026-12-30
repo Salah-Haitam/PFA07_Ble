@@ -10,21 +10,22 @@ Application Android native du projet PFA 07 (EMSI). Elle reconnaît 5 classes à
 |---|---|
 | Accueil | Deux boutons : « Prendre une photo » et « Choisir depuis la galerie ». La mention « Fonctionne hors ligne » rappelle que rien n'est envoyé. |
 | Appareil photo | Aperçu CameraX en plein écran, cadre vert de 70 % de la largeur, déclencheur rond et bouton retour. Avant la première demande d'accès à la caméra, un écran explique pourquoi elle est nécessaire. |
-| Résultat | La photo, la classe prédite et une barre de confiance : verte au-dessus de 70 %, orange de 40 à 70 %, rouge sous 40 %. Sous 40 %, l'écran affiche « Diagnostic incertain ». Il propose aussi les 2 autres possibilités et des « Détails techniques » : les 5 classes, la latence et le modèle. |
+| Résultat | La photo, la classe prédite et sa probabilité calibrée, les 2 autres possibilités et des « Détails techniques » : les 5 classes, la latence et le modèle. Si la probabilité calibrée est inférieure à **t = 0,3617**, l'écran affiche « Diagnostic incertain » et **aucune maladie** : le modèle s'abstient et demande une autre photo. |
 
-**Contrôle de qualité.** Avant le diagnostic, l'application rejette une photo trop sombre, trop claire ou uniforme. La raison : le modèle n'est pas calibré, et il répondait « Septoriose à 99,6 % » pour une photo entièrement noire. Les seuils (luminance moyenne < 25 ou > 235, écart-type < 10) ne rejettent aucune des 999 images du jeu Long 2023.
+**Contrôle de qualité.** Avant le diagnostic, l'application rejette une photo trop sombre, trop claire ou uniforme. La raison : le premier modèle embarqué répondait « Septoriose à 99,6 % » pour une photo entièrement noire. Les seuils (luminance moyenne < 25 ou > 235, écart-type < 10) ne rejettent aucune des 999 images du jeu Long 2023.
 
 ## Le modèle
 
 | | |
 |---|---|
-| Modèle embarqué | **E1 MobileNetV3 dégelé, graine 42** : la référence actuelle du projet. Macro-F1 de validation : 0,867 ± 0,012 sur 5 graines, contre 0,577 ± 0,076 pour le CNN E0 sur la même partition (`../out/s5s6/comparaison.md`). |
-| Fichier | `app/src/main/assets/modele_e1_float32.tflite` (11,9 Mo, SHA-256 `cfe6d4f8…13b8`) |
+| Modèle embarqué | **E1 MobileNetV3 dégelé, partition D22, FP16, graine 42** : le modèle retenu par la campagne S8. Macro-F1 sur 5 graines : 0,632 ± 0,023 en validation (`../out/s9/campagne/decision.md`) et 0,643 ± 0,022 sur le test interne. La graine 42 est embarquée par convention (avenant D26). |
+| Décision (H5) | probabilités = softmax(logits / T), T = 1,821 ; abstention si la plus grande est < t = 0,3617. T et t sont ceux de `../out/s9/h5/calibration_gelee.json`. |
+| Fichier | `app/src/main/assets/modele_e1_d22_fp16.tflite` (6,05 Mo, SHA-256 `c25dd52a…4db2`) |
 | Entrée | 1 × 224 × 224 × 3, float32, RGB, **pixels bruts [0, 255]**. La normalisation est intégrée au modèle. |
-| Sortie | 5 logits ; le softmax est appliqué dans l'application |
+| Sortie | 5 logits ; la température et le softmax sont appliqués dans l'application |
 | Ordre des classes | `brown_rust, healthy, powdery_mildew, septoria, yellow_rust` |
 
-Le contrat est décrit dans `app/src/main/assets/modele.json`. **Pour changer de modèle**, copiez le `.tflite` dans `assets/`, puis modifiez dans `modele.json` le champ `fichier` et, si besoin, le champ `normalisation`. Par exemple, le CNN E0 se déclare ainsi : `"fichier": "cnn_e0_float32.tflite", "normalisation": "div255"`.
+Le contrat est décrit dans `app/src/main/assets/modele.json`. **Pour changer de modèle**, copiez le `.tflite` dans `assets/`, puis modifiez dans `modele.json` les champs `fichier`, `temperature` et `seuil_abstention` (propres à chaque modèle) et, si besoin, le champ `normalisation`. Par exemple, le CNN E0 se déclare ainsi : `"fichier": "cnn_e0_float32.tflite", "normalisation": "div255"`.
 
 ### Prétraitement identique à l'entraînement
 
@@ -35,10 +36,10 @@ Le contrat est décrit dans `app/src/main/assets/modele.json`. **Pour changer de
 - l'orientation EXIF est appliquée.
 
 C'est vérifié de deux façons :
-- **Tests unitaires** (`app/src/test`) : sur la JVM, le bilinéaire est égal au bit près aux valeurs de TensorFlow. Les 8 orientations EXIF et le softmax sont aussi testés.
+- **Tests unitaires** (`app/src/test`) : sur la JVM, le bilinéaire est égal au bit près aux valeurs de TensorFlow. Les 8 orientations EXIF, le softmax calibré et la règle d'abstention sont aussi testés.
 - **Test de parité sur le téléphone** (`app/src/androidTest/.../PariteTest.kt`). Les 50 images du lot de parité du projet passent par le vrai pipeline de l'application. Résultat sur le Galaxy A52 (`../out/s9/telephone/resultat_app.md`) : le tenseur d'entrée est **identique au bit près** à celui de TensorFlow sur PC, l'écart des probabilités vaut 2e-6 et les classes concordent à **50/50**.
 
-## Performances mesurées (Samsung Galaxy A52, Android 14)
+## Performances mesurées avec le modèle précédent (E1 D14, FP32 ; Samsung Galaxy A52, Android 14)
 
 | Étape | Durée (médiane) |
 |---|---|
@@ -69,14 +70,15 @@ L'APK release est signé avec la clé de débogage locale. Cela suffit pour une 
 
 ### Tests
 ```bash
-./gradlew testDebugUnitTest                       # tests JVM (bilineaire, EXIF, softmax)
+./gradlew testDebugUnitTest                       # tests JVM (bilineaire, EXIF, softmax calibre, abstention)
 
 # parite sur le telephone (depuis le dossier projet/) :
-python preparer_parite_app.py                     # copie les 50 PNG du lot (SHA-256 verifies)
+python preparer_parite_app.py --lot out/s9/telephone_final_a35/lot_parite.csv   # copie les 50 PNG du lot (SHA-256 verifies)
 cd WheatScan && ./gradlew installDebug installDebugAndroidTest && cd ..
 adb shell am instrument -w -e class ma.emsi.wheatscan.PariteTest ma.emsi.wheatscan.test/androidx.test.runner.AndroidJUnitRunner
-adb exec-out run-as ma.emsi.wheatscan tar cf - files/parite > parite.tar   # puis extraire dans out/s9/telephone/app/
-python mesures_telephone.py comparer-app          # -> out/s9/telephone/resultat_app.md
+adb exec-out run-as ma.emsi.wheatscan tar cf - files/parite > parite.tar   # puis extraire dans out/s9/telephone_final_a35/app/
+python mesures_telephone.py comparer-app --modele-final --format-app fp16 --out out/s9/telephone_final_a35 \
+    --appareil "Samsung Galaxy A35 5G" --avenant docs/avenant_D26_modele_final_telephone.md
 ```
 
 ## Structure
@@ -86,7 +88,7 @@ app/src/main/java/ma/emsi/wheatscan/
 ├── MainActivity.kt                 point d'entrée, thème, navigation
 ├── navigation/AppNavigation.kt     accueil → appareil photo → résultat
 ├── ml/
-│   ├── TFLiteClassifier.kt         interpréteur unique (singleton), softmax, tri, latence
+│   ├── TFLiteClassifier.kt         interpréteur unique (singleton), softmax calibré, tri, latence
 │   ├── Pretraitement.kt            décodage, EXIF, bilinéaire TensorFlow, contrôle qualité
 │   └── Prediction.kt               Prediction, Diagnostic
 └── ui/
@@ -106,7 +108,9 @@ app/src/main/java/ma/emsi/wheatscan/
 
 ## Limites
 
-- Les pourcentages sont les sorties softmax d'un modèle **non calibré**. La calibration et le rejet relèvent de l'hypothèse H5 du protocole, qui n'est pas encore faite. Une forte confiance n'est donc pas une garantie.
+- **Le modèle se trompe souvent.** Sur le test interne, une réponse acceptée sur quatre à cinq est fausse, et la plupart des feuilles saines sont prédites oïdium (65 sur 95, 5 graines réunies).
+- Les pourcentages sont calibrés par une température ajustée sur la validation. Cette calibration ne se transfère pas bien : sur le test interne, elle dégrade l'erreur de calibration (0,08 → 0,14). Une forte probabilité n'est donc pas une garantie.
+- Le modèle est sensible au flou et à la compression JPEG forte ; l'application ne contrôle pas encore la netteté.
 - Le modèle ne sait pas dire « ce n'est pas une feuille de blé ». Le contrôle de qualité n'écarte que les photos inutilisables (noire, blanche, uniforme).
-- Le modèle embarqué est la référence actuelle, pas le modèle final de la campagne S8. Il suffira de remplacer le `.tflite` et `modele.json` par le modèle final.
+- Le modèle n'a pas encore été évalué sur un corpus externe, ni au champ.
 - Le cadre vert sert seulement à cadrer la photo : le modèle analyse l'image entière, comme à l'entraînement.

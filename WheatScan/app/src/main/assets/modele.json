@@ -1,9 +1,11 @@
 {
-  "nom": "E1 MobileNetV3 degele, graine 42 (reference actuelle du projet PFA07)",
-  "fichier": "modele_e1_float32.tflite",
-  "sha256": "cfe6d4f82ffd691575040d71a94fbebc07429a16c4bf1035bcee197f772213b8",
+  "nom": "E1 MobileNetV3 dégelé, D22, FP16, graine 42 (modèle retenu par la campagne S8)",
+  "fichier": "modele_e1_d22_fp16.tflite",
+  "sha256": "c25dd52a8a81e0ca6f2f91ce3d78679a39be9ee5f8e0147ea1deaa16b39c4db2",
   "taille_entree": 224,
   "normalisation": "brut",
+  "temperature": 1.8209906528782798,
+  "seuil_abstention": 0.36169640578640966,
   "classes": ["brown_rust", "healthy", "powdery_mildew", "septoria", "yellow_rust"],
   "noms_fr": ["Rouille brune", "Feuille saine", "Oïdium", "Septoriose", "Rouille jaune"]
 }

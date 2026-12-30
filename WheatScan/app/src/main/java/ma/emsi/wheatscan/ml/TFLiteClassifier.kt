@@ -14,7 +14,8 @@ import kotlin.math.exp
  * Classifieur local (LiteRT / TensorFlow Lite), sans reseau.
  *
  * Le modele et son contrat sont decrits dans assets/modele.json (fichier, normalisation, ordre des classes) :
- * changer de modele (E0 : normalisation "div255") ne demande que de changer ce fichier.
+ * changer de modele (E0 : normalisation "div255") ne demande que de changer ce fichier. Il porte aussi la regle H5
+ * gelee : probabilites = softmax(logits / temperature) ; abstention si la plus grande est < seuil_abstention.
  * Une seule instance (singleton) : le modele est projete en memoire et l'interpreteur cree une fois ;
  * close() le libere (appele par le ViewModel dans onCleared).
  */
@@ -26,6 +27,8 @@ class TFLiteClassifier private constructor(context: Context) : Closeable {
     private val diviserPar255 = config.getString("normalisation") == "div255"
     private val classes = config.getJSONArray("classes").let { a -> List(a.length()) { a.getString(it) } }
     private val nomsFr = config.getJSONArray("noms_fr").let { a -> List(a.length()) { a.getString(it) } }
+    val temperature = config.getDouble("temperature")
+    val seuilAbstention = config.getDouble("seuil_abstention")
     val threads = 4
 
     private val interpreteur: Interpreter = Interpreter(
@@ -49,7 +52,8 @@ class TFLiteClassifier private constructor(context: Context) : Closeable {
         val (logits, latence) = inferer(tenseur)
         val pretraitement = (t1 - t0) / 1e6
         val alerte = Pretraitement.controlerQualite(image)
-        return Diagnostic(trier(logits), latence, pretraitement, image.largeur, image.hauteur, nomModele, threads, alerte) to image
+        return Diagnostic(trier(logits), latence, pretraitement, image.largeur, image.hauteur, nomModele, threads,
+            seuilAbstention, alerte) to image
     }
 
     /** Inference sur un tenseur deja pretraite (pixels [0, 255], NHWC) ; renvoie les logits et la latence (ms). */
@@ -63,7 +67,7 @@ class TFLiteClassifier private constructor(context: Context) : Closeable {
     }
 
     fun trier(logits: FloatArray): List<Prediction> =
-        softmax(logits).mapIndexed { i, p -> Prediction(classes[i], nomsFr[i], p) }.sortedByDescending { it.probabilite }
+        softmax(logits, temperature).mapIndexed { i, p -> Prediction(classes[i], nomsFr[i], p) }.sortedByDescending { it.probabilite }
 
     override fun close() {
         synchronized(Companion) {
@@ -79,9 +83,10 @@ class TFLiteClassifier private constructor(context: Context) : Closeable {
         fun obtenir(context: Context): TFLiteClassifier =
             instance ?: synchronized(this) { instance ?: TFLiteClassifier(context.applicationContext).also { instance = it } }
 
-        fun softmax(logits: FloatArray): FloatArray {
+        /** softmax(logits / temperature) ; temperature = 1 : softmax ordinaire. */
+        fun softmax(logits: FloatArray, temperature: Double = 1.0): FloatArray {
             val m = logits.max()
-            val e = DoubleArray(logits.size) { exp((logits[it] - m).toDouble()) }
+            val e = DoubleArray(logits.size) { exp((logits[it] - m) / temperature) }
             val s = e.sum()
             return FloatArray(logits.size) { (e[it] / s).toFloat() }
         }

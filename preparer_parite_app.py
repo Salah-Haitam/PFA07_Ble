@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Copie les 50 PNG du lot de parite (out/s9/telephone/lot_parite.csv) dans les assets du test instrumente de
+"""Copie les 50 PNG du lot de parite (par defaut out/s9/telephone/lot_parite.csv ; modele final : --lot out/s9/telephone_final_a35/lot_parite.csv) dans les assets du test instrumente de
 l'application WheatScan (WheatScan/app/src/androidTest/assets/parite/NN.png), en verifiant le SHA-256 de chaque image.
 Ces copies ne sont pas versionnees (WheatScan/.gitignore) : le manifeste suffit pour les reproduire.
 
-Usage: python preparer_parite_app.py
+Usage: python preparer_parite_app.py [--lot <lot_parite.csv>]
 """
-import csv, hashlib, shutil
+import argparse, csv, hashlib, shutil
 from pathlib import Path
 
 ICI = Path(__file__).resolve().parent
@@ -14,8 +14,9 @@ DEST = ICI / "WheatScan/app/src/androidTest/assets/parite"
 
 
 def main():
+    ap = argparse.ArgumentParser(); ap.add_argument("--lot", default=str(LOT)); a = ap.parse_args()
     DEST.mkdir(parents=True, exist_ok=True)
-    with open(LOT, newline="", encoding="utf-8") as f:
+    with open(a.lot, newline="", encoding="utf-8") as f:
         lignes = list(csv.DictReader(f))
     for r in lignes:
         src = ICI / "data/long2023" / r["path"]

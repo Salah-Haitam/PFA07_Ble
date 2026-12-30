@@ -1,14 +1,18 @@
 package ma.emsi.wheatscan
 
 import androidx.exifinterface.media.ExifInterface as E
+import ma.emsi.wheatscan.ml.Diagnostic
 import ma.emsi.wheatscan.ml.ImageRgb
+import ma.emsi.wheatscan.ml.Prediction
 import ma.emsi.wheatscan.ml.Pretraitement
 import ma.emsi.wheatscan.ml.TFLiteClassifier
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** Tests sur la JVM (sans telephone) : orientations EXIF, bilineaire TensorFlow, softmax. */
+/** Tests sur la JVM (sans telephone) : orientations EXIF, bilineaire TensorFlow, softmax, calibration et abstention (H5). */
 class PretraitementTest {
 
     // Image 3 x 2 :  1 2 3
@@ -46,6 +50,21 @@ class PretraitementTest {
         val p = TFLiteClassifier.softmax(floatArrayOf(1f, 2f, 3f, 4f, 5f))
         assertEquals(1.0, p.sum().toDouble(), 1e-6)
         assertEquals(0.636409f, p[4], 1e-5f)   // e^4 / (e^0 + ... + e^4)
+    }
+
+    /** Temperature 2 : softmax(z / 2) ; reference calculee avec numpy. */
+    @Test fun softmaxCalibre() {
+        val p = TFLiteClassifier.softmax(floatArrayOf(1f, 2f, 3f, 4f, 5f), 2.0)
+        assertEquals(1.0, p.sum().toDouble(), 1e-6)
+        assertEquals(0.428656f, p[4], 1e-5f)
+    }
+
+    /** Regle H5 : reponse si probabilite maximale >= t, abstention sinon (egalite acceptee, comme h5_calibration.py). */
+    @Test fun abstention() {
+        fun d(p: Float, t: Double) = Diagnostic(listOf(Prediction("septoria", "Septoriose", p)), 0.0, 0.0, 1, 1, "test", 4, t)
+        assertTrue(d(0.50f, 0.3617).accepte)
+        assertTrue(d(0.50f, 0.50).accepte)
+        assertFalse(d(0.36f, 0.3617).accepte)
     }
 
 }

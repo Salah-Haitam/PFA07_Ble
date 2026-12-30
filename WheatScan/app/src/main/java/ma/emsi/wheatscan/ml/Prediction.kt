@@ -1,6 +1,6 @@
 package ma.emsi.wheatscan.ml
 
-/** Une classe et sa probabilite (softmax des logits du modele). */
+/** Une classe et sa probabilite calibree : softmax(logits / temperature). */
 data class Prediction(
     val classe: String,      // identifiant du modele, ex. "brown_rust"
     val nomFr: String,       // nom affiche, ex. "Rouille brune"
@@ -16,7 +16,11 @@ data class Diagnostic(
     val hauteurImage: Int,
     val modele: String,
     val threads: Int,
+    val seuilAbstention: Double,        // t gele (H5)
     val alerteQualite: String? = null,  // photo inutilisable (trop sombre, trop claire, uniforme) : pas de diagnostic
 ) {
     val meilleure: Prediction get() = predictions.first()
+
+    /** Regle H5 : le modele repond si sa probabilite maximale calibree est >= t ; sinon il s'abstient. */
+    val accepte: Boolean get() = meilleure.probabilite >= seuilAbstention
 }
