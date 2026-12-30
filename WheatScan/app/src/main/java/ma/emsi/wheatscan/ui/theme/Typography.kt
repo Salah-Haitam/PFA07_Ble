@@ -13,28 +13,22 @@ import androidx.compose.ui.unit.sp
 import ma.emsi.wheatscan.R
 
 // Polices embarquees dans l'APK (licence SIL OFL) : aucun telechargement, l'application reste hors ligne.
-// Ce sont des polices variables : la graisse est appliquee par l'axe "wght".
+// Inter est une police variable : la graisse est appliquee par l'axe "wght".
 @OptIn(ExperimentalTextApi::class)
 private fun inter(poids: FontWeight) =
     Font(R.font.inter, poids, variationSettings = FontVariation.Settings(FontVariation.weight(poids.weight)))
 
-/** Fraunces : taille optique adaptee aux titres, axes SOFT et WONK a zero (formes de Google Fonts par defaut). */
-@OptIn(ExperimentalTextApi::class)
-private fun fraunces(res: Int, poids: FontWeight, style: FontStyle) = Font(
-    res, poids, style,
-    variationSettings = FontVariation.Settings(
-        FontVariation.weight(poids.weight), FontVariation.Setting("opsz", 28f),
-        FontVariation.Setting("SOFT", 0f), FontVariation.Setting("WONK", 0f),
-    ),
-)
-
 val Inter = FontFamily(
     inter(FontWeight.Normal), inter(FontWeight.Medium), inter(FontWeight.SemiBold), inter(FontWeight.Bold),
 )
+/**
+ * Fraunces en 4 fichiers fixes (opsz 28, SOFT 0, WONK 0), tires de la police variable de Google Fonts : sa graisse par
+ * defaut est 900, et elle s'affichait trop grasse quand Android n'appliquait pas l'axe "wght".
+ */
 val Fraunces = FontFamily(
-    listOf(FontWeight.Normal, FontWeight.Medium, FontWeight.SemiBold).flatMap {
-        listOf(fraunces(R.font.fraunces, it, FontStyle.Normal), fraunces(R.font.fraunces_italic, it, FontStyle.Italic))
-    }
+    Font(R.font.fraunces_medium, FontWeight.Medium), Font(R.font.fraunces_semibold, FontWeight.SemiBold),
+    Font(R.font.fraunces_italic_regular, FontWeight.Normal, FontStyle.Italic),
+    Font(R.font.fraunces_italic_medium, FontWeight.Medium, FontStyle.Italic),
 )
 
 /**
