@@ -49,6 +49,9 @@ class WheatScanViewModel(application: Application) : AndroidViewModel(applicatio
     /** Fiches, la plus recente en premier ; null tant que le stockage n'est pas lu. */
     val fiches: StateFlow<List<Fiche>?> = _fiches.asStateFlow()
 
+    /** Lu au lancement : l'accueil ne change pas de position pendant la premiere utilisation. */
+    val dejaUtilise: Boolean = depot.dejaUtilise
+
     private var travail: Job? = null
 
     init {
@@ -60,6 +63,7 @@ class WheatScanViewModel(application: Application) : AndroidViewModel(applicatio
     fun analyser(uri: Uri) = lancer {
         val (diagnostic, image) = classifieur.analyser(getApplication(), uri)
         val apercu = Pretraitement.apercu(image)
+        depot.marquerUtilise()
         if (diagnostic.estEnregistrable) enregistrer(diagnostic, apercu)
         EtatAnalyse.Termine(diagnostic, apercu)
     }

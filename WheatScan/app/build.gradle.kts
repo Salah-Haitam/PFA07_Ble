@@ -12,8 +12,8 @@ android {
         applicationId = "ma.emsi.wheatscan"
         minSdk = 26          // Android 8.0
         targetSdk = 34       // Android 14
-        versionCode = 3
-        versionName = "1.2"
+        versionCode = 4
+        versionName = "1.3"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 

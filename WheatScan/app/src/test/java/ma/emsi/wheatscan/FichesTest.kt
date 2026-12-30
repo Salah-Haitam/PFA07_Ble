@@ -28,6 +28,18 @@ class FichesTest {
     )
     private fun fiche(i: Int) = Fiche("f$i", 1000L + i, diagnostic())
 
+    /** L'accueil s'ouvre sur les boutons des la premiere analyse, meme sans fiche ou apres leur suppression. */
+    @Test fun dejaUtilise() {
+        val depot = DepotFiches(File(tmp.root, "neuf"))
+        assertFalse(depot.dejaUtilise)
+        depot.lire()
+        assertFalse(depot.dejaUtilise)
+        depot.marquerUtilise()
+        assertTrue(depot.dejaUtilise)
+        depot.ajouter(fiche(1)) { it.writeText("x") }; depot.supprimer("f1")
+        assertTrue(DepotFiches(File(tmp.root, "neuf")).dejaUtilise)
+    }
+
     /** Mercredi 30 decembre 2026 : la semaine commence le lundi 28 a 0 h. */
     @Test fun compteurDeLaSemaine() {
         val maintenant = ms("2026-12-30T17:00")

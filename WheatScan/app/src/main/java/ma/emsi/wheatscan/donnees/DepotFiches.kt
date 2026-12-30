@@ -11,6 +11,11 @@ class DepotFiches(private val dossier: File) {
 
     private val index = File(dossier, "index.json")
 
+    /** Vrai des la premiere analyse terminee, meme sans fiche (diagnostic incertain) ou apres suppression des fiches. */
+    val dejaUtilise: Boolean get() = dossier.exists()
+
+    fun marquerUtilise() { dossier.mkdirs() }
+
     fun photo(id: String) = File(dossier, "$id.jpg")
 
     /** Fiches, la plus recente en premier. Une entree illisible est ignoree, sans perdre les autres. */

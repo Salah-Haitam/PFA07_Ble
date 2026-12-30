@@ -75,7 +75,33 @@ h1 em{font-style:italic;color:var(--gold);font-weight:500}
 .scr1 .app::after{content:"";position:absolute;bottom:-10%;left:-15%;width:70%;height:50%;background:radial-gradient(circle,rgba(46,90,53,.5) 0%,transparent 60%);filter:blur(30px);pointer-events:none;z-index:1}
 .scr1 .status-bar{color:#f5f3ee;position:relative;z-index:3}
 
-.scr1 .content{flex:1;display:flex;flex-direction:column;padding:28px 26px 0;position:relative;z-index:3}
+.scr1 .content{flex:1;min-height:0;container-type:size;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;position:relative;z-index:3}
+.scr1 .content::-webkit-scrollbar{display:none}
+.scr1 .hero{min-height:100cqh;display:flex;flex-direction:column;padding:28px 26px 14px}
+.scr1 .hero .leaf-3d{flex:1}
+.scr1 .more{align-self:center;background:none;border:0;color:#f5f3ee;font:500 12px "Inter",sans-serif;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 16px;min-height:44px;cursor:pointer}
+.scr1 .more svg{width:18px;height:18px;animation:nudge 1.8s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+.scr1 .actions-zone{padding:18px 26px 8px}
+.scr1 .sheet{background:var(--surface);color:var(--ink);border-radius:26px 26px 0 0;padding:28px 24px 26px}
+.scr1 .sheet section+section{margin-top:28px}
+.scr1 .sheet h3{font-family:"Fraunces",serif;font-size:21px;line-height:1.15;font-weight:600;letter-spacing:-.015em;margin:0 0 8px}
+.scr1 .sheet h3 em{color:var(--accent-deep);font-weight:500}
+.scr1 .sheet p{font-size:13px;line-height:1.55;color:var(--ink-soft);margin:0}
+.scr1 .steps{list-style:none;margin:14px 0 0;padding:0}
+.scr1 .steps li{position:relative;padding:0 0 18px 44px;font-size:12.5px;line-height:1.5;color:var(--ink-soft)}
+.scr1 .steps li:last-child{padding-bottom:0}
+.scr1 .steps li:not(:last-child)::before{content:"";position:absolute;left:14px;top:30px;bottom:0;width:1.5px;background:var(--line)}
+.scr1 .steps .k{position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--accent-soft);color:var(--accent-deep);font:600 15px/30px "Fraunces",serif;text-align:center}
+.scr1 .steps b{display:block;color:var(--ink);font-size:14px;font-weight:600}
+.scr1 .classes{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.scr1 .classes span{font-size:12px;font-weight:500;padding:6px 11px;border-radius:999px;background:var(--gold-soft);color:var(--ink)}
+.scr1 .classes .ok{background:var(--accent-soft);color:var(--accent-deep)}
+.scr1 .sheet .note{margin-top:28px;padding-top:16px;border-top:1px solid var(--line);font-size:12px}
+.scr1 .sheet .btn-main{width:100%;margin-top:18px;background:var(--accent-deep);color:var(--surface);box-shadow:none}
+.scr1 .rv{opacity:0;transform:translateY(18px);transition:opacity .5s ease-out,transform .5s ease-out}
+.scr1 .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.scr1 .more svg{animation:none}.scr1 .rv{opacity:1;transform:none;transition:none}}
 
 .scr1 .header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
 .scr1 .logo-row{display:flex;align-items:center;gap:10px}
@@ -108,7 +134,7 @@ h1 em{font-style:italic;color:var(--gold);font-weight:500}
 .scr1 .body-text{font-size:12.5px;color:rgba(245,243,238,.78);line-height:1.5;margin:0 0 14px;max-width:270px}
 
 /* Chip Modèle prêt */
-.scr1 .chip{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:7px 13px;color:#f5f3ee;font-size:11px;margin-bottom:auto;width:fit-content;font-weight:500}
+.scr1 .chip{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:7px 13px;color:#f5f3ee;font-size:11px;width:fit-content;font-weight:500}
 .scr1 .chip .dot{width:7px;height:7px;background:#9bffb0;border-radius:50%;box-shadow:0 0 8px #9bffb0;animation:pulseDot 2s ease-in-out infinite}
 @keyframes pulseDot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.6;transform:scale(1.2)}}
 @media (prefers-reduced-motion:reduce){.scr1 .chip .dot{animation:none}}
@@ -259,7 +285,8 @@ footer{margin-top:40px;padding-top:24px;border-top:1px solid var(--line);color:v
           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="1" y="4" width="13" height="8" rx="1.5"/></svg>
         </div>
       </div>
-      <div class="content">
+      <div class="content" tabindex="0" aria-label="Écran d'accueil, faites défiler">
+        <div class="hero">
         <div class="header">
           <div class="logo-row">
             <div class="logo-badge">
@@ -310,7 +337,14 @@ footer{margin-top:40px;padding-top:24px;border-top:1px solid var(--line);color:v
         </div>
 
         <h2 class="big-title">Diagnostiquer les maladies du <em>blé</em>, en une photo.</h2>
-        <p class="body-text">Cinq maladies reconnues en 48 ms, directement sur votre téléphone.</p>
+        <p class="body-text">Quatre maladies et la feuille saine, reconnues directement sur votre téléphone.</p>
+        <button class="more" type="button">Découvrir
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        </div>
+
+        <!-- Visible en faisant défiler -->
+        <div class="actions-zone">
 
         <div class="chip">
           <span class="dot"></span>
@@ -333,12 +367,40 @@ footer{margin-top:40px;padding-top:24px;border-top:1px solid var(--line);color:v
             </button>
           </div>
         </div>
+        </div>
+
+        <div class="sheet">
+          <section>
+            <h3>Qu'est-ce que <em>WheatScan</em> ?</h3>
+            <p>Une application qui examine la photo d'une feuille de blé et indique la maladie qui lui ressemble le plus. L'analyse se fait dans le téléphone, sans internet.</p>
+          </section>
+          <section>
+            <h3>Son but</h3>
+            <p>Aider l'agriculteur ou le technicien à reconnaître une maladie au champ, même sans réseau, pour savoir plus vite quand demander l'avis d'un agronome.</p>
+          </section>
+          <section>
+            <h3>Comment ça marche</h3>
+            <ol class="steps">
+              <li><span class="k">1</span><b>Photographiez une feuille</b>Une seule feuille, bien éclairée, au centre du cadre.</li>
+              <li><span class="k">2</span><b>Le modèle l'analyse</b>La photo reste dans votre téléphone.</li>
+              <li><span class="k">3</span><b>Lisez le résultat</b>Le nom, le score du modèle et les autres possibilités.</li>
+              <li><span class="k">4</span><b>Gardez ou partagez la fiche</b>Retrouvez-la dans « Mes fiches ».</li>
+            </ol>
+          </section>
+          <section>
+            <h3>Ce qu'elle reconnaît</h3>
+            <div class="classes"><span>Rouille brune</span><span>Rouille jaune</span><span>Septoriose</span><span>Oïdium</span><span class="ok">Feuille saine</span></div>
+          </section>
+          <p class="note">WheatScan aide à l'observation. Elle peut se tromper et ne remplace pas l'avis d'un agronome.</p>
+          <button class="btn-main" type="button">Diagnostiquer une feuille</button>
+        </div>
       </div>
     </div>
   </div>
   <div class="annot">
     <b>Comment c'est mixé</b>
     <ul>
+      <li><b>Fais défiler dans le téléphone</b> : boutons, présentation, but, étapes et maladies reconnues</li>
       <li>Fond dégradé premium + feuille 3D (de la maquette 4)</li>
       <li>Compteur « 23 feuilles » et 3 boutons (de la maquette 1), mais en version vitrée translucide</li>
       <li>Titre Fraunces avec italique sur <i>blé</i> (de la maquette 4)</li>
@@ -488,5 +550,17 @@ footer{margin-top:40px;padding-top:24px;border-top:1px solid var(--line);color:v
 
 <footer>Maquette n° 5 · mix agricole + premium feuille 3D · PFA 07 · EMSI</footer>
 </div>
+<script>
+(function(){
+  var c=document.querySelector('.scr1 .content'); if(!c) return;
+  var calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  c.querySelector('.more').addEventListener('click',function(){
+    c.scrollTo({top:c.querySelector('.hero').offsetHeight,behavior:calme?'auto':'smooth'});
+  });
+  if(calme||!('IntersectionObserver' in window)) return;
+  var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');o.unobserve(e.target);}});},{root:c,threshold:.12});
+  c.querySelectorAll('.actions-zone,.sheet section').forEach(function(n){n.classList.add('rv');o.observe(n);});
+})();
+</script>
 </body>
 </html>

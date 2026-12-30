@@ -59,6 +59,7 @@ fun AppNavigation(vm: WheatScanViewModel = viewModel()) {
             HomeScreen(
                 analysesSemaine = fiches?.let { l -> analysesDeLaSemaine(l.map { it.dateMs }, System.currentTimeMillis()) },
                 modelePret = modelePret,
+                dejaUtilise = vm.dejaUtilise,
                 onPrendrePhoto = { ouvrir(Routes.CAMERA) },
                 onImageChoisie = analyser,
                 onFiches = { ouvrir(Routes.FICHES) },
