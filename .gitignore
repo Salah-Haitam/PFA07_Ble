@@ -51,4 +51,4 @@ out/s9/quantification/**/*.tflite
 out/getachew/strate/planche_*.jpg
 out/s9/telephone_final_a35/entrees/
 out/s9/telephone_final_a35/modeles/
-out/s9/telephone_final_a35/app/
+out/s9/telephone_final_a35/app/parite/tenseur_*.bin
