@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Mesures exploratoires sur le Samsung Galaxy A52 (avenant au protocole S8 v3 : docs/avenant_S8_v3_telephone.md).
+"""Mesures exploratoires sur le telephone : Galaxy A52 (avenant D23 : docs/avenant_S8_v3_telephone.md, par defaut)
+puis Galaxy A35 (avenant D24 : docs/avenant_D24_telephone_A35.md, avec --out out/s9/telephone_a35 --appareil ... --avenant ...).
 
 Etapes :
   preparer (conteneur, TensorFlow) :
@@ -161,7 +162,7 @@ def comparer(a):
     out = Path(a.out); ref = json.loads((out / "reference.json").read_text(encoding="utf-8"))
     imgs = ref["images"]; y = [r["classe"] for r in imgs]
     sessions = sorted((out / "telephone").glob("session_*"), key=lambda p: p.name)
-    res = {"avenant": "docs/avenant_S8_v3_telephone.md", "statut": "exploratoire (modele de reference actuel, pas le modele final)",
+    res = {"avenant": a.avenant, "statut": "exploratoire (modele de reference actuel, pas le modele final)",
            "modele_keras": ref["modele_keras"], "lot": f"{len(imgs)} images de validation, 10 par classe, graine {ref['graine_lot']}",
            "tolerances_proba": TOL_PROBA, "formats": {f: {k: ref["formats"][f][k] for k in ("sha256", "taille_octets", "moteur_pc")} for f in FORMATS},
            "sessions": {}}
@@ -207,7 +208,8 @@ def comparer(a):
     res["ecart_logits_max_entre_sessions"] = stab; res["formats_sur_telephone"] = ecart_fmt
     (out / "resultat.json").write_text(json.dumps(res, indent=1, ensure_ascii=False), encoding="utf-8", newline="\n")
 
-    L = ["# Mesures exploratoires sur le Samsung Galaxy A52 (avenant au protocole S8 v3)", "",
+    lib = "avenant au protocole S8 v3" if a.avenant == "docs/avenant_S8_v3_telephone.md" else f"avenant `{a.avenant}`"
+    L = [f"# Mesures exploratoires sur le {a.appareil} ({lib})", "",
          f"Modèle : E1 MobileNetV3 dégelé, graine 42 (référence actuelle, **pas le modèle final**). Lot : {res['lot']}. "
          "Tenseurs d'entrée préparés sur le PC : la parité porte sur le moteur, pas sur le prétraitement.", ""]
     s1 = next(iter(res["sessions"].values()), None)
@@ -269,7 +271,7 @@ def comparer_app(a):
         return {"mediane_ms": float(np.median(v)), "p95_ms": float(np.percentile(v, 95)), "n": int(v.size)}
     tens = max(l["ecart_tenseur_max"] for l in lignes); prob = max(l["ecart_proba_max"] for l in lignes)
     acc = sum(l["classe_app"] == l["classe_pc"] for l in lignes)
-    res = {"avenant": "docs/avenant_S8_v3_telephone.md", "statut": "exploratoire (modele de reference actuel E1 FP32)",
+    res = {"avenant": a.avenant, "statut": "exploratoire (modele de reference actuel E1 FP32)",
            "appareil": (A / "appareil.txt").read_text(encoding="utf-8").strip(),
            "tolerances": {"tenseur_niveaux": 2, "proba": TOL_PROBA["fp32"], "classes": "100 %"},
            "ecart_tenseur_max": tens, "ecart_proba_max": prob, "classes_identiques": f"{acc}/{len(lignes)}",
@@ -283,7 +285,7 @@ def comparer_app(a):
            "images": lignes}
     (out / "resultat_app.json").write_text(json.dumps(res, indent=1, ensure_ascii=False), encoding="utf-8", newline="\n")
     ch23 = res["chaine_passages_2_3"]
-    L = ["# Parité de bout en bout de l'application WheatScan sur le Galaxy A52", "",
+    L = [f"# Parité de bout en bout de l'application WheatScan sur le {a.appareil.replace('Samsung ', '')}", "",
          f"{res['appareil']}. Lot : les 50 images de validation de `lot_parite.csv`, passées par le **vrai pipeline Kotlin** "
          "de l'application (décodage PNG, orientation EXIF, redimensionnement bilinéaire, inférence LiteRT FP32, 4 threads), "
          "comparé à TensorFlow sur le PC (`entrees/entree_NN.bin`, `reference.json`).", "",
@@ -314,6 +316,8 @@ def main():
     ap.add_argument("--root", default="data/long2023"); ap.add_argument("--splits", default="out/long2023_seances60")
     ap.add_argument("--seances", default="out/r4/seances_long2023.csv"); ap.add_argument("--img", type=int, default=224)
     ap.add_argument("--out", default="out/s9/telephone")
+    ap.add_argument("--appareil", default="Samsung Galaxy A52", help="nom du telephone dans les titres des resultats")
+    ap.add_argument("--avenant", default="docs/avenant_S8_v3_telephone.md", help="avenant qui encadre la mesure")
     a = ap.parse_args()
     {"preparer": preparer, "comparer": comparer, "comparer-app": comparer_app}[a.etape](a)
 

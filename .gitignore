@@ -42,3 +42,6 @@ out/s9/telephone/entrees/
 out/s9/telephone/modeles/
 # Application : tenseurs d'entree du test de parite (regenerables ; ecart au PC dans resultat_app.json)
 out/s9/telephone/app/parite/tenseur_*.bin
+out/s9/telephone_a35/entrees/
+out/s9/telephone_a35/modeles/
+out/s9/telephone_a35/app/parite/tenseur_*.bin

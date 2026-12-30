@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# Mesures exploratoires sur le Galaxy A52 (docs/avenant_S8_v3_telephone.md), depuis le PC.
+# Mesures exploratoires sur le telephone, depuis le PC : Galaxy A52 (D23, par defaut) ; Galaxy A35 (D24) : O=out/s9/telephone_a35 bash lancer_telephone.sh
 # Prealable : python mesures_telephone.py preparer (dans le conteneur) ; telephone branche, debogage USB autorise.
 # Envoie benchmark_model, les modeles et les 50 tenseurs ; lance 3 sessions separees de 5 minutes de repos ;
-# garde l'ecran allume pendant la mesure puis retablit le reglage ; recupere les sorties dans out/s9/telephone/telephone/.
+# garde l'ecran allume pendant la mesure puis retablit le reglage ; recupere les sorties dans $O/telephone/.
 set -euo pipefail
 cd "$(dirname "$0")"
 ADB=${ADB:-./.outils_android/platform-tools/adb.exe}
-O=out/s9/telephone; T=/data/local/tmp/pfa07_s9; REPOS=${REPOS:-300}
+O=${O:-out/s9/telephone}; T=/data/local/tmp/pfa07_s9; REPOS=${REPOS:-300}
 export MSYS_NO_PATHCONV=1
 
 $ADB get-state >/dev/null
