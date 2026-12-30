@@ -1,0 +1,37 @@
+[2026-12-30 14:47:49 UTC] debut | commit e63ed8d9a946c75c216db1e86f9b430c3846d793 | accord encadrant oui | partition out/long2023_composantes300
+[2026-12-30 14:49:07 UTC] reference seed 42 code=0 RESUME {"gel": {"epoque": 13, "val_macro_f1": 0.6134, "duree_s": 29.8}, "degel": {"epoque": 2, "val_macro_f1": 0.6547, "duree_s": 26.5}}
+[2026-12-30 14:50:19 UTC] reference seed 43 code=0 RESUME {"gel": {"epoque": 7, "val_macro_f1": 0.5641, "duree_s": 24.5}, "degel": {"epoque": 2, "val_macro_f1": 0.594, "duree_s": 29.8}}
+[2026-12-30 14:51:33 UTC] reference seed 44 code=0 RESUME {"gel": {"epoque": 11, "val_macro_f1": 0.6248, "duree_s": 28.2}, "degel": {"epoque": 2, "val_macro_f1": 0.6286, "duree_s": 27.0}}
+[2026-12-30 14:52:51 UTC] reference seed 45 code=0 RESUME {"gel": {"epoque": 5, "val_macro_f1": 0.5514, "duree_s": 21.7}, "degel": {"epoque": 7, "val_macro_f1": 0.6421, "duree_s": 38.0}}
+[2026-12-30 14:54:47 UTC] reference seed 46 code=0 RESUME {"gel": {"epoque": 10, "val_macro_f1": 0.5729, "duree_s": 42.0}, "degel": {"epoque": 4, "val_macro_f1": 0.6389, "duree_s": 51.4}}
+{
+  "reference": {
+    "graines": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "macro_f1_par_graine": {
+      "42": 0.6547,
+      "43": 0.594,
+      "44": 0.6286,
+      "45": 0.6421,
+      "46": 0.6389
+    },
+    "macro_f1_moyen": 0.6316587090715984,
+    "macro_f1_ecart_type": 0.023019884337449958,
+    "rappel_moyen": {
+      "brown_rust": 0.7142857142857142,
+      "healthy": 0.8699999999999999,
+      "powdery_mildew": 0.523076923076923,
+      "septoria": 0.825,
+      "yellow_rust": 0.23684210526315788
+    }
+  },
+  "regle": "moyenne + max(ecart-type, 0.01), arrondi a 3 decimales",
+  "seuil_macro_f1": 0.655,
+  "baisse_rappel_max": 0.05
+}
+[2026-12-30 14:54:48 UTC] seuil gele : 0.655

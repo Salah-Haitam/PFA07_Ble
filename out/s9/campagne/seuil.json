@@ -1,0 +1,30 @@
+{
+  "reference": {
+    "graines": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "macro_f1_par_graine": {
+      "42": 0.6547,
+      "43": 0.594,
+      "44": 0.6286,
+      "45": 0.6421,
+      "46": 0.6389
+    },
+    "macro_f1_moyen": 0.6316587090715984,
+    "macro_f1_ecart_type": 0.023019884337449958,
+    "rappel_moyen": {
+      "brown_rust": 0.7142857142857142,
+      "healthy": 0.8699999999999999,
+      "powdery_mildew": 0.523076923076923,
+      "septoria": 0.825,
+      "yellow_rust": 0.23684210526315788
+    }
+  },
+  "regle": "moyenne + max(ecart-type, 0.01), arrondi a 3 decimales",
+  "seuil_macro_f1": 0.655,
+  "baisse_rappel_max": 0.05
+}
