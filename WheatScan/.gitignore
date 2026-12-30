@@ -8,3 +8,4 @@ captures/
 .kotlin/
 # images du lot de parite (copiees depuis data/long2023 par preparer_parite_app.py)
 app/src/androidTest/assets/parite/
+app/src/androidTest/assets/filtre/

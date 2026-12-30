@@ -4,6 +4,7 @@ import ma.emsi.wheatscan.donnees.DepotFiches
 import ma.emsi.wheatscan.donnees.Fiche
 import ma.emsi.wheatscan.donnees.analysesDeLaSemaine
 import ma.emsi.wheatscan.donnees.estEnregistrable
+import ma.emsi.wheatscan.ml.Alerte
 import ma.emsi.wheatscan.ml.Diagnostic
 import ma.emsi.wheatscan.ml.Prediction
 import org.junit.Assert.assertEquals
@@ -22,7 +23,7 @@ class FichesTest {
     private val zone = ZoneId.of("Africa/Casablanca")
     private fun ms(texte: String) = LocalDateTime.parse(texte).atZone(zone).toInstant().toEpochMilli()
 
-    private fun diagnostic(p: Float = 0.62f, alerte: String? = null) = Diagnostic(
+    private fun diagnostic(p: Float = 0.62f, alerte: Alerte? = null) = Diagnostic(
         listOf(Prediction("brown_rust", "Rouille brune", p), Prediction("powdery_mildew", "Oïdium", 1 - p)),
         24.5, 36.0, 960, 1280, "modele", 4, 0.3617, alerte,
     )
@@ -58,7 +59,8 @@ class FichesTest {
     @Test fun incertainEtPhotoRejeteeNeSontPasEnregistres() {
         assertTrue(diagnostic().estEnregistrable)
         assertFalse(diagnostic(p = 0.36f).copy(seuilAbstention = 0.65).estEnregistrable)
-        assertFalse(diagnostic(alerte = "Photo trop sombre").estEnregistrable)
+        assertFalse(diagnostic(alerte = Alerte("Photo inutilisable", "Trop sombre")).estEnregistrable)
+        assertFalse(diagnostic(p = 0.99f, alerte = Alerte.PAS_DE_BLE).estEnregistrable)   // voiture, rue... : ni fiche ni compteur
     }
 
     @Test fun limiteDeCentFiches() {

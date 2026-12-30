@@ -152,7 +152,7 @@ private fun ColumnScope.Resultat(
     }
     Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(start = 27.dp, end = 27.dp, top = 22.dp, bottom = 16.dp)) {
         when {
-            d.alerteQualite != null -> Avertissement("Photo inutilisable", d.alerteQualite)
+            d.alerte != null -> Avertissement(d.alerte.titre, d.alerte.message)
             !d.accepte -> Avertissement(
                 "Diagnostic incertain",
                 "Le modèle n'est pas assez sûr pour répondre. Essayez une autre photo, plus nette ou mieux éclairée.",

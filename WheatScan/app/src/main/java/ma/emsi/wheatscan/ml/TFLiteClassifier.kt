@@ -36,6 +36,7 @@ class TFLiteClassifier private constructor(context: Context) : Closeable {
         Interpreter.Options().setNumThreads(threads).setUseXNNPACK(true),
     )
     private val sortie = Array(1) { FloatArray(classes.size) }
+    private val filtre = FiltreBle(context)
 
     init {
         val entree = interpreteur.getInputTensor(0).shape()
@@ -51,7 +52,12 @@ class TFLiteClassifier private constructor(context: Context) : Closeable {
         val t1 = System.nanoTime()
         val (logits, latence) = inferer(tenseur)
         val pretraitement = (t1 - t0) / 1e6
-        val alerte = Pretraitement.controlerQualite(image)
+        val qualite = Pretraitement.controlerQualite(image)
+        val alerte = when {
+            qualite != null -> Alerte("Photo inutilisable", qualite)
+            !filtre.estDuBle(tenseur) -> Alerte.PAS_DE_BLE
+            else -> null
+        }
         return Diagnostic(trier(logits), latence, pretraitement, image.largeur, image.hauteur, nomModele, threads,
             seuilAbstention, alerte) to image
     }
@@ -72,6 +78,7 @@ class TFLiteClassifier private constructor(context: Context) : Closeable {
     override fun close() {
         synchronized(Companion) {
             interpreteur.close()
+            filtre.close()
             if (instance === this) instance = null
         }
     }
@@ -91,11 +98,13 @@ class TFLiteClassifier private constructor(context: Context) : Closeable {
             return FloatArray(logits.size) { (e[it] / s).toFloat() }
         }
 
-        private fun chargerModele(context: Context, fichier: String): MappedByteBuffer =
-            context.assets.openFd(fichier).use { fd ->
-                FileInputStream(fd.fileDescriptor).channel.use { ch ->
-                    ch.map(FileChannel.MapMode.READ_ONLY, fd.startOffset, fd.declaredLength)
-                }
-            }
     }
 }
+
+/** Modele des assets projete en memoire. */
+internal fun chargerModele(context: Context, fichier: String): MappedByteBuffer =
+    context.assets.openFd(fichier).use { fd ->
+        FileInputStream(fd.fileDescriptor).channel.use { ch ->
+            ch.map(FileChannel.MapMode.READ_ONLY, fd.startOffset, fd.declaredLength)
+        }
+    }

@@ -40,8 +40,8 @@ data class Fiche(val id: String, val dateMs: Long, val diagnostic: Diagnostic) {
     }
 }
 
-/** Un diagnostic devient une fiche s'il est affiche : photo utilisable et modele qui ne s'abstient pas. */
-val Diagnostic.estEnregistrable: Boolean get() = alerteQualite == null && accepte
+/** Un diagnostic devient une fiche s'il est affiche : photo utilisable, qui montre du ble, et modele qui ne s'abstient pas. */
+val Diagnostic.estEnregistrable: Boolean get() = alerte == null && accepte
 
 /** Nombre d'analyses depuis lundi 0 h (heure du telephone). */
 fun analysesDeLaSemaine(dates: List<Long>, maintenant: Long, zone: ZoneId = ZoneId.systemDefault()): Int {

@@ -10,7 +10,7 @@ Application Android native du projet PFA 07 (EMSI). Elle reconnaît 5 classes à
 |---|---|
 | Accueil | Écran qui défile sur un fond fixe. Première vue : nombre d'analyses de la semaine (depuis lundi), feuille animée, « Découvrir ». Puis la pastille « Modèle prêt · hors ligne », affichée seulement quand le modèle est chargé, les boutons « Diagnostiquer », « Galerie » et « Mes fiches », et une présentation de l'application. Après une première analyse, l'accueil s'ouvre directement sur les boutons. |
 | Appareil photo | Aperçu CameraX, cadre vert de 72 % de la largeur, pastille « Lumière correcte », « Trop sombre » ou « Trop clair », niveau à bulle, galerie, déclencheur et flash. Avant la première demande d'accès à la caméra, un écran explique pourquoi elle est nécessaire. |
-| Résultat | Photo, durée mesurée du modèle, classe et nom latin, « Score du modèle » (barre verte au-dessus de 70 %, orange en dessous), avertissement, fiche de la maladie avec sa source, 2 autres possibilités, « Détails techniques » et partage. Si le score est inférieur à **t = 0,3617**, l'écran affiche « Diagnostic incertain », **sans maladie, ni fiche, ni partage**. |
+| Résultat | Photo, durée mesurée du modèle, classe et nom latin, « Score du modèle » (barre verte au-dessus de 70 %, orange en dessous), avertissement, fiche de la maladie avec sa source, 2 autres possibilités, « Détails techniques » et partage. Si le score est inférieur à **t = 0,3617**, l'écran affiche « Diagnostic incertain », **sans maladie, ni fiche, ni partage**. Une photo sans blé (voiture, rue, autre plante) donne « Aucune feuille de blé reconnue ». |
 | Mes fiches | Les 100 derniers diagnostics, le plus récent en premier. Un appui rouvre le résultat ; la suppression demande une confirmation. Les analyses incertaines et les photos rejetées ne sont ni enregistrées ni comptées. |
 
 L'interface suit la maquette `../docs/maquette_finale.html`, en thème clair et sombre.
@@ -54,7 +54,7 @@ C'est vérifié de deux façons :
 | Décodage, EXIF et redimensionnement d'une image de validation | 35 ms |
 | Chaîne complète (PNG → logits) | 60 ms |
 
-Mesures faites avec la version 1.1 en compilation de débogage ; l'affichage n'est pas compté. La refonte 1.2 ne touche pas au dossier `ml/`, et ses 200 sorties du test de parité sont identiques octet par octet. La version 1.3 (accueil) n'y touche pas non plus.
+Mesures faites avec la version 1.1 en compilation de débogage ; l'affichage n'est pas compté. La refonte 1.2 ne touche pas au dossier `ml/`, et ses 200 sorties du test de parité sont identiques octet par octet. La version 1.3 (accueil) n'y touche pas non plus. La version 1.4 ajoute un filtre d'entrée (D27) : le diagnostic est inchangé, vérifié par les 200 mêmes sorties sur le A35. Le filtre refuse 98,3 % de photos sans rapport et accepte 94,5 % de photos de blé d'une autre origine, mais seulement 86 % des gros plans de feuilles malades (`../out/filtre_d27/resultat.md`).
 
 ## Compiler et installer
 
