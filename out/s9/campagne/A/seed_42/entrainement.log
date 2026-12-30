@@ -1,0 +1,74 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798642489.395746   26932 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798642491.590362   26932 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+MobileNetV3Large | train 679 val 161 test 159 | seed 42
+W0000 00:00:1798642500.050544   26932 gpu_bfc_allocator.cc:47] Overriding orig_value setting because the TF_FORCE_GPU_ALLOW_GROWTH environment variable is set. Original config value was false.
+poids de classe : {'brown_rust': 1.5609, 'healthy': 1.6361, 'powdery_mildew': 1.2459, 'septoria': 0.573, 'yellow_rust': 0.8331}
+/usr/local/lib/python3.11/site-packages/keras/src/trainers/epoch_iterator.py:74: UserWarning: `shuffle=True` was passed, but will be ignored since the data `x` was provided as a tf.data.Dataset. The Dataset is expected to already be shuffled (via `.shuffle(buffer_size)`).
+  self.data_adapter = data_adapters.get_data_adapter(
+Epoch 1/30
+22/22 - 18s - 834ms/step - acc: 0.2459 - loss: 1.8890 - val_acc: 0.3416 - val_loss: 1.4300 - val_macro_f1: 0.3394
+Epoch 2/30
+22/22 - 2s - 77ms/step - acc: 0.4389 - loss: 1.3424 - val_acc: 0.4224 - val_loss: 1.3434 - val_macro_f1: 0.4277
+Epoch 3/30
+22/22 - 1s - 49ms/step - acc: 0.5331 - loss: 1.0982 - val_acc: 0.4410 - val_loss: 1.3779 - val_macro_f1: 0.4326
+Epoch 4/30
+22/22 - 2s - 73ms/step - acc: 0.6274 - loss: 0.9019 - val_acc: 0.5217 - val_loss: 1.3220 - val_macro_f1: 0.5048
+Epoch 5/30
+22/22 - 2s - 83ms/step - acc: 0.6834 - loss: 0.8250 - val_acc: 0.5342 - val_loss: 1.2793 - val_macro_f1: 0.5334
+Epoch 6/30
+22/22 - 1s - 44ms/step - acc: 0.7364 - loss: 0.6948 - val_acc: 0.5280 - val_loss: 1.3376 - val_macro_f1: 0.5343
+Epoch 7/30
+22/22 - 2s - 76ms/step - acc: 0.7349 - loss: 0.6702 - val_acc: 0.5839 - val_loss: 1.2103 - val_macro_f1: 0.5748
+Epoch 8/30
+22/22 - 1s - 49ms/step - acc: 0.7599 - loss: 0.6286 - val_acc: 0.5590 - val_loss: 1.2559 - val_macro_f1: 0.5378
+Epoch 9/30
+22/22 - 1s - 43ms/step - acc: 0.7879 - loss: 0.5940 - val_acc: 0.5776 - val_loss: 1.2551 - val_macro_f1: 0.5825
+Epoch 10/30
+22/22 - 1s - 45ms/step - acc: 0.7997 - loss: 0.5535 - val_acc: 0.5839 - val_loss: 1.2637 - val_macro_f1: 0.5630
+Epoch 11/30
+22/22 - 1s - 43ms/step - acc: 0.8115 - loss: 0.5104 - val_acc: 0.5901 - val_loss: 1.2483 - val_macro_f1: 0.5710
+Epoch 12/30
+22/22 - 1s - 53ms/step - acc: 0.8424 - loss: 0.4623 - val_acc: 0.6149 - val_loss: 1.2237 - val_macro_f1: 0.6065
+Epoch 13/30
+22/22 - 1s - 58ms/step - acc: 0.8380 - loss: 0.4433 - val_acc: 0.5963 - val_loss: 1.2173 - val_macro_f1: 0.5935
+/usr/local/lib/python3.11/site-packages/keras/src/trainers/epoch_iterator.py:74: UserWarning: `shuffle=True` was passed, but will be ignored since the data `x` was provided as a tf.data.Dataset. The Dataset is expected to already be shuffled (via `.shuffle(buffer_size)`).
+  self.data_adapter = data_adapters.get_data_adapter(
+Epoch 1/20
+22/22 - 20s - 897ms/step - acc: 0.7820 - loss: 0.5975 - val_acc: 0.5963 - val_loss: 1.2148 - val_macro_f1: 0.5925
+Epoch 2/20
+22/22 - 4s - 175ms/step - acc: 0.8027 - loss: 0.4949 - val_acc: 0.6211 - val_loss: 1.1839 - val_macro_f1: 0.6139
+Epoch 3/20
+22/22 - 4s - 165ms/step - acc: 0.8174 - loss: 0.4646 - val_acc: 0.6522 - val_loss: 1.1654 - val_macro_f1: 0.6485
+Epoch 4/20
+22/22 - 4s - 162ms/step - acc: 0.8277 - loss: 0.4246 - val_acc: 0.6398 - val_loss: 1.1645 - val_macro_f1: 0.6376
+Epoch 5/20
+22/22 - 3s - 118ms/step - acc: 0.8336 - loss: 0.4037 - val_acc: 0.6646 - val_loss: 1.1858 - val_macro_f1: 0.6597
+Epoch 6/20
+22/22 - 3s - 114ms/step - acc: 0.8571 - loss: 0.3723 - val_acc: 0.6646 - val_loss: 1.1784 - val_macro_f1: 0.6651
+Epoch 7/20
+22/22 - 4s - 187ms/step - acc: 0.8513 - loss: 0.3785 - val_acc: 0.6584 - val_loss: 1.1612 - val_macro_f1: 0.6628
+Epoch 8/20
+22/22 - 4s - 167ms/step - acc: 0.8733 - loss: 0.3319 - val_acc: 0.6708 - val_loss: 1.1369 - val_macro_f1: 0.6693
+Epoch 9/20
+22/22 - 2s - 111ms/step - acc: 0.8851 - loss: 0.2757 - val_acc: 0.6894 - val_loss: 1.1383 - val_macro_f1: 0.6855
+Epoch 10/20
+22/22 - 3s - 156ms/step - acc: 0.8910 - loss: 0.2655 - val_acc: 0.6646 - val_loss: 1.1242 - val_macro_f1: 0.6655
+Epoch 11/20
+22/22 - 4s - 159ms/step - acc: 0.8778 - loss: 0.2961 - val_acc: 0.6832 - val_loss: 1.0984 - val_macro_f1: 0.6798
+Epoch 12/20
+22/22 - 4s - 167ms/step - acc: 0.9278 - loss: 0.2327 - val_acc: 0.6708 - val_loss: 1.0903 - val_macro_f1: 0.6720
+Epoch 13/20
+22/22 - 2s - 110ms/step - acc: 0.9205 - loss: 0.2072 - val_acc: 0.6770 - val_loss: 1.1162 - val_macro_f1: 0.6765
+Epoch 14/20
+22/22 - 2s - 109ms/step - acc: 0.9219 - loss: 0.2071 - val_acc: 0.6832 - val_loss: 1.1283 - val_macro_f1: 0.6890
+Epoch 15/20
+22/22 - 3s - 117ms/step - acc: 0.9381 - loss: 0.1756 - val_acc: 0.6894 - val_loss: 1.1468 - val_macro_f1: 0.6936
+Epoch 16/20
+22/22 - 2s - 113ms/step - acc: 0.9175 - loss: 0.1873 - val_acc: 0.6708 - val_loss: 1.1348 - val_macro_f1: 0.6627
+Epoch 17/20
+22/22 - 3s - 114ms/step - acc: 0.9367 - loss: 0.1533 - val_acc: 0.6832 - val_loss: 1.1757 - val_macro_f1: 0.6821
+Epoch 18/20
+22/22 - 3s - 116ms/step - acc: 0.9440 - loss: 0.1550 - val_acc: 0.6894 - val_loss: 1.1634 - val_macro_f1: 0.6908
+RESUME {"gel": {"epoque": 7, "val_macro_f1": 0.5748, "duree_s": 33.7}, "degel": {"epoque": 12, "val_macro_f1": 0.672, "duree_s": 71.7}}

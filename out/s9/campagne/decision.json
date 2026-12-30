@@ -1,0 +1,227 @@
+{
+  "seuil": {
+    "reference": {
+      "graines": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "macro_f1_par_graine": {
+        "42": 0.6547,
+        "43": 0.594,
+        "44": 0.6286,
+        "45": 0.6421,
+        "46": 0.6389
+      },
+      "macro_f1_moyen": 0.6316587090715984,
+      "macro_f1_ecart_type": 0.023019884337449958,
+      "rappel_moyen": {
+        "brown_rust": 0.7142857142857142,
+        "healthy": 0.8699999999999999,
+        "powdery_mildew": 0.523076923076923,
+        "septoria": 0.825,
+        "yellow_rust": 0.23684210526315788
+      }
+    },
+    "regle": "moyenne + max(ecart-type, 0.01), arrondi a 3 decimales",
+    "seuil_macro_f1": 0.655,
+    "baisse_rappel_max": 0.05
+  },
+  "reference": {
+    "graines": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "macro_f1_par_graine": {
+      "42": 0.6547,
+      "43": 0.594,
+      "44": 0.6286,
+      "45": 0.6421,
+      "46": 0.6389
+    },
+    "macro_f1_moyen": 0.6316587090715984,
+    "macro_f1_ecart_type": 0.023019884337449958,
+    "rappel_moyen": {
+      "brown_rust": 0.7142857142857142,
+      "healthy": 0.8699999999999999,
+      "powdery_mildew": 0.523076923076923,
+      "septoria": 0.825,
+      "yellow_rust": 0.23684210526315788
+    }
+  },
+  "variantes": [
+    {
+      "variante": "A",
+      "graines": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "macro_f1_par_graine": {
+        "42": 0.672,
+        "43": 0.5394,
+        "44": 0.6119,
+        "45": 0.6303,
+        "46": 0.6484
+      },
+      "macro_f1_moyen": 0.6203778862314981,
+      "macro_f1_ecart_type": 0.05045333153618407,
+      "rappel_moyen": {
+        "brown_rust": 0.7523809523809524,
+        "healthy": 0.93,
+        "powdery_mildew": 0.5461538461538461,
+        "septoria": 0.7821428571428571,
+        "yellow_rust": 0.22105263157894733
+      },
+      "baisses_rappel": {
+        "brown_rust": -0.03809523809523818,
+        "healthy": -0.060000000000000164,
+        "powdery_mildew": -0.023076923076923106,
+        "septoria": 0.042857142857142816,
+        "yellow_rust": 0.015789473684210548
+      },
+      "critere_macro_f1": false,
+      "critere_rappels": true,
+      "graines_completes": true,
+      "adoptee": false,
+      "modifications": 1
+    },
+    {
+      "variante": "B",
+      "graines": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "macro_f1_par_graine": {
+        "42": 0.637,
+        "43": 0.5738,
+        "44": 0.6011,
+        "45": 0.6275,
+        "46": 0.6179
+      },
+      "macro_f1_moyen": 0.6114397106364758,
+      "macro_f1_ecart_type": 0.024852296944307524,
+      "rappel_moyen": {
+        "brown_rust": 0.761904761904762,
+        "healthy": 0.8299999999999998,
+        "powdery_mildew": 0.5230769230769231,
+        "septoria": 0.85,
+        "yellow_rust": 0.2
+      },
+      "baisses_rappel": {
+        "brown_rust": -0.04761904761904778,
+        "healthy": 0.040000000000000036,
+        "powdery_mildew": -1.1102230246251565e-16,
+        "septoria": -0.025000000000000022,
+        "yellow_rust": 0.03684210526315787
+      },
+      "critere_macro_f1": false,
+      "critere_rappels": true,
+      "graines_completes": true,
+      "adoptee": false,
+      "modifications": 1
+    }
+  ],
+  "adoptees": [],
+  "modele_retenu": "référence E1 dégelé",
+  "controle_C": [
+    {
+      "lecture": "C budget égal (époques 1 à 50)",
+      "graines": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "macro_f1_par_graine": {
+        "42": 0.0764,
+        "43": 0.1032,
+        "44": 0.1032,
+        "45": 0.1032,
+        "46": 0.1032
+      },
+      "macro_f1_moyen": 0.09785702707083806,
+      "macro_f1_ecart_type": 0.012004955651611778,
+      "rappel_moyen": {
+        "brown_rust": 0.0,
+        "healthy": 0.0,
+        "powdery_mildew": 0.0,
+        "septoria": 0.8,
+        "yellow_rust": 0.2
+      }
+    },
+    {
+      "lecture": "C convergence (≤ 150 époques)",
+      "graines": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "macro_f1_par_graine": {
+        "42": 0.0764,
+        "43": 0.1032,
+        "44": 0.1032,
+        "45": 0.1032,
+        "46": 0.1032
+      },
+      "macro_f1_moyen": 0.09785702707083806,
+      "macro_f1_ecart_type": 0.012004955651611778,
+      "rappel_moyen": {
+        "brown_rust": 0.0,
+        "healthy": 0.0,
+        "powdery_mildew": 0.0,
+        "septoria": 0.8,
+        "yellow_rust": 0.2
+      }
+    }
+  ],
+  "bootstrap": {
+    "unite": "groupe jour x appareil dans chaque classe",
+    "tirages": 2000,
+    "graine": 20261206,
+    "ic95_ecart_macro_f1_vs_reference": {
+      "A": [
+        -0.0353,
+        0.013
+      ],
+      "B": [
+        -0.0549,
+        0.0176
+      ],
+      "C budget égal (époques 1 à 50)": [
+        -0.751,
+        -0.4091
+      ],
+      "C convergence (≤ 150 époques)": [
+        -0.751,
+        -0.4091
+      ]
+    },
+    "groupes_par_classe": {
+      "brown_rust": 3,
+      "healthy": 2,
+      "powdery_mildew": 3,
+      "septoria": 7,
+      "yellow_rust": 3
+    },
+    "classes_a_moins_de_5_groupes": [
+      "brown_rust",
+      "healthy",
+      "powdery_mildew",
+      "yellow_rust"
+    ]
+  }
+}

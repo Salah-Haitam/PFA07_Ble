@@ -1,0 +1,12 @@
+{
+  "gel": {
+    "epoque": 6,
+    "val_macro_f1": 0.4881,
+    "duree_s": 24.8
+  },
+  "degel": {
+    "epoque": 6,
+    "val_macro_f1": 0.6011,
+    "duree_s": 40.6
+  }
+}

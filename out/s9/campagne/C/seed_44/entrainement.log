@@ -1,0 +1,65 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798643788.219193   98633 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798643789.814053   98633 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+MobileNetV3Large | train 679 val 161 test 159 | seed 44
+W0000 00:00:1798643796.503975   98633 gpu_bfc_allocator.cc:47] Overriding orig_value setting because the TF_FORCE_GPU_ALLOW_GROWTH environment variable is set. Original config value was false.
+/usr/local/lib/python3.11/site-packages/keras/src/trainers/epoch_iterator.py:74: UserWarning: `shuffle=True` was passed, but will be ignored since the data `x` was provided as a tf.data.Dataset. The Dataset is expected to already be shuffled (via `.shuffle(buffer_size)`).
+  self.data_adapter = data_adapters.get_data_adapter(
+Epoch 1/150
+22/22 - 33s - 2s/step - acc: 0.4021 - loss: 1.5606 - val_acc: 0.3478 - val_loss: 1.5771 - val_macro_f1: 0.1032
+Epoch 2/150
+22/22 - 7s - 329ms/step - acc: 0.5081 - loss: 1.2594 - val_acc: 0.3478 - val_loss: 1.5696 - val_macro_f1: 0.1032
+Epoch 3/150
+22/22 - 6s - 275ms/step - acc: 0.5184 - loss: 1.1504 - val_acc: 0.3478 - val_loss: 1.5639 - val_macro_f1: 0.1032
+Epoch 4/150
+22/22 - 6s - 266ms/step - acc: 0.5979 - loss: 1.0512 - val_acc: 0.3478 - val_loss: 1.5598 - val_macro_f1: 0.1032
+Epoch 5/150
+22/22 - 6s - 286ms/step - acc: 0.6112 - loss: 0.9571 - val_acc: 0.3478 - val_loss: 1.5558 - val_macro_f1: 0.1032
+Epoch 6/150
+22/22 - 6s - 279ms/step - acc: 0.6524 - loss: 0.9011 - val_acc: 0.3478 - val_loss: 1.5522 - val_macro_f1: 0.1032
+Epoch 7/150
+22/22 - 6s - 282ms/step - acc: 0.6701 - loss: 0.8738 - val_acc: 0.3478 - val_loss: 1.5456 - val_macro_f1: 0.1032
+Epoch 8/150
+22/22 - 6s - 277ms/step - acc: 0.7364 - loss: 0.6964 - val_acc: 0.3478 - val_loss: 1.5380 - val_macro_f1: 0.1032
+Epoch 9/150
+22/22 - 4s - 200ms/step - acc: 0.6922 - loss: 0.8165 - val_acc: 0.3478 - val_loss: 1.5431 - val_macro_f1: 0.1032
+Epoch 10/150
+22/22 - 6s - 277ms/step - acc: 0.7570 - loss: 0.6576 - val_acc: 0.3478 - val_loss: 1.5378 - val_macro_f1: 0.1032
+Epoch 11/150
+22/22 - 6s - 276ms/step - acc: 0.7879 - loss: 0.5834 - val_acc: 0.3478 - val_loss: 1.5330 - val_macro_f1: 0.1032
+Epoch 12/150
+22/22 - 4s - 199ms/step - acc: 0.8041 - loss: 0.5560 - val_acc: 0.3478 - val_loss: 1.5341 - val_macro_f1: 0.1032
+Epoch 13/150
+22/22 - 6s - 292ms/step - acc: 0.8321 - loss: 0.4537 - val_acc: 0.3478 - val_loss: 1.5313 - val_macro_f1: 0.1032
+Epoch 14/150
+22/22 - 4s - 204ms/step - acc: 0.8144 - loss: 0.5061 - val_acc: 0.3478 - val_loss: 1.5363 - val_macro_f1: 0.1032
+Epoch 15/150
+22/22 - 4s - 199ms/step - acc: 0.8483 - loss: 0.4413 - val_acc: 0.3478 - val_loss: 1.5379 - val_macro_f1: 0.1032
+Epoch 16/150
+22/22 - 4s - 195ms/step - acc: 0.8306 - loss: 0.4653 - val_acc: 0.3478 - val_loss: 1.5361 - val_macro_f1: 0.1032
+Epoch 17/150
+22/22 - 4s - 199ms/step - acc: 0.8733 - loss: 0.3625 - val_acc: 0.3478 - val_loss: 1.5376 - val_macro_f1: 0.1032
+Epoch 18/150
+22/22 - 4s - 201ms/step - acc: 0.9264 - loss: 0.2114 - val_acc: 0.3478 - val_loss: 1.5441 - val_macro_f1: 0.1032
+Epoch 19/150
+22/22 - 5s - 211ms/step - acc: 0.9087 - loss: 0.2600 - val_acc: 0.3478 - val_loss: 1.5512 - val_macro_f1: 0.1032
+Epoch 20/150
+22/22 - 4s - 187ms/step - acc: 0.9072 - loss: 0.2712 - val_acc: 0.3478 - val_loss: 1.5506 - val_macro_f1: 0.1032
+Epoch 21/150
+22/22 - 4s - 193ms/step - acc: 0.9087 - loss: 0.2646 - val_acc: 0.3478 - val_loss: 1.5537 - val_macro_f1: 0.1032
+Epoch 22/150
+22/22 - 4s - 189ms/step - acc: 0.8999 - loss: 0.2919 - val_acc: 0.3478 - val_loss: 1.5605 - val_macro_f1: 0.1032
+Epoch 23/150
+22/22 - 4s - 193ms/step - acc: 0.9470 - loss: 0.1629 - val_acc: 0.3478 - val_loss: 1.5727 - val_macro_f1: 0.1032
+Epoch 24/150
+22/22 - 4s - 198ms/step - acc: 0.9602 - loss: 0.1608 - val_acc: 0.3478 - val_loss: 1.6049 - val_macro_f1: 0.1032
+Epoch 25/150
+22/22 - 5s - 210ms/step - acc: 0.9617 - loss: 0.1230 - val_acc: 0.3478 - val_loss: 1.6217 - val_macro_f1: 0.1032
+Epoch 26/150
+22/22 - 4s - 195ms/step - acc: 0.9396 - loss: 0.1838 - val_acc: 0.3478 - val_loss: 1.6333 - val_macro_f1: 0.1032
+Epoch 27/150
+22/22 - 4s - 200ms/step - acc: 0.9352 - loss: 0.1928 - val_acc: 0.3478 - val_loss: 1.6587 - val_macro_f1: 0.1032
+Epoch 28/150
+22/22 - 4s - 197ms/step - acc: 0.9131 - loss: 0.2332 - val_acc: 0.3478 - val_loss: 1.6517 - val_macro_f1: 0.1032
+RESUME {"convergence": {"epoque": 13, "val_macro_f1": 0.1032, "duree_s": 170.1}, "budget_egal": {"epoque": 13, "val_macro_f1": 0.1032, "duree_s": 170.1}}

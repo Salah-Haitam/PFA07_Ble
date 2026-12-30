@@ -1,0 +1,12 @@
+{
+  "convergence": {
+    "epoque": 11,
+    "val_macro_f1": 0.0764,
+    "duree_s": 148.5
+  },
+  "budget_egal": {
+    "epoque": 11,
+    "val_macro_f1": 0.0764,
+    "duree_s": 148.5
+  }
+}

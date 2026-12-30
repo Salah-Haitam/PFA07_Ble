@@ -1,0 +1,165 @@
+{
+  "modele": {
+    "fichier": "modele.keras",
+    "sha256": "6fe3cf878d18751c26c8914bb7bcc0ad518f15f1db534ae357d00fb2f7e6dd76",
+    "sha256_poids": "848c66a049b456f7c266bb57100d0dabc41443237cb98e1ebf27b68a0ecbeef9",
+    "parametres": 3001157
+  },
+  "variante": "degel",
+  "config": {
+    "arch": "mobilenetv3",
+    "root": "data/long2023",
+    "splits": "out/long2023_composantes300",
+    "out": "out/s9/campagne/B/seed_42",
+    "seed": 42,
+    "img": 224,
+    "batch": 32,
+    "epochs_gel": 30,
+    "epochs_degel": 20,
+    "lr_gel": 0.001,
+    "lr_degel": 1e-05,
+    "patience": 6,
+    "ponderation": false,
+    "augmentation": true,
+    "sans_imagenet": false,
+    "epochs_c": 150,
+    "patience_c": 15,
+    "lr_c": 0.001,
+    "borne_c": 50,
+    "sans_test": true
+  },
+  "classes": [
+    "brown_rust",
+    "healthy",
+    "powdery_mildew",
+    "septoria",
+    "yellow_rust"
+  ],
+  "effectifs": {
+    "train": 679,
+    "val": 161,
+    "test": 159
+  },
+  "selection": {
+    "phase": "degel",
+    "lr": 1e-05,
+    "epoques_executees": 9,
+    "epoque_retenue": 3,
+    "val_loss_retenue": 1.3117554187774658,
+    "val_macro_f1_retenue": 0.6369757893447435,
+    "duree_s": 30.3
+  },
+  "batchnorm_backbone_figees": 46,
+  "normalisation_entree": "pixels bruts [0, 255] (pretraitement integre au modele)",
+  "environnement": {
+    "python": "3.11.9",
+    "tensorflow": "2.21.0",
+    "keras": "3.15.1",
+    "scikit_learn": "1.9.1",
+    "numpy": "2.4.6",
+    "plateforme": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.36",
+    "PYTHONHASHSEED": "42",
+    "poids_imagenet_sha256": {
+      "weights_mobilenet_v3_large_224_1.0_float_no_top_v2.h5": "88252c55061fd4434ccc4c37fd7bb71c8832e9453190e4d8326a7adf58577411"
+    }
+  },
+  "val": {
+    "macro_f1_5_classes": 0.6369757893447435,
+    "accuracy": 0.6583850931677019,
+    "matrice_confusion": [
+      [
+        17,
+        2,
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        19,
+        0,
+        1,
+        0
+      ],
+      [
+        2,
+        1,
+        13,
+        5,
+        5
+      ],
+      [
+        0,
+        0,
+        4,
+        49,
+        3
+      ],
+      [
+        7,
+        1,
+        7,
+        15,
+        8
+      ]
+    ],
+    "predictions_par_classe": [
+      26,
+      23,
+      25,
+      71,
+      16
+    ],
+    "rapport": {
+      "brown_rust": {
+        "precision": 0.6538461538461539,
+        "recall": 0.8095238095238095,
+        "f1-score": 0.723404255319149,
+        "support": 21.0
+      },
+      "healthy": {
+        "precision": 0.8260869565217391,
+        "recall": 0.95,
+        "f1-score": 0.8837209302325582,
+        "support": 20.0
+      },
+      "powdery_mildew": {
+        "precision": 0.52,
+        "recall": 0.5,
+        "f1-score": 0.5098039215686274,
+        "support": 26.0
+      },
+      "septoria": {
+        "precision": 0.6901408450704225,
+        "recall": 0.875,
+        "f1-score": 0.7716535433070866,
+        "support": 56.0
+      },
+      "yellow_rust": {
+        "precision": 0.5,
+        "recall": 0.21052631578947367,
+        "f1-score": 0.2962962962962963,
+        "support": 38.0
+      },
+      "accuracy": 0.6583850931677019,
+      "macro avg": {
+        "precision": 0.6380147910876631,
+        "recall": 0.6690100250626566,
+        "f1-score": 0.6369757893447435,
+        "support": 161.0
+      },
+      "weighted avg": {
+        "precision": 0.6299403458704825,
+        "recall": 0.6583850931677019,
+        "f1-score": 0.6247991777117621,
+        "support": 161.0
+      }
+    }
+  },
+  "test": "non calcule (--sans-test) : predit apres la decision par evaluer_modele.py",
+  "variantes": {
+    "A_ponderation": false,
+    "B_augmentation": true,
+    "C_sans_imagenet": false
+  }
+}
