@@ -1,0 +1,1 @@
+SM-A356E | Android 17 | E1 MobileNetV3 dégelé, D22, FP16, graine 42 (modèle retenu par la campagne S8)
