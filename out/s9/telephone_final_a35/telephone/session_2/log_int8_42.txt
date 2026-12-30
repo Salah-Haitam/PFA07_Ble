@@ -1,0 +1,26 @@
+INFO: STARTING!
+INFO: Log parameter values verbosely: [0]
+INFO: Min num runs: [1]
+INFO: Num threads: [4]
+INFO: Min warmup runs: [1]
+INFO: Graph: [modele_int8.tflite]
+INFO: Signature to run: []
+INFO: Input layers: [serving_default_image_0_255:0]
+INFO: Input shapes: [1,224,224,3]
+INFO: Input value files: [serving_default_image_0_255::0:entrees/entree_42.bin]
+INFO: File path to export outputs layer to: [session_2/sortie_int8_42.bin]
+INFO: #threads used for CPU inference: [4]
+INFO: Use xnnpack: [0]
+INFO: Loaded model modele_int8.tflite
+INFO: Initialized TensorFlow Lite runtime.
+INFO: The input model file size (MB): 3.51881
+INFO: Initialized session in 5.039ms.
+INFO: Running benchmark for at least 1 iterations and at least 0.5 seconds but terminate if exceeding 150 seconds.
+INFO: count=29 first=38592 curr=9933 min=9933 max=69653 avg=17333.7 std=15721 p5=9950 median=11063 p95=62394
+
+INFO: Running benchmark for at least 1 iterations and at least 1 seconds but terminate if exceeding 150 seconds.
+INFO: count=100 first=10003 curr=9991 min=9904 max=10041 avg=9963.84 std=26 p5=9928 median=9962 p95=10014
+
+INFO: Inference timings in us: Init: 5039, First inference: 38592, Warmup (avg): 17333.7, Inference (avg): 9963.84
+INFO: Note: as the benchmark tool itself affects memory footprint, the following is only APPROXIMATE to the actual memory footprint of the model at runtime. Take the information at your discretion.
+INFO: Memory footprint delta from the start of the tool (MB): init=4.86719 overall=9.15625

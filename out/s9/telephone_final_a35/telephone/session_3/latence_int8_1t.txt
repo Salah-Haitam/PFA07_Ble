@@ -1,0 +1,28 @@
+INFO: STARTING!
+INFO: Log parameter values verbosely: [0]
+INFO: Min num runs: [100]
+INFO: Num threads: [1]
+INFO: Min warmup runs: [10]
+INFO: Report the peak memory footprint: [1]
+INFO: Graph: [modele_int8.tflite]
+INFO: Signature to run: []
+INFO: #threads used for CPU inference: [1]
+INFO: Use xnnpack: [0]
+INFO: Loaded model modele_int8.tflite
+INFO: Initialized TensorFlow Lite runtime.
+INFO: The input model file size (MB): 3.51881
+INFO: Initialized session in 3.68ms.
+INFO: Running benchmark for at least 10 iterations and at least 0.5 seconds but terminate if exceeding 150 seconds.
+INFO: count=17 first=32260 curr=30538 min=30538 max=32260 avg=30802 std=384 p5=30538 median=30697 p95=32260
+
+INFO: Running benchmark for at least 100 iterations and at least 1 seconds but terminate if exceeding 150 seconds.
+INFO: count=100 first=30711 curr=25059 min=25059 max=31257 avg=28953.6 std=2186 p5=25313 median=30387 p95=30775
+
+INFO: Inference timings in us: Init: 3680, First inference: 32260, Warmup (avg): 30802, Inference (avg): 28953.6
+INFO: Note: as the benchmark tool itself affects memory footprint, the following is only APPROXIMATE to the actual memory footprint of the model at runtime. Take the information at your discretion.
+INFO: Memory footprint delta from the start of the tool (MB): init=3.17188 overall=6.33203
+INFO: Overall peak memory footprint (MB) via periodic monitoring: 14.0508
+INFO: Memory status at the end of exeution:
+INFO: - VmRSS              : 15 MB
+INFO: + RssAnnon           : 5 MB
+INFO: + RssFile + RssShmem : 10 MB
