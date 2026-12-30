@@ -36,3 +36,19 @@ Règles :
 ## 5. Limites
 
 Un seul jugement, non humain, sur des vignettes réduites. Le critère « tissu bleu » peut confondre un jean avec un autre tissu bleu. La strate est descriptive.
+
+## 6. Résultat de l'inspection (codes gelés)
+
+Les 405 vignettes (12 planches) ont été codées en une seule passe, sans modèle chargé ni prédiction. Les codes sont dans `out/getachew/strate/codes.csv` et les effectifs dans `effectifs_strate.json` et `.md`.
+
+| Classe | J (jean) | A (autre) | I (incertain) | Total |
+|---|---|---|---|---|
+| healthy | 22 | 79 | 0 | 101 |
+| septoria | 79 | 18 | 0 | 97 |
+| yellow_rust | 39 | 124 | 44 | 207 |
+| **total** | 140 | 221 | 44 | 405 |
+
+Observations, sans aucune prédiction :
+- les « autres fonds » sont surtout du sol rouge, de la végétation et, pour 12 images environ, une **feuille de papier blanc ou mauve** ; ces images restent en A, comme le prévoit le § 2 ;
+- les 44 images incertaines appartiennent toutes à la rouille jaune : un **pantalon sombre** (bleu nuit, texture non lisible sur la vignette) ou une petite surface bleue en bord d'image ;
+- **la strate est confondue avec la classe** : 81 % des septorioses sont sur un jean, contre 22 % des feuilles saines et 19 % des rouilles jaunes. Une différence de score entre J et A mélangera donc l'effet du fond et celui de la classe. Les résultats par strate seront aussi donnés **par classe** (rappel par classe dans chaque strate), et aucune conclusion causale sur le fond n'en sera tirée.
