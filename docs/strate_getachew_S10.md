@@ -49,6 +49,6 @@ Les 405 vignettes (12 planches) ont été codées en une seule passe, sans modè
 | **total** | 140 | 221 | 44 | 405 |
 
 Observations, sans aucune prédiction :
-- les « autres fonds » sont surtout du sol rouge, de la végétation et, pour 12 images environ, une **feuille de papier blanc ou mauve** ; ces images restent en A, comme le prévoit le § 2 ;
+- les « autres fonds » sont surtout du sol rouge, de la végétation et, pour 19 images (img000074 à 079, 081, 199, 200, 211, 222, 310, 330, 341, 352, 363, 374, 385, 396), une **feuille de papier blanc ou mauve** ; ces images restent en A, comme le prévoit le § 2 ;
 - les 44 images incertaines appartiennent toutes à la rouille jaune : un **pantalon sombre** (bleu nuit, texture non lisible sur la vignette) ou une petite surface bleue en bord d'image ;
 - **la strate est confondue avec la classe** : 81 % des septorioses sont sur un jean, contre 22 % des feuilles saines et 19 % des rouilles jaunes. Une différence de score entre J et A mélangera donc l'effet du fond et celui de la classe. Les résultats par strate seront aussi donnés **par classe** (rappel par classe dans chaque strate), et aucune conclusion causale sur le fond n'en sera tirée.
