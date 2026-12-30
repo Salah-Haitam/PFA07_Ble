@@ -1,0 +1,3431 @@
+{
+ "fiche_de_gel": "docs/fiche_gel_S10.md",
+ "evaluation": "stricte a 5 sorties (D05)",
+ "n_images": 405,
+ "n_images_vues": 32,
+ "effectifs_strate": {
+  "J": 140,
+  "A": 221,
+  "I": 44
+ },
+ "par_graine": {
+  "42": {
+   "modele": "out/s9/quantification/seed_42/modele_fp16.tflite",
+   "temperature": 1.8209906528782798,
+   "seuil_abstention": 0.36169640578640966,
+   "toutes": {
+    "n": 405,
+    "exactitude": 0.345679012345679,
+    "hors_classes_communes": 0.3111111111111111,
+    "healthy": {
+     "n": 101,
+     "rappel": 0.12871287128712872,
+     "precision": 0.9285714285714286,
+     "f1": 0.22608695652173913
+    },
+    "septoria": {
+     "n": 97,
+     "rappel": 0.4329896907216495,
+     "precision": 0.328125,
+     "f1": 0.37333333333333335
+    },
+    "yellow_rust": {
+     "n": 207,
+     "rappel": 0.4106280193236715,
+     "precision": 0.6204379562043796,
+     "f1": 0.4941860465116279
+    },
+    "macro_f1_classes_presentes": 0.36453544545556676,
+    "confusion": {
+     "healthy": {
+      "brown_rust": 22,
+      "healthy": 13,
+      "powdery_mildew": 5,
+      "septoria": 33,
+      "yellow_rust": 28
+     },
+     "septoria": {
+      "brown_rust": 31,
+      "healthy": 0,
+      "powdery_mildew": 0,
+      "septoria": 42,
+      "yellow_rust": 24
+     },
+     "yellow_rust": {
+      "brown_rust": 63,
+      "healthy": 1,
+      "powdery_mildew": 5,
+      "septoria": 53,
+      "yellow_rust": 85
+     }
+    },
+    "abstention": {
+     "acceptees": 345,
+     "couverture": 0.8518518518518519,
+     "risque": 0.6376811594202898
+    }
+   },
+   "sans_images_vues": {
+    "n": 373,
+    "exactitude": 0.3485254691689008,
+    "hors_classes_communes": 0.3190348525469169,
+    "healthy": {
+     "n": 90,
+     "rappel": 0.14444444444444443,
+     "precision": 0.9285714285714286,
+     "f1": 0.25
+    },
+    "septoria": {
+     "n": 87,
+     "rappel": 0.42528735632183906,
+     "precision": 0.32456140350877194,
+     "f1": 0.3681592039800995
+    },
+    "yellow_rust": {
+     "n": 196,
+     "rappel": 0.40816326530612246,
+     "precision": 0.6349206349206349,
+     "f1": 0.4968944099378882
+    },
+    "macro_f1_classes_presentes": 0.37168453797266254,
+    "confusion": {
+     "healthy": {
+      "brown_rust": 20,
+      "healthy": 13,
+      "powdery_mildew": 5,
+      "septoria": 27,
+      "yellow_rust": 25
+     },
+     "septoria": {
+      "brown_rust": 29,
+      "healthy": 0,
+      "powdery_mildew": 0,
+      "septoria": 37,
+      "yellow_rust": 21
+     },
+     "yellow_rust": {
+      "brown_rust": 60,
+      "healthy": 1,
+      "powdery_mildew": 5,
+      "septoria": 50,
+      "yellow_rust": 80
+     }
+    },
+    "abstention": {
+     "acceptees": 318,
+     "couverture": 0.8525469168900804,
+     "risque": 0.6320754716981132
+    }
+   },
+   "strate_J": {
+    "n": 140,
+    "exactitude": 0.42142857142857143,
+    "hors_classes_communes": 0.3,
+    "healthy": {
+     "n": 22,
+     "rappel": 0.0,
+     "precision": null,
+     "f1": 0.0
+    },
+    "septoria": {
+     "n": 79,
+     "rappel": 0.43037974683544306,
+     "precision": 0.85,
+     "f1": 0.5714285714285714
+    },
+    "yellow_rust": {
+     "n": 39,
+     "rappel": 0.6410256410256411,
+     "precision": 0.43103448275862066,
+     "f1": 0.5154639175257731
+    },
+    "macro_f1_classes_presentes": 0.36229749631811486,
+    "confusion": {
+     "healthy": {
+      "brown_rust": 11,
+      "healthy": 0,
+      "powdery_mildew": 0,
+      "septoria": 0,
+      "yellow_rust": 11
+     },
+     "septoria": {
+      "brown_rust": 23,
+      "healthy": 0,
+      "powdery_mildew": 0,
+      "septoria": 34,
+      "yellow_rust": 22
+     },
+     "yellow_rust": {
+      "brown_rust": 8,
+      "healthy": 0,
+      "powdery_mildew": 0,
+      "septoria": 6,
+      "yellow_rust": 25
+     }
+    },
+    "abstention": {
+     "acceptees": 132,
+     "couverture": 0.9428571428571428,
+     "risque": 0.5681818181818182
+    }
+   },
+   "strate_A": {
+    "n": 221,
+    "exactitude": 0.27149321266968324,
+    "hors_classes_communes": 0.33031674208144796,
+    "healthy": {
+     "n": 79,
+     "rappel": 0.16455696202531644,
+     "precision": 0.9285714285714286,
+     "f1": 0.27956989247311825
+    },
+    "septoria": {
+     "n": 18,
+     "rappel": 0.4444444444444444,
+     "precision": 0.10526315789473684,
+     "f1": 0.1702127659574468
+    },
+    "yellow_rust": {
+     "n": 124,
+     "rappel": 0.31451612903225806,
+     "precision": 0.6724137931034483,
+     "f1": 0.42857142857142855
+    },
+    "macro_f1_classes_presentes": 0.29278469566733123,
+    "confusion": {
+     "healthy": {
+      "brown_rust": 11,
+      "healthy": 13,
+      "powdery_mildew": 5,
+      "septoria": 33,
+      "yellow_rust": 17
+     },
+     "septoria": {
+      "brown_rust": 8,
+      "healthy": 0,
+      "powdery_mildew": 0,
+      "septoria": 8,
+      "yellow_rust": 2
+     },
+     "yellow_rust": {
+      "brown_rust": 44,
+      "healthy": 1,
+      "powdery_mildew": 5,
+      "septoria": 35,
+      "yellow_rust": 39
+     }
+    },
+    "abstention": {
+     "acceptees": 171,
+     "couverture": 0.7737556561085973,
+     "risque": 0.7251461988304093
+    }
+   },
+   "strate_I": {
+    "n": 44,
+    "exactitude": 0.4772727272727273,
+    "hors_classes_communes": 0.25,
+    "healthy": {
+     "n": 0,
+     "rappel": null,
+     "precision": null,
+     "f1": null
+    },
+    "septoria": {
+     "n": 0,
+     "rappel": null,
+     "precision": 0.0,
+     "f1": 0.0
+    },
+    "yellow_rust": {
+     "n": 44,
+     "rappel": 0.4772727272727273,
+     "precision": 1.0,
+     "f1": 0.6461538461538462
+    },
+    "macro_f1_classes_presentes": 0.6461538461538462,
+    "confusion": {
+     "yellow_rust": {
+      "brown_rust": 11,
+      "healthy": 0,
+      "powdery_mildew": 0,
+      "septoria": 12,
+      "yellow_rust": 21
+     }
+    },
+    "abstention": {
+     "acceptees": 42,
+     "couverture": 0.9545454545454546,
+     "risque": 0.5
+    }
+   },
+   "strate_J_sans_images_vues": {
+    "n": 128,
+    "exactitude": 0.4296875,
+    "hors_classes_communes": 0.3046875,
+    "healthy": {
+     "n": 19,
+     "rappel": 0.0,
+     "precision": null,
+     "f1": 0.0
+    },
+    "septoria": {
+     "n": 72,
+     "rappel": 0.4305555555555556,
+     "precision": 0.8378378378378378,
+     "f1": 0.5688073394495413
+    },
+    "yellow_rust": {
+     "n": 37,
+     "rappel": 0.6486486486486487,
+     "precision": 0.46153846153846156,
+     "f1": 0.5393258426966292
+    },
+    "macro_f1_classes_presentes": 0.3693777273820569,
+    "confusion": {
+     "healthy": {
+      "brown_rust": 10,
+      "healthy": 0,
+      "powdery_mildew": 0,
+      "septoria": 0,
+      "yellow_rust": 9
+     },
+     "septoria": {
+      "brown_rust": 22,
+      "healthy": 0,
+      "powdery_mildew": 0,
+      "septoria": 31,
+      "yellow_rust": 19
+     },
+     "yellow_rust": {
+      "brown_rust": 7,
+      "healthy": 0,
+      "powdery_mildew": 0,
+      "septoria": 6,
+      "yellow_rust": 24
+     }
+    },
+    "abstention": {
+     "acceptees": 120,
+     "couverture": 0.9375,
+     "risque": 0.5583333333333333
+    }
+   },
+   "strate_A_sans_images_vues": {
+    "n": 202,
+    "exactitude": 0.26732673267326734,
+    "hors_classes_communes": 0.3415841584158416,
+    "healthy": {
+     "n": 71,
+     "rappel": 0.18309859154929578,
+     "precision": 0.9285714285714286,
+     "f1": 0.3058823529411765
+    },
+    "septoria": {
+     "n": 15,
+     "rappel": 0.4,
+     "precision": 0.09090909090909091,
+     "f1": 0.14814814814814814
+    },
+    "yellow_rust": {
+     "n": 116,
+     "rappel": 0.3017241379310345,
+     "precision": 0.660377358490566,
+     "f1": 0.41420118343195267
+    },
+    "macro_f1_classes_presentes": 0.28941056150709243,
+    "confusion": {
+     "healthy": {
+      "brown_rust": 10,
+      "healthy": 13,
+      "powdery_mildew": 5,
+      "septoria": 27,
+      "yellow_rust": 16
+     },
+     "septoria": {
+      "brown_rust": 7,
+      "healthy": 0,
+      "powdery_mildew": 0,
+      "septoria": 6,
+      "yellow_rust": 2
+     },
+     "yellow_rust": {
+      "brown_rust": 42,
+      "healthy": 1,
+      "powdery_mildew": 5,
+      "septoria": 33,
+      "yellow_rust": 35
+     }
+    },
+    "abstention": {
+     "acceptees": 157,
+     "couverture": 0.7772277227722773,
+     "risque": 0.7261146496815286
+    }
+   },
+   "strate_I_sans_images_vues": {
+    "n": 43,
+    "exactitude": 0.4883720930232558,
+    "hors_classes_communes": 0.2558139534883721,
+    "healthy": {
+     "n": 0,
+     "rappel": null,
+     "precision": null,
+     "f1": null
+    },
+    "septoria": {
+     "n": 0,
+     "rappel": null,
+     "precision": 0.0,
+     "f1": 0.0
+    },
+    "yellow_rust": {
+     "n": 43,
+     "rappel": 0.4883720930232558,
+     "precision": 1.0,
+     "f1": 0.65625
+    },
+    "macro_f1_classes_presentes": 0.65625,
+    "confusion": {
+     "yellow_rust": {
+      "brown_rust": 11,
+      "healthy": 0,
+      "powdery_mildew": 0,
+      "septoria": 11,
+      "yellow_rust": 21
+     }
+    },
+    "abstention": {
+     "acceptees": 41,
+     "couverture": 0.9534883720930233,
+     "risque": 0.4878048780487805
+    }
+   }
+  },
+  "43": {
+   "modele": "out/s9/quantification/seed_43/modele_fp16.tflite",
+   "temperature": 1.4646261384905068,
+   "seuil_abstention": 0.3463687599805136,
+   "toutes": {
+    "n": 405,
+    "exactitude": 0.23703703703703705,
+    "hors_classes_communes": 0.508641975308642,
+    "healthy": {
+     "n": 101,
+     "rappel": 0.1485148514851485,
+     "precision": 0.9375,
+     "f1": 0.2564102564102564
+    },
+    "septoria": {
+     "n": 97,
+     "rappel": 0.4948453608247423,
+     "precision": 0.35036496350364965,
+     "f1": 0.41025641025641024
+    },
+    "yellow_rust": {
+     "n": 207,
+     "rappel": 0.15942028985507245,
+     "precision": 0.717391304347826,
+     "f1": 0.2608695652173913
+    },
+    "macro_f1_classes_presentes": 0.30917874396135264,
+    "confusion": {
+     "healthy": {
+      "brown_rust": 33,
+      "healthy": 15,
+      "powdery_mildew": 13,
+      "septoria": 32,
+      "yellow_rust": 8
+     },
+     "septoria": {
+      "brown_rust": 43,
+      "healthy": 0,
+      "powdery_mildew": 1,
+      "septoria": 48,
+      "yellow_rust": 5
+     },
+     "yellow_rust": {
+      "brown_rust": 107,
+      "healthy": 1,
+      "powdery_mildew": 9,
+      "septoria": 57,
+      "yellow_rust": 33
+     }
+    },
+    "abstention": {
+     "acceptees": 351,
+     "couverture": 0.8666666666666667,
+     "risque": 0.7635327635327636
+    }
+   },
+   "sans_images_vues": {
+    "n": 373,
+    "exactitude": 0.22788203753351208,
+    "hors_classes_communes": 0.5201072386058981,
+    "healthy": {
+     "n": 90,
+     "rappel": 0.16666666666666666,
+     "precision": 0.9375,
+     "f1": 0.2830188679245283
+    },
+    "septoria": {
+     "n": 87,
+     "rappel": 0.4827586206896552,
+     "precision": 0.34146341463414637,
+     "f1": 0.4
+    },
+    "yellow_rust": {
+     "n": 196,
+     "rappel": 0.14285714285714285,
+     "precision": 0.7,
+     "f1": 0.23728813559322035
+    },
+    "macro_f1_classes_presentes": 0.30676900117258293,
+    "confusion": {
+     "healthy": {
+      "brown_rust": 30,
+      "healthy": 15,
+      "powdery_mildew": 11,
+      "septoria": 27,
+      "yellow_rust": 7
+     },
+     "septoria": {
+      "brown_rust": 39,
+      "healthy": 0,
+      "powdery_mildew": 1,
+      "septoria": 42,
+      "yellow_rust": 5
+     },
+     "yellow_rust": {
+      "brown_rust": 104,
+      "healthy": 1,
+      "powdery_mildew": 9,
+      "septoria": 54,
+      "yellow_rust": 28
+     }
+    },
+    "abstention": {
+     "acceptees": 325,
+     "couverture": 0.871313672922252,
+     "risque": 0.7753846153846153
+    }
+   },
+   "strate_J": {
+    "n": 140,
+    "exactitude": 0.3357142857142857,
+    "hors_classes_communes": 0.5071428571428571,
+    "healthy": {
+     "n": 22,
+     "rappel": 0.0,
+     "precision": null,
+     "f1": 0.0
+    },
+    "septoria": {
+     "n": 79,
+     "rappel": 0.5316455696202531,
+     "precision": 0.7241379310344828,
+     "f1": 0.6131386861313869
+    },
+    "yellow_rust": {
+     "n": 39,
+     "rappel": 0.1282051282051282,
+     "precision": 0.45454545454545453,
+     "f1": 0.2
+    },
+    "macro_f1_classes_presentes": 0.2710462287104623,
+    "confusion": {
+     "healthy": {
+      "brown_rust": 16,
+      "healthy": 0,
+      "powdery_mildew": 3,
+      "septoria": 2,
+      "yellow_rust": 1
+     },
+     "septoria": {
+      "brown_rust": 31,
+      "healthy": 0,
+      "powdery_mildew": 1,
+      "septoria": 42,
+      "yellow_rust": 5
+     },
+     "yellow_rust": {
+      "brown_rust": 20,
+      "healthy": 0,
+      "powdery_mildew": 0,
+      "septoria": 14,
+      "yellow_rust": 5
+     }
+    },
+    "abstention": {
+     "acceptees": 134,
+     "couverture": 0.9571428571428572,
+     "risque": 0.6567164179104478
+    }
+   },
+   "strate_A": {
+    "n": 221,
+    "exactitude": 0.167420814479638,
+    "hors_classes_communes": 0.5158371040723982,
+    "healthy": {
+     "n": 79,
+     "rappel": 0.189873417721519,
+     "precision": 0.9375,
+     "f1": 0.3157894736842105
+    },
+    "septoria": {
+     "n": 18,
+     "rappel": 0.3333333333333333,
+     "precision": 0.08823529411764706,
+     "f1": 0.13953488372093023
+    },
+    "yellow_rust": {
+     "n": 124,
+     "rappel": 0.12903225806451613,
+     "precision": 0.6956521739130435,
+     "f1": 0.21768707482993196
+    },
+    "macro_f1_classes_presentes": 0.2243371440783576,
+    "confusion": {
+     "healthy": {
+      "brown_rust": 17,
+      "healthy": 15,
+      "powdery_mildew": 10,
+      "septoria": 30,
+      "yellow_rust": 7
+     },
+     "septoria": {
+      "brown_rust": 12,
+      "healthy": 0,
+      "powdery_mildew": 0,
+      "septoria": 6,
+      "yellow_rust": 0
+     },
+     "yellow_rust": {
+      "brown_rust": 67,
+      "healthy": 1,
+      "powdery_mildew": 8,
+      "septoria": 32,
+      "yellow_rust": 16
+     }
+    },
+    "abstention": {
+     "acceptees": 179,
+     "couverture": 0.8099547511312217,
+     "risque": 0.8491620111731844
+    }
+   },
+   "strate_I": {
+    "n": 44,
+    "exactitude": 0.2727272727272727,
+    "hors_classes_communes": 0.4772727272727273,
+    "healthy": {
+     "n": 0,
+     "rappel": null,
+     "precision": null,
+     "f1": null
+    },
+    "septoria": {
+     "n": 0,
+     "rappel": null,
+     "precision": 0.0,
+     "f1": 0.0
+    },
+    "yellow_rust": {
+     "n": 44,
+     "rappel": 0.2727272727272727,
+     "precision": 1.0,
+     "f1": 0.42857142857142855
+    },
+    "macro_f1_classes_presentes": 0.42857142857142855,
+    "confusion": {
+     "yellow_rust": {
+      "brown_rust": 20,
+      "healthy": 0,
+      "powdery_mildew": 1,
+      "septoria": 11,
+      "yellow_rust": 12
+     }
+    },
+    "abstention": {
+     "acceptees": 38,
+     "couverture": 0.8636363636363636,
+     "risque": 0.7368421052631579
+    }
+   },
+   "strate_J_sans_images_vues": {
+    "n": 128,
+    "exactitude": 0.3125,
+    "hors_classes_communes": 0.5234375,
+    "healthy": {
+     "n": 19,
+     "rappel": 0.0,
+     "precision": null,
+     "f1": 0.0
+    },
+    "septoria": {
+     "n": 72,
+     "rappel": 0.5,
+     "precision": 0.7058823529411765,
+     "f1": 0.5853658536585366
+    },
+    "yellow_rust": {
+     "n": 37,
+     "rappel": 0.10810810810810811,
+     "precision": 0.4,
+     "f1": 0.1702127659574468
+    },
+    "macro_f1_classes_presentes": 0.25185953987199444,
+    "confusion": {
+     "healthy": {
+      "brown_rust": 15,
+      "healthy": 0,
+      "powdery_mildew": 2,
+      "septoria": 1,
+      "yellow_rust": 1
+     },
+     "septoria": {
+      "brown_rust": 30,
+      "healthy": 0,
+      "powdery_mildew": 1,
+      "septoria": 36,
+      "yellow_rust": 5
+     },
+     "yellow_rust": {
+      "brown_rust": 19,
+      "healthy": 0,
+      "powdery_mildew": 0,
+      "septoria": 14,
+      "yellow_rust": 4
+     }
+    },
+    "abstention": {
+     "acceptees": 123,
+     "couverture": 0.9609375,
+     "risque": 0.6829268292682927
+    }
+   },
+   "strate_A_sans_images_vues": {
+    "n": 202,
+    "exactitude": 0.16336633663366337,
+    "hors_classes_communes": 0.5247524752475248,
+    "healthy": {
+     "n": 71,
+     "rappel": 0.2112676056338028,
+     "precision": 0.9375,
+     "f1": 0.3448275862068966
+    },
+    "septoria": {
+     "n": 15,
+     "rappel": 0.4,
+     "precision": 0.0967741935483871,
+     "f1": 0.15584415584415584
+    },
+    "yellow_rust": {
+     "n": 116,
+     "rappel": 0.10344827586206896,
+     "precision": 0.6666666666666666,
+     "f1": 0.1791044776119403
+    },
+    "macro_f1_classes_presentes": 0.2265920732209976,
+    "confusion": {
+     "healthy": {
+      "brown_rust": 15,
+      "healthy": 15,
+      "powdery_mildew": 9,
+      "septoria": 26,
+      "yellow_rust": 6
+     },
+     "septoria": {
+      "brown_rust": 9,
+      "healthy": 0,
+      "powdery_mildew": 0,
+      "septoria": 6,
+      "yellow_rust": 0
+     },
+     "yellow_rust": {
+      "brown_rust": 65,
+      "healthy": 1,
+      "powdery_mildew": 8,
+      "septoria": 30,
+      "yellow_rust": 12
+     }
+    },
+    "abstention": {
+     "acceptees": 165,
+     "couverture": 0.8168316831683168,
+     "risque": 0.8545454545454545
+    }
+   },
+   "strate_I_sans_images_vues": {
+    "n": 43,
+    "exactitude": 0.27906976744186046,
+    "hors_classes_communes": 0.4883720930232558,
+    "healthy": {
+     "n": 0,
+     "rappel": null,
+     "precision": null,
+     "f1": null
+    },
+    "septoria": {
+     "n": 0,
+     "rappel": null,
+     "precision": 0.0,
+     "f1": 0.0
+    },
+    "yellow_rust": {
+     "n": 43,
+     "rappel": 0.27906976744186046,
+     "precision": 1.0,
+     "f1": 0.43636363636363634
+    },
+    "macro_f1_classes_presentes": 0.43636363636363634,
+    "confusion": {
+     "yellow_rust": {
+      "brown_rust": 20,
+      "healthy": 0,
+      "powdery_mildew": 1,
+      "septoria": 10,
+      "yellow_rust": 12
+     }
+    },
+    "abstention": {
+     "acceptees": 37,
+     "couverture": 0.8604651162790697,
+     "risque": 0.7297297297297297
+    }
+   }
+  },
+  "44": {
+   "modele": "out/s9/quantification/seed_44/modele_fp16.tflite",
+   "temperature": 1.8424936904177767,
+   "seuil_abstention": 0.3533758122795464,
+   "toutes": {
+    "n": 405,
+    "exactitude": 0.34814814814814815,
+    "hors_classes_communes": 0.37530864197530867,
+    "healthy": {
+     "n": 101,
+     "rappel": 0.06930693069306931,
+     "precision": 0.875,
+     "f1": 0.12844036697247707
+    },
+    "septoria": {
+     "n": 97,
+     "rappel": 0.5051546391752577,
+     "precision": 0.4224137931034483,
+     "f1": 0.460093896713615
+    },
+    "yellow_rust": {
+     "n": 207,
+     "rappel": 0.4106280193236715,
+     "precision": 0.6589147286821705,
+     "f1": 0.5059523809523809
+    },
+    "macro_f1_classes_presentes": 0.3648288815461577,
+    "confusion": {
+     "healthy": {
+      "brown_rust": 28,
+      "healthy": 7,
+      "powdery_mildew": 10,
+      "septoria": 24,
+      "yellow_rust": 32
+     },
+     "septoria": {
+      "brown_rust": 36,
+      "healthy": 0,
+      "powdery_mildew": 0,
+      "septoria": 49,
+      "yellow_rust": 12
+     },
+     "yellow_rust": {
+      "brown_rust": 74,
+      "healthy": 1,
+      "powdery_mildew": 4,
+      "septoria": 43,
+      "yellow_rust": 85
+     }
+    },
+    "abstention": {
+     "acceptees": 354,
+     "couverture": 0.8740740740740741,
+     "risque": 0.6384180790960452
+    }
+   },
+   "sans_images_vues": {
+    "n": 373,
+    "exactitude": 0.3512064343163539,
+    "hors_classes_communes": 0.38337801608579086,
+    "healthy": {
+     "n": 90,
+     "rappel": 0.07777777777777778,
+     "precision": 0.875,
+     "f1": 0.14285714285714285
+    },
+    "septoria": {
+     "n": 87,
+     "rappel": 0.4942528735632184,
+     "precision": 0.4215686274509804,
+     "f1": 0.455026455026455
+    },
+    "yellow_rust": {
+     "n": 196,
+     "rappel": 0.413265306122449,
+     "precision": 0.675,
+     "f1": 0.5126582278481012
+    },
+    "macro_f1_classes_presentes": 0.370180608577233,
+    "confusion": {
+     "healthy": {
+      "brown_rust": 26,
+      "healthy": 7,
+      "powdery_mildew": 10,
+      "septoria": 19,
+      "yellow_rust": 28
+     },
+     "septoria": {
+      "brown_rust": 33,
+      "healthy": 0,
+      "powdery_mildew": 0,
+      "septoria": 43,
+      "yellow_rust": 11
+     },
+     "yellow_rust": {
+      "brown_rust": 70,
+      "healthy": 1,
+      "powdery_mildew": 4,
+      "septoria": 40,
+      "yellow_rust": 81
+     }
+    },
+    "abstention": {
+     "acceptees": 326,
+     "couverture": 0.8739946380697051,
+     "risque": 0.6380368098159509
+    }
+   },
+   "strate_J": {
+    "n": 140,
+    "exactitude": 0.4142857142857143,
+    "hors_classes_communes": 0.4142857142857143,
+    "healthy": {
+     "n": 22,
+     "rappel": 0.0,
+     "precision": null,
+     "f1": 0.0
+    },
+    "septoria": {
+     "n": 79,
+     "rappel": 0.5189873417721519,
+     "precision": 0.82,
+     "f1": 0.6356589147286822
+    },
+    "yellow_rust": {
+     "n": 39,
+     "rappel": 0.4358974358974359,
+     "precision": 0.53125,
+     "f1": 0.4788732394366197
+    },
+    "macro_f1_classes_presentes": 0.37151071805510066,
+    "confusion": {
+     "healthy": {
+      "brown_rust": 16,
+      "healthy": 0,
+      "powdery_mildew": 0,
+      "septoria": 1,
+      "yellow_rust": 5
+     },
+     "septoria": {
+      "brown_rust": 28,
+      "healthy": 0,
+      "powdery_mildew": 0,
+      "septoria": 41,
+      "yellow_rust": 10
+     },
+     "yellow_rust": {
+      "brown_rust": 14,
+      "healthy": 0,
+      "powdery_mildew": 0,
+      "septoria": 8,
+      "yellow_rust": 17
+     }
+    },
+    "abstention": {
+     "acceptees": 138,
+     "couverture": 0.9857142857142858,
+     "risque": 0.5797101449275363
+    }
+   },
+   "strate_A": {
+    "n": 221,
+    "exactitude": 0.27601809954751133,
+    "hors_classes_communes": 0.3665158371040724,
+    "healthy": {
+     "n": 79,
+     "rappel": 0.08860759493670886,
+     "precision": 0.875,
+     "f1": 0.16091954022988506
+    },
+    "septoria": {
+     "n": 18,
+     "rappel": 0.4444444444444444,
+     "precision": 0.14035087719298245,
+     "f1": 0.21333333333333335
+    },
+    "yellow_rust": {
+     "n": 124,
+     "rappel": 0.3709677419354839,
+     "precision": 0.6133333333333333,
+     "f1": 0.4623115577889447
+    },
+    "macro_f1_classes_presentes": 0.2788548104507211,
+    "confusion": {
+     "healthy": {
+      "brown_rust": 12,
+      "healthy": 7,
+      "powdery_mildew": 10,
+      "septoria": 23,
+      "yellow_rust": 27
+     },
+     "septoria": {
+      "brown_rust": 8,
+      "healthy": 0,
+      "powdery_mildew": 0,
+      "septoria": 8,
+      "yellow_rust": 2
+     },
+     "yellow_rust": {
+      "brown_rust": 47,
+      "healthy": 1,
+      "powdery_mildew": 4,
+      "septoria": 26,
+      "yellow_rust": 46
+     }
+    },
+    "abstention": {
+     "acceptees": 173,
+     "couverture": 0.7828054298642534,
+     "risque": 0.7225433526011561
+    }
+   },
+   "strate_I": {
+    "n": 44,
+    "exactitude": 0.5,
+    "hors_classes_communes": 0.29545454545454547,
+    "healthy": {
+     "n": 0,
+     "rappel": null,
+     "precision": null,
+     "f1": null
+    },
+    "septoria": {
+     "n": 0,
+     "rappel": null,
+     "precision": 0.0,
+     "f1": 0.0
+    },
+    "yellow_rust": {
+     "n": 44,
+     "rappel": 0.5,
+     "precision": 1.0,
+     "f1": 0.6666666666666666
+    },
+    "macro_f1_classes_presentes": 0.6666666666666666,
+    "confusion": {
+     "yellow_rust": {
+      "brown_rust": 13,
+      "healthy": 0,
+      "powdery_mildew": 0,
+      "septoria": 9,
+      "yellow_rust": 22
+     }
+    },
+    "abstention": {
+     "acceptees": 43,
+     "couverture": 0.9772727272727273,
+     "risque": 0.4883720930232558
+    }
+   },
+   "strate_J_sans_images_vues": {
+    "n": 128,
+    "exactitude": 0.40625,
+    "hors_classes_communes": 0.4296875,
+    "healthy": {
+     "n": 19,
+     "rappel": 0.0,
+     "precision": null,
+     "f1": 0.0
+    },
+    "septoria": {
+     "n": 72,
+     "rappel": 0.5,
+     "precision": 0.8,
+     "f1": 0.6153846153846154
+    },
+    "yellow_rust": {
+     "n": 37,
+     "rappel": 0.43243243243243246,
+     "precision": 0.5714285714285714,
+     "f1": 0.49230769230769234
+    },
+    "macro_f1_classes_presentes": 0.36923076923076925,
+    "confusion": {
+     "healthy": {
+      "brown_rust": 15,
+      "healthy": 0,
+      "powdery_mildew": 0,
+      "septoria": 1,
+      "yellow_rust": 3
+     },
+     "septoria": {
+      "brown_rust": 27,
+      "healthy": 0,
+      "powdery_mildew": 0,
+      "septoria": 36,
+      "yellow_rust": 9
+     },
+     "yellow_rust": {
+      "brown_rust": 13,
+      "healthy": 0,
+      "powdery_mildew": 0,
+      "septoria": 8,
+      "yellow_rust": 16
+     }
+    },
+    "abstention": {
+     "acceptees": 127,
+     "couverture": 0.9921875,
+     "risque": 0.5905511811023622
+    }
+   },
+   "strate_A_sans_images_vues": {
+    "n": 202,
+    "exactitude": 0.28217821782178215,
+    "hors_classes_communes": 0.3712871287128713,
+    "healthy": {
+     "n": 71,
+     "rappel": 0.09859154929577464,
+     "precision": 0.875,
+     "f1": 0.17721518987341772
+    },
+    "septoria": {
+     "n": 15,
+     "rappel": 0.4666666666666667,
+     "precision": 0.14285714285714285,
+     "f1": 0.21875
+    },
+    "yellow_rust": {
+     "n": 116,
+     "rappel": 0.3706896551724138,
+     "precision": 0.6142857142857143,
+     "f1": 0.46236559139784944
+    },
+    "macro_f1_classes_presentes": 0.2861102604237557,
+    "confusion": {
+     "healthy": {
+      "brown_rust": 11,
+      "healthy": 7,
+      "powdery_mildew": 10,
+      "septoria": 18,
+      "yellow_rust": 25
+     },
+     "septoria": {
+      "brown_rust": 6,
+      "healthy": 0,
+      "powdery_mildew": 0,
+      "septoria": 7,
+      "yellow_rust": 2
+     },
+     "yellow_rust": {
+      "brown_rust": 44,
+      "healthy": 1,
+      "powdery_mildew": 4,
+      "septoria": 24,
+      "yellow_rust": 43
+     }
+    },
+    "abstention": {
+     "acceptees": 157,
+     "couverture": 0.7772277227722773,
+     "risque": 0.7197452229299363
+    }
+   },
+   "strate_I_sans_images_vues": {
+    "n": 43,
+    "exactitude": 0.5116279069767442,
+    "hors_classes_communes": 0.3023255813953488,
+    "healthy": {
+     "n": 0,
+     "rappel": null,
+     "precision": null,
+     "f1": null
+    },
+    "septoria": {
+     "n": 0,
+     "rappel": null,
+     "precision": 0.0,
+     "f1": 0.0
+    },
+    "yellow_rust": {
+     "n": 43,
+     "rappel": 0.5116279069767442,
+     "precision": 1.0,
+     "f1": 0.676923076923077
+    },
+    "macro_f1_classes_presentes": 0.676923076923077,
+    "confusion": {
+     "yellow_rust": {
+      "brown_rust": 13,
+      "healthy": 0,
+      "powdery_mildew": 0,
+      "septoria": 8,
+      "yellow_rust": 22
+     }
+    },
+    "abstention": {
+     "acceptees": 42,
+     "couverture": 0.9767441860465116,
+     "risque": 0.47619047619047616
+    }
+   }
+  },
+  "45": {
+   "modele": "out/s9/quantification/seed_45/modele_fp16.tflite",
+   "temperature": 1.6231651791795345,
+   "seuil_abstention": 0.36564959023476107,
+   "toutes": {
+    "n": 405,
+    "exactitude": 0.32839506172839505,
+    "hors_classes_communes": 0.39753086419753086,
+    "healthy": {
+     "n": 101,
+     "rappel": 0.1782178217821782,
+     "precision": 1.0,
+     "f1": 0.3025210084033613
+    },
+    "septoria": {
+     "n": 97,
+     "rappel": 0.5876288659793815,
+     "precision": 0.3877551020408163,
+     "f1": 0.4672131147540984
+    },
+    "yellow_rust": {
+     "n": 207,
+     "rappel": 0.28019323671497587,
+     "precision": 0.7341772151898734,
+     "f1": 0.40559440559440557
+    },
+    "macro_f1_classes_presentes": 0.3917761762506218,
+    "confusion": {
+     "healthy": {
+      "brown_rust": 23,
+      "healthy": 18,
+      "powdery_mildew": 17,
+      "septoria": 34,
+      "yellow_rust": 9
+     },
+     "septoria": {
+      "brown_rust": 28,
+      "healthy": 0,
+      "powdery_mildew": 0,
+      "septoria": 57,
+      "yellow_rust": 12
+     },
+     "yellow_rust": {
+      "brown_rust": 92,
+      "healthy": 0,
+      "powdery_mildew": 1,
+      "septoria": 56,
+      "yellow_rust": 58
+     }
+    },
+    "abstention": {
+     "acceptees": 330,
+     "couverture": 0.8148148148148148,
+     "risque": 0.6606060606060606
+    }
+   },
+   "sans_images_vues": {
+    "n": 373,
+    "exactitude": 0.32707774798927614,
+    "hors_classes_communes": 0.40214477211796246,
+    "healthy": {
+     "n": 90,
+     "rappel": 0.2,
+     "precision": 1.0,
+     "f1": 0.3333333333333333
+    },
+    "septoria": {
+     "n": 87,
+     "rappel": 0.5747126436781609,
+     "precision": 0.38461538461538464,
+     "f1": 0.4608294930875576
+    },
+    "yellow_rust": {
+     "n": 196,
+     "rappel": 0.2755102040816326,
+     "precision": 0.72,
+     "f1": 0.3985239852398524
+    },
+    "macro_f1_classes_presentes": 0.39756227055358107,
+    "confusion": {
+     "healthy": {
+      "brown_rust": 20,
+      "healthy": 18,
+      "powdery_mildew": 14,
+      "septoria": 29,
+      "yellow_rust": 9
+     },
+     "septoria": {
+      "brown_rust": 25,
+      "healthy": 0,
+      "powdery_mildew": 0,
+      "septoria": 50,
+      "yellow_rust": 12
+     },
+     "yellow_rust": {
+      "brown_rust": 90,
+      "healthy": 0,
+      "powdery_mildew": 1,
+      "septoria": 51,
+      "yellow_rust": 54
+     }
+    },
+    "abstention": {
+     "acceptees": 306,
+     "couverture": 0.8203753351206434,
+     "risque": 0.6666666666666666
+    }
+   },
+   "strate_J": {
+    "n": 140,
+    "exactitude": 0.4,
+    "hors_classes_communes": 0.5,
+    "healthy": {
+     "n": 22,
+     "rappel": 0.0,
+     "precision": null,
+     "f1": 0.0
+    },
+    "septoria": {
+     "n": 79,
+     "rappel": 0.6329113924050633,
+     "precision": 0.8928571428571429,
+     "f1": 0.7407407407407407
+    },
+    "yellow_rust": {
+     "n": 39,
+     "rappel": 0.15384615384615385,
+     "precision": 0.42857142857142855,
+     "f1": 0.22641509433962265
+    },
+    "macro_f1_classes_presentes": 0.3223852783601211,
+    "confusion": {
+     "healthy": {
+      "brown_rust": 11,
+      "healthy": 0,
+      "powdery_mildew": 9,
+      "septoria": 1,
+      "yellow_rust": 1
+     },
+     "septoria": {
+      "brown_rust": 22,
+      "healthy": 0,
+      "powdery_mildew": 0,
+      "septoria": 50,
+      "yellow_rust": 7
+     },
+     "yellow_rust": {
+      "brown_rust": 28,
+      "healthy": 0,
+      "powdery_mildew": 0,
+      "septoria": 5,
+      "yellow_rust": 6
+     }
+    },
+    "abstention": {
+     "acceptees": 125,
+     "couverture": 0.8928571428571429,
+     "risque": 0.568
+    }
+   },
+   "strate_A": {
+    "n": 221,
+    "exactitude": 0.2669683257918552,
+    "hors_classes_communes": 0.3438914027149321,
+    "healthy": {
+     "n": 79,
+     "rappel": 0.22784810126582278,
+     "precision": 1.0,
+     "f1": 0.3711340206185567
+    },
+    "septoria": {
+     "n": 18,
+     "rappel": 0.3888888888888889,
+     "precision": 0.0875,
+     "f1": 0.14285714285714285
+    },
+    "yellow_rust": {
+     "n": 124,
+     "rappel": 0.27419354838709675,
+     "precision": 0.723404255319149,
+     "f1": 0.39766081871345027
+    },
+    "macro_f1_classes_presentes": 0.30388399406304994,
+    "confusion": {
+     "healthy": {
+      "brown_rust": 12,
+      "healthy": 18,
+      "powdery_mildew": 8,
+      "septoria": 33,
+      "yellow_rust": 8
+     },
+     "septoria": {
+      "brown_rust": 6,
+      "healthy": 0,
+      "powdery_mildew": 0,
+      "septoria": 7,
+      "yellow_rust": 5
+     },
+     "yellow_rust": {
+      "brown_rust": 49,
+      "healthy": 0,
+      "powdery_mildew": 1,
+      "septoria": 40,
+      "yellow_rust": 34
+     }
+    },
+    "abstention": {
+     "acceptees": 169,
+     "couverture": 0.7647058823529411,
+     "risque": 0.7455621301775148
+    }
+   },
+   "strate_I": {
+    "n": 44,
+    "exactitude": 0.4090909090909091,
+    "hors_classes_communes": 0.3409090909090909,
+    "healthy": {
+     "n": 0,
+     "rappel": null,
+     "precision": null,
+     "f1": null
+    },
+    "septoria": {
+     "n": 0,
+     "rappel": null,
+     "precision": 0.0,
+     "f1": 0.0
+    },
+    "yellow_rust": {
+     "n": 44,
+     "rappel": 0.4090909090909091,
+     "precision": 1.0,
+     "f1": 0.5806451612903226
+    },
+    "macro_f1_classes_presentes": 0.5806451612903226,
+    "confusion": {
+     "yellow_rust": {
+      "brown_rust": 15,
+      "healthy": 0,
+      "powdery_mildew": 0,
+      "septoria": 11,
+      "yellow_rust": 18
+     }
+    },
+    "abstention": {
+     "acceptees": 36,
+     "couverture": 0.8181818181818182,
+     "risque": 0.5833333333333334
+    }
+   },
+   "strate_J_sans_images_vues": {
+    "n": 128,
+    "exactitude": 0.3828125,
+    "hors_classes_communes": 0.5078125,
+    "healthy": {
+     "n": 19,
+     "rappel": 0.0,
+     "precision": null,
+     "f1": 0.0
+    },
+    "septoria": {
+     "n": 72,
+     "rappel": 0.6111111111111112,
+     "precision": 0.88,
+     "f1": 0.7213114754098361
+    },
+    "yellow_rust": {
+     "n": 37,
+     "rappel": 0.13513513513513514,
+     "precision": 0.38461538461538464,
+     "f1": 0.2
+    },
+    "macro_f1_classes_presentes": 0.30710382513661205,
+    "confusion": {
+     "healthy": {
+      "brown_rust": 9,
+      "healthy": 0,
+      "powdery_mildew": 8,
+      "septoria": 1,
+      "yellow_rust": 1
+     },
+     "septoria": {
+      "brown_rust": 21,
+      "healthy": 0,
+      "powdery_mildew": 0,
+      "septoria": 44,
+      "yellow_rust": 7
+     },
+     "yellow_rust": {
+      "brown_rust": 27,
+      "healthy": 0,
+      "powdery_mildew": 0,
+      "septoria": 5,
+      "yellow_rust": 5
+     }
+    },
+    "abstention": {
+     "acceptees": 115,
+     "couverture": 0.8984375,
+     "risque": 0.591304347826087
+    }
+   },
+   "strate_A_sans_images_vues": {
+    "n": 202,
+    "exactitude": 0.2722772277227723,
+    "hors_classes_communes": 0.3465346534653465,
+    "healthy": {
+     "n": 71,
+     "rappel": 0.2535211267605634,
+     "precision": 1.0,
+     "f1": 0.4044943820224719
+    },
+    "septoria": {
+     "n": 15,
+     "rappel": 0.4,
+     "precision": 0.08571428571428572,
+     "f1": 0.1411764705882353
+    },
+    "yellow_rust": {
+     "n": 116,
+     "rappel": 0.2672413793103448,
+     "precision": 0.7045454545454546,
+     "f1": 0.3875
+    },
+    "macro_f1_classes_presentes": 0.3110569508702357,
+    "confusion": {
+     "healthy": {
+      "brown_rust": 11,
+      "healthy": 18,
+      "powdery_mildew": 6,
+      "septoria": 28,
+      "yellow_rust": 8
+     },
+     "septoria": {
+      "brown_rust": 4,
+      "healthy": 0,
+      "powdery_mildew": 0,
+      "septoria": 6,
+      "yellow_rust": 5
+     },
+     "yellow_rust": {
+      "brown_rust": 48,
+      "healthy": 0,
+      "powdery_mildew": 1,
+      "septoria": 36,
+      "yellow_rust": 31
+     }
+    },
+    "abstention": {
+     "acceptees": 156,
+     "couverture": 0.7722772277227723,
+     "risque": 0.7435897435897436
+    }
+   },
+   "strate_I_sans_images_vues": {
+    "n": 43,
+    "exactitude": 0.4186046511627907,
+    "hors_classes_communes": 0.3488372093023256,
+    "healthy": {
+     "n": 0,
+     "rappel": null,
+     "precision": null,
+     "f1": null
+    },
+    "septoria": {
+     "n": 0,
+     "rappel": null,
+     "precision": 0.0,
+     "f1": 0.0
+    },
+    "yellow_rust": {
+     "n": 43,
+     "rappel": 0.4186046511627907,
+     "precision": 1.0,
+     "f1": 0.5901639344262295
+    },
+    "macro_f1_classes_presentes": 0.5901639344262295,
+    "confusion": {
+     "yellow_rust": {
+      "brown_rust": 15,
+      "healthy": 0,
+      "powdery_mildew": 0,
+      "septoria": 10,
+      "yellow_rust": 18
+     }
+    },
+    "abstention": {
+     "acceptees": 35,
+     "couverture": 0.813953488372093,
+     "risque": 0.5714285714285714
+    }
+   }
+  },
+  "46": {
+   "modele": "out/s9/quantification/seed_46/modele_fp16.tflite",
+   "temperature": 1.8391116283387932,
+   "seuil_abstention": 0.34622587479781786,
+   "toutes": {
+    "n": 405,
+    "exactitude": 0.4567901234567901,
+    "hors_classes_communes": 0.2123456790123457,
+    "healthy": {
+     "n": 101,
+     "rappel": 0.10891089108910891,
+     "precision": 0.9166666666666666,
+     "f1": 0.19469026548672566
+    },
+    "septoria": {
+     "n": 97,
+     "rappel": 0.7010309278350515,
+     "precision": 0.43037974683544306,
+     "f1": 0.5333333333333333
+    },
+    "yellow_rust": {
+     "n": 207,
+     "rappel": 0.5120772946859904,
+     "precision": 0.7114093959731543,
+     "f1": 0.5955056179775281
+    },
+    "macro_f1_classes_presentes": 0.44117640559919574,
+    "confusion": {
+     "healthy": {
+      "brown_rust": 21,
+      "healthy": 11,
+      "powdery_mildew": 4,
+      "septoria": 37,
+      "yellow_rust": 28
+     },
+     "septoria": {
+      "brown_rust": 14,
+      "healthy": 0,
+      "powdery_mildew": 0,
+      "septoria": 68,
+      "yellow_rust": 15
+     },
+     "yellow_rust": {
+      "brown_rust": 44,
+      "healthy": 1,
+      "powdery_mildew": 3,
+      "septoria": 53,
+      "yellow_rust": 106
+     }
+    },
+    "abstention": {
+     "acceptees": 354,
+     "couverture": 0.8740740740740741,
+     "risque": 0.5056497175141242
+    }
+   },
+   "sans_images_vues": {
+    "n": 373,
+    "exactitude": 0.46112600536193027,
+    "hors_classes_communes": 0.21983914209115282,
+    "healthy": {
+     "n": 90,
+     "rappel": 0.12222222222222222,
+     "precision": 0.9166666666666666,
+     "f1": 0.21568627450980393
+    },
+    "septoria": {
+     "n": 87,
+     "rappel": 0.7011494252873564,
+     "precision": 0.4357142857142857,
+     "f1": 0.5374449339207048
+    },
+    "yellow_rust": {
+     "n": 196,
+     "rappel": 0.5102040816326531,
+     "precision": 0.7194244604316546,
+     "f1": 0.5970149253731343
+    },
+    "macro_f1_classes_presentes": 0.450048711267881,
+    "confusion": {
+     "healthy": {
+      "brown_rust": 19,
+      "healthy": 11,
+      "powdery_mildew": 4,
+      "septoria": 29,
+      "yellow_rust": 27
+     },
+     "septoria": {
+      "brown_rust": 14,
+      "healthy": 0,
+      "powdery_mildew": 0,
+      "septoria": 61,
+      "yellow_rust": 12
+     },
+     "yellow_rust": {
+      "brown_rust": 42,
+      "healthy": 1,
+      "powdery_mildew": 3,
+      "septoria": 50,
+      "yellow_rust": 100
+     }
+    },
+    "abstention": {
+     "acceptees": 326,
+     "couverture": 0.8739946380697051,
+     "risque": 0.5
+    }
+   },
+   "strate_J": {
+    "n": 140,
+    "exactitude": 0.6214285714285714,
+    "hors_classes_communes": 0.12142857142857143,
+    "healthy": {
+     "n": 22,
+     "rappel": 0.0,
+     "precision": null,
+     "f1": 0.0
+    },
+    "septoria": {
+     "n": 79,
+     "rappel": 0.7341772151898734,
+     "precision": 0.8055555555555556,
+     "f1": 0.7682119205298014
+    },
+    "yellow_rust": {
+     "n": 39,
+     "rappel": 0.7435897435897436,
+     "precision": 0.5686274509803921,
+     "f1": 0.6444444444444445
+    },
+    "macro_f1_classes_presentes": 0.47088545499141526,
+    "confusion": {
+     "healthy": {
+      "brown_rust": 5,
+      "healthy": 0,
+      "powdery_mildew": 0,
+      "septoria": 6,
+      "yellow_rust": 11
+     },
+     "septoria": {
+      "brown_rust": 10,
+      "healthy": 0,
+      "powdery_mildew": 0,
+      "septoria": 58,
+      "yellow_rust": 11
+     },
+     "yellow_rust": {
+      "brown_rust": 2,
+      "healthy": 0,
+      "powdery_mildew": 0,
+      "septoria": 8,
+      "yellow_rust": 29
+     }
+    },
+    "abstention": {
+     "acceptees": 136,
+     "couverture": 0.9714285714285714,
+     "risque": 0.3602941176470588
+    }
+   },
+   "strate_A": {
+    "n": 221,
+    "exactitude": 0.2986425339366516,
+    "hors_classes_communes": 0.2895927601809955,
+    "healthy": {
+     "n": 79,
+     "rappel": 0.13924050632911392,
+     "precision": 0.9166666666666666,
+     "f1": 0.24175824175824176
+    },
+    "septoria": {
+     "n": 18,
+     "rappel": 0.5555555555555556,
+     "precision": 0.12658227848101267,
+     "f1": 0.20618556701030927
+    },
+    "yellow_rust": {
+     "n": 124,
+     "rappel": 0.3629032258064516,
+     "precision": 0.6818181818181818,
+     "f1": 0.47368421052631576
+    },
+    "macro_f1_classes_presentes": 0.30720933976495557,
+    "confusion": {
+     "healthy": {
+      "brown_rust": 16,
+      "healthy": 11,
+      "powdery_mildew": 4,
+      "septoria": 31,
+      "yellow_rust": 17
+     },
+     "septoria": {
+      "brown_rust": 4,
+      "healthy": 0,
+      "powdery_mildew": 0,
+      "septoria": 10,
+      "yellow_rust": 4
+     },
+     "yellow_rust": {
+      "brown_rust": 37,
+      "healthy": 1,
+      "powdery_mildew": 3,
+      "septoria": 38,
+      "yellow_rust": 45
+     }
+    },
+    "abstention": {
+     "acceptees": 175,
+     "couverture": 0.7918552036199095,
+     "risque": 0.6742857142857143
+    }
+   },
+   "strate_I": {
+    "n": 44,
+    "exactitude": 0.7272727272727273,
+    "hors_classes_communes": 0.11363636363636363,
+    "healthy": {
+     "n": 0,
+     "rappel": null,
+     "precision": null,
+     "f1": null
+    },
+    "septoria": {
+     "n": 0,
+     "rappel": null,
+     "precision": 0.0,
+     "f1": 0.0
+    },
+    "yellow_rust": {
+     "n": 44,
+     "rappel": 0.7272727272727273,
+     "precision": 1.0,
+     "f1": 0.8421052631578947
+    },
+    "macro_f1_classes_presentes": 0.8421052631578947,
+    "confusion": {
+     "yellow_rust": {
+      "brown_rust": 5,
+      "healthy": 0,
+      "powdery_mildew": 0,
+      "septoria": 7,
+      "yellow_rust": 32
+     }
+    },
+    "abstention": {
+     "acceptees": 43,
+     "couverture": 0.9772727272727273,
+     "risque": 0.27906976744186046
+    }
+   },
+   "strate_J_sans_images_vues": {
+    "n": 128,
+    "exactitude": 0.6171875,
+    "hors_classes_communes": 0.1328125,
+    "healthy": {
+     "n": 19,
+     "rappel": 0.0,
+     "precision": null,
+     "f1": 0.0
+    },
+    "septoria": {
+     "n": 72,
+     "rappel": 0.7222222222222222,
+     "precision": 0.8125,
+     "f1": 0.7647058823529411
+    },
+    "yellow_rust": {
+     "n": 37,
+     "rappel": 0.7297297297297297,
+     "precision": 0.574468085106383,
+     "f1": 0.6428571428571429
+    },
+    "macro_f1_classes_presentes": 0.46918767507002795,
+    "confusion": {
+     "healthy": {
+      "brown_rust": 5,
+      "healthy": 0,
+      "powdery_mildew": 0,
+      "septoria": 4,
+      "yellow_rust": 10
+     },
+     "septoria": {
+      "brown_rust": 10,
+      "healthy": 0,
+      "powdery_mildew": 0,
+      "septoria": 52,
+      "yellow_rust": 10
+     },
+     "yellow_rust": {
+      "brown_rust": 2,
+      "healthy": 0,
+      "powdery_mildew": 0,
+      "septoria": 8,
+      "yellow_rust": 27
+     }
+    },
+    "abstention": {
+     "acceptees": 124,
+     "couverture": 0.96875,
+     "risque": 0.3629032258064516
+    }
+   },
+   "strate_A_sans_images_vues": {
+    "n": 202,
+    "exactitude": 0.30198019801980197,
+    "hors_classes_communes": 0.297029702970297,
+    "healthy": {
+     "n": 71,
+     "rappel": 0.15492957746478872,
+     "precision": 0.9166666666666666,
+     "f1": 0.26506024096385544
+    },
+    "septoria": {
+     "n": 15,
+     "rappel": 0.6,
+     "precision": 0.12857142857142856,
+     "f1": 0.21176470588235294
+    },
+    "yellow_rust": {
+     "n": 116,
+     "rappel": 0.35344827586206895,
+     "precision": 0.6833333333333333,
+     "f1": 0.4659090909090909
+    },
+    "macro_f1_classes_presentes": 0.3142446792517664,
+    "confusion": {
+     "healthy": {
+      "brown_rust": 14,
+      "healthy": 11,
+      "powdery_mildew": 4,
+      "septoria": 25,
+      "yellow_rust": 17
+     },
+     "septoria": {
+      "brown_rust": 4,
+      "healthy": 0,
+      "powdery_mildew": 0,
+      "septoria": 9,
+      "yellow_rust": 2
+     },
+     "yellow_rust": {
+      "brown_rust": 35,
+      "healthy": 1,
+      "powdery_mildew": 3,
+      "septoria": 36,
+      "yellow_rust": 41
+     }
+    },
+    "abstention": {
+     "acceptees": 160,
+     "couverture": 0.7920792079207921,
+     "risque": 0.66875
+    }
+   },
+   "strate_I_sans_images_vues": {
+    "n": 43,
+    "exactitude": 0.7441860465116279,
+    "hors_classes_communes": 0.11627906976744186,
+    "healthy": {
+     "n": 0,
+     "rappel": null,
+     "precision": null,
+     "f1": null
+    },
+    "septoria": {
+     "n": 0,
+     "rappel": null,
+     "precision": 0.0,
+     "f1": 0.0
+    },
+    "yellow_rust": {
+     "n": 43,
+     "rappel": 0.7441860465116279,
+     "precision": 1.0,
+     "f1": 0.8533333333333334
+    },
+    "macro_f1_classes_presentes": 0.8533333333333334,
+    "confusion": {
+     "yellow_rust": {
+      "brown_rust": 5,
+      "healthy": 0,
+      "powdery_mildew": 0,
+      "septoria": 6,
+      "yellow_rust": 32
+     }
+    },
+    "abstention": {
+     "acceptees": 42,
+     "couverture": 0.9767441860465116,
+     "risque": 0.2619047619047619
+    }
+   }
+  }
+ },
+ "moyenne": {
+  "toutes": {
+   "n": 405,
+   "exactitude": [
+    0.3432,
+    0.0699
+   ],
+   "macro_f1_classes_presentes": [
+    0.3743,
+    0.0429
+   ],
+   "hors_classes_communes": [
+    0.361,
+    0.0979
+   ],
+   "healthy": {
+    "rappel": [
+     0.1267,
+     0.0367
+    ],
+    "precision": [
+     0.9315,
+     0.0404
+    ],
+    "f1": [
+     0.2216,
+     0.0586
+    ]
+   },
+   "septoria": {
+    "rappel": [
+     0.5443,
+     0.0925
+    ],
+    "precision": [
+     0.3838,
+     0.0397
+    ],
+    "f1": [
+     0.4488,
+     0.0544
+    ]
+   },
+   "yellow_rust": {
+    "rappel": [
+     0.3546,
+     0.1222
+    ],
+    "precision": [
+     0.6885,
+     0.0423
+    ],
+    "f1": [
+     0.4524,
+     0.1131
+    ]
+   },
+   "couverture": [
+    0.8563,
+    0.0223
+   ],
+   "risque": [
+    0.6412,
+    0.0821
+   ]
+  },
+  "sans_images_vues": {
+   "n": 373,
+   "exactitude": [
+    0.3432,
+    0.0742
+   ],
+   "macro_f1_classes_presentes": [
+    0.3792,
+    0.0463
+   ],
+   "hors_classes_communes": [
+    0.3689,
+    0.0989
+   ],
+   "healthy": {
+    "rappel": [
+     0.1422,
+     0.0412
+    ],
+    "precision": [
+     0.9315,
+     0.0404
+    ],
+    "f1": [
+     0.245,
+     0.0641
+    ]
+   },
+   "septoria": {
+    "rappel": [
+     0.5356,
+     0.0955
+    ],
+    "precision": [
+     0.3816,
+     0.0434
+    ],
+    "f1": [
+     0.4443,
+     0.058
+    ]
+   },
+   "yellow_rust": {
+    "rappel": [
+     0.35,
+     0.1277
+    ],
+    "precision": [
+     0.6899,
+     0.032
+    ],
+    "f1": [
+     0.4485,
+     0.123
+    ]
+   },
+   "couverture": [
+    0.8584,
+    0.0207
+   ],
+   "risque": [
+    0.6424,
+    0.088
+   ]
+  },
+  "strate_J": {
+   "n": 140,
+   "exactitude": [
+    0.4386,
+    0.0963
+   ],
+   "macro_f1_classes_presentes": [
+    0.3596,
+    0.066
+   ],
+   "hors_classes_communes": [
+    0.3686,
+    0.1445
+   ],
+   "healthy": {
+    "rappel": [
+     0.0,
+     0.0
+    ],
+    "precision": null,
+    "f1": [
+     0.0,
+     0.0
+    ]
+   },
+   "septoria": {
+    "rappel": [
+     0.5696,
+     0.1044
+    ],
+    "precision": [
+     0.8185,
+     0.0558
+    ],
+    "f1": [
+     0.6658,
+     0.0758
+    ]
+   },
+   "yellow_rust": {
+    "rappel": [
+     0.4205,
+     0.2489
+    ],
+    "precision": [
+     0.4828,
+     0.0568
+    ],
+    "f1": [
+     0.413,
+     0.1724
+    ]
+   },
+   "couverture": [
+    0.95,
+    0.0319
+   ],
+   "risque": [
+    0.5466,
+    0.0988
+   ]
+  },
+  "strate_A": {
+   "n": 221,
+   "exactitude": [
+    0.2561,
+    0.0457
+   ],
+   "macro_f1_classes_presentes": [
+    0.2814,
+    0.0302
+   ],
+   "hors_classes_communes": [
+    0.3692,
+    0.0775
+   ],
+   "healthy": {
+    "rappel": [
+     0.162,
+     0.047
+    ],
+    "precision": [
+     0.9315,
+     0.0404
+    ],
+    "f1": [
+     0.2738,
+     0.0708
+    ]
+   },
+   "septoria": {
+    "rappel": [
+     0.4333,
+     0.0737
+    ],
+    "precision": [
+     0.1096,
+     0.021
+    ],
+    "f1": [
+     0.1744,
+     0.0308
+    ]
+   },
+   "yellow_rust": {
+    "rappel": [
+     0.2903,
+     0.0879
+    ],
+    "precision": [
+     0.6773,
+     0.0363
+    ],
+    "f1": [
+     0.396,
+     0.093
+    ]
+   },
+   "couverture": [
+    0.7846,
+    0.0156
+   ],
+   "risque": [
+    0.7433,
+    0.0579
+   ]
+  },
+  "strate_I": {
+   "n": 44,
+   "exactitude": [
+    0.4773,
+    0.148
+   ],
+   "macro_f1_classes_presentes": [
+    0.6328,
+    0.1338
+   ],
+   "hors_classes_communes": [
+    0.2955,
+    0.1185
+   ],
+   "healthy": {
+    "rappel": null,
+    "precision": null,
+    "f1": null
+   },
+   "septoria": {
+    "rappel": null,
+    "precision": [
+     0.0,
+     0.0
+    ],
+    "f1": [
+     0.0,
+     0.0
+    ]
+   },
+   "yellow_rust": {
+    "rappel": [
+     0.4773,
+     0.148
+    ],
+    "precision": [
+     1.0,
+     0.0
+    ],
+    "f1": [
+     0.6328,
+     0.1338
+    ]
+   },
+   "couverture": [
+    0.9182,
+    0.0652
+   ],
+   "risque": [
+    0.5175,
+    0.1486
+   ]
+  },
+  "strate_J_sans_images_vues": {
+   "n": 128,
+   "exactitude": [
+    0.4297,
+    0.1016
+   ],
+   "macro_f1_classes_presentes": [
+    0.3534,
+    0.0726
+   ],
+   "hors_classes_communes": [
+    0.3797,
+    0.1457
+   ],
+   "healthy": {
+    "rappel": [
+     0.0,
+     0.0
+    ],
+    "precision": null,
+    "f1": [
+     0.0,
+     0.0
+    ]
+   },
+   "septoria": {
+    "rappel": [
+     0.5528,
+     0.1026
+    ],
+    "precision": [
+     0.8072,
+     0.0576
+    ],
+    "f1": [
+     0.6511,
+     0.0777
+    ]
+   },
+   "yellow_rust": {
+    "rappel": [
+     0.4108,
+     0.2555
+    ],
+    "precision": [
+     0.4784,
+     0.0814
+    ],
+    "f1": [
+     0.4089,
+     0.1894
+    ]
+   },
+   "couverture": [
+    0.9516,
+    0.0318
+   ],
+   "risque": [
+    0.5572,
+    0.1057
+   ]
+  },
+  "strate_A_sans_images_vues": {
+   "n": 202,
+   "exactitude": [
+    0.2574,
+    0.0485
+   ],
+   "macro_f1_classes_presentes": [
+    0.2855,
+    0.0315
+   ],
+   "hors_classes_communes": [
+    0.3762,
+    0.078
+   ],
+   "healthy": {
+    "rappel": [
+     0.1803,
+     0.0522
+    ],
+    "precision": [
+     0.9315,
+     0.0404
+    ],
+    "f1": [
+     0.2995,
+     0.0765
+    ]
+   },
+   "septoria": {
+    "rappel": [
+     0.4533,
+     0.0777
+    ],
+    "precision": [
+     0.109,
+     0.0226
+    ],
+    "f1": [
+     0.1751,
+     0.0332
+    ]
+   },
+   "yellow_rust": {
+    "rappel": [
+     0.2793,
+     0.0953
+    ],
+    "precision": [
+     0.6658,
+     0.03
+    ],
+    "f1": [
+     0.3818,
+     0.1056
+    ]
+   },
+   "couverture": [
+    0.7871,
+    0.0163
+   ],
+   "risque": [
+    0.7425,
+    0.0613
+   ]
+  },
+  "strate_I_sans_images_vues": {
+   "n": 43,
+   "exactitude": [
+    0.4884,
+    0.1514
+   ],
+   "macro_f1_classes_presentes": [
+    0.6426,
+    0.1349
+   ],
+   "hors_classes_communes": [
+    0.3023,
+    0.1213
+   ],
+   "healthy": {
+    "rappel": null,
+    "precision": null,
+    "f1": null
+   },
+   "septoria": {
+    "rappel": null,
+    "precision": [
+     0.0,
+     0.0
+    ],
+    "f1": [
+     0.0,
+     0.0
+    ]
+   },
+   "yellow_rust": {
+    "rappel": [
+     0.4884,
+     0.1514
+    ],
+    "precision": [
+     1.0,
+     0.0
+    ],
+    "f1": [
+     0.6426,
+     0.1349
+    ]
+   },
+   "couverture": [
+    0.9163,
+    0.0668
+   ],
+   "risque": [
+    0.5054,
+    0.1517
+   ]
+  }
+ },
+ "ic95": {
+  "toutes": {
+   "exactitude": [
+    0.3091,
+    0.3783
+   ],
+   "macro_f1_classes_presentes": [
+    0.3318,
+    0.4136
+   ],
+   "n_boot": 2000,
+   "unite": "groupe du manifeste"
+  },
+  "sans_images_vues": {
+   "exactitude": [
+    0.3056,
+    0.3802
+   ],
+   "macro_f1_classes_presentes": [
+    0.3332,
+    0.4225
+   ],
+   "n_boot": 2000,
+   "unite": "groupe du manifeste"
+  }
+ },
+ "h2": {
+  "par_graine": {
+   "42": {
+    "intacte": {
+     "exactitude": 0.345679012345679,
+     "macro_f1": 0.36453544545556676,
+     "rappels": {
+      "healthy": 0.12871287128712872,
+      "septoria": 0.4329896907216495,
+      "yellow_rust": 0.4106280193236715
+     }
+    },
+    "flou_1": {
+     "exactitude": 0.34814814814814815,
+     "macro_f1": 0.3326383123950782,
+     "rappels": {
+      "healthy": 0.09900990099009901,
+      "septoria": 0.6494845360824743,
+      "yellow_rust": 0.3285024154589372
+     }
+    },
+    "flou_2": {
+     "exactitude": 0.3160493827160494,
+     "macro_f1": 0.26917871352398287,
+     "rappels": {
+      "healthy": 0.039603960396039604,
+      "septoria": 0.6701030927835051,
+      "yellow_rust": 0.28502415458937197
+     }
+    },
+    "bruit_5": {
+     "exactitude": 0.32098765432098764,
+     "macro_f1": 0.3287640849452355,
+     "rappels": {
+      "healthy": 0.0891089108910891,
+      "septoria": 0.5567010309278351,
+      "yellow_rust": 0.32367149758454106
+     }
+    },
+    "bruit_10": {
+     "exactitude": 0.291358024691358,
+     "macro_f1": 0.27310203498697766,
+     "rappels": {
+      "healthy": 0.04950495049504951,
+      "septoria": 0.6597938144329897,
+      "yellow_rust": 0.23671497584541062
+     }
+    },
+    "luminosite_0.7": {
+     "exactitude": 0.30617283950617286,
+     "macro_f1": 0.3525274922170709,
+     "rappels": {
+      "healthy": 0.18811881188118812,
+      "septoria": 0.29896907216494845,
+      "yellow_rust": 0.3671497584541063
+     }
+    },
+    "luminosite_1.3": {
+     "exactitude": 0.3135802469135803,
+     "macro_f1": 0.33137470212483705,
+     "rappels": {
+      "healthy": 0.09900990099009901,
+      "septoria": 0.44329896907216493,
+      "yellow_rust": 0.357487922705314
+     }
+    },
+    "contraste_0.7": {
+     "exactitude": 0.3037037037037037,
+     "macro_f1": 0.35028398526642945,
+     "rappels": {
+      "healthy": 0.2079207920792079,
+      "septoria": 0.21649484536082475,
+      "yellow_rust": 0.391304347826087
+     }
+    },
+    "contraste_1.3": {
+     "exactitude": 0.35802469135802467,
+     "macro_f1": 0.35760816723383565,
+     "rappels": {
+      "healthy": 0.07920792079207921,
+      "septoria": 0.5257731958762887,
+      "yellow_rust": 0.41545893719806765
+     }
+    },
+    "jpeg_50": {
+     "exactitude": 0.4148148148148148,
+     "macro_f1": 0.4252109829711777,
+     "rappels": {
+      "healthy": 0.16831683168316833,
+      "septoria": 0.6391752577319587,
+      "yellow_rust": 0.42995169082125606
+     }
+    },
+    "jpeg_20": {
+     "exactitude": 0.3432098765432099,
+     "macro_f1": 0.3170440216128711,
+     "rappels": {
+      "healthy": 0.06930693069306931,
+      "septoria": 0.7628865979381443,
+      "yellow_rust": 0.28019323671497587
+     }
+    },
+    "rotation_15": {
+     "exactitude": 0.37037037037037035,
+     "macro_f1": 0.3958227564784942,
+     "rappels": {
+      "healthy": 0.16831683168316833,
+      "septoria": 0.7010309278350515,
+      "yellow_rust": 0.3140096618357488
+     }
+    },
+    "rotation_30": {
+     "exactitude": 0.4074074074074074,
+     "macro_f1": 0.3926454103403148,
+     "rappels": {
+      "healthy": 0.10891089108910891,
+      "septoria": 0.8350515463917526,
+      "yellow_rust": 0.3526570048309179
+     }
+    },
+    "recadrage_0.8": {
+     "exactitude": 0.3530864197530864,
+     "macro_f1": 0.3590454602766504,
+     "rappels": {
+      "healthy": 0.0891089108910891,
+      "septoria": 0.4329896907216495,
+      "yellow_rust": 0.4444444444444444
+     }
+    },
+    "recadrage_0.6": {
+     "exactitude": 0.3432098765432099,
+     "macro_f1": 0.34825722941112525,
+     "rappels": {
+      "healthy": 0.06930693069306931,
+      "septoria": 0.3917525773195876,
+      "yellow_rust": 0.45410628019323673
+     }
+    }
+   },
+   "43": {
+    "intacte": {
+     "exactitude": 0.23703703703703705,
+     "macro_f1": 0.30917874396135264,
+     "rappels": {
+      "healthy": 0.1485148514851485,
+      "septoria": 0.4948453608247423,
+      "yellow_rust": 0.15942028985507245
+     }
+    },
+    "flou_1": {
+     "exactitude": 0.2938271604938272,
+     "macro_f1": 0.25839506378659144,
+     "rappels": {
+      "healthy": 0.09900990099009901,
+      "septoria": 0.9381443298969072,
+      "yellow_rust": 0.08695652173913043
+     }
+    },
+    "flou_2": {
+     "exactitude": 0.2765432098765432,
+     "macro_f1": 0.2230689846788918,
+     "rappels": {
+      "healthy": 0.0891089108910891,
+      "septoria": 0.9587628865979382,
+      "yellow_rust": 0.04830917874396135
+     }
+    },
+    "bruit_5": {
+     "exactitude": 0.2938271604938272,
+     "macro_f1": 0.306673428925261,
+     "rappels": {
+      "healthy": 0.09900990099009901,
+      "septoria": 0.6907216494845361,
+      "yellow_rust": 0.2028985507246377
+     }
+    },
+    "bruit_10": {
+     "exactitude": 0.3111111111111111,
+     "macro_f1": 0.2884432484504122,
+     "rappels": {
+      "healthy": 0.06930693069306931,
+      "septoria": 0.8041237113402062,
+      "yellow_rust": 0.19806763285024154
+     }
+    },
+    "luminosite_0.7": {
+     "exactitude": 0.2419753086419753,
+     "macro_f1": 0.3133815551537071,
+     "rappels": {
+      "healthy": 0.16831683168316833,
+      "septoria": 0.4329896907216495,
+      "yellow_rust": 0.18840579710144928
+     }
+    },
+    "luminosite_1.3": {
+     "exactitude": 0.22962962962962963,
+     "macro_f1": 0.29117115972590296,
+     "rappels": {
+      "healthy": 0.1188118811881188,
+      "septoria": 0.5463917525773195,
+      "yellow_rust": 0.13526570048309178
+     }
+    },
+    "contraste_0.7": {
+     "exactitude": 0.23209876543209876,
+     "macro_f1": 0.3108778858577732,
+     "rappels": {
+      "healthy": 0.18811881188118812,
+      "septoria": 0.3711340206185567,
+      "yellow_rust": 0.18840579710144928
+     }
+    },
+    "contraste_1.3": {
+     "exactitude": 0.23209876543209876,
+     "macro_f1": 0.29376491010840405,
+     "rappels": {
+      "healthy": 0.1188118811881188,
+      "septoria": 0.5773195876288659,
+      "yellow_rust": 0.12560386473429952
+     }
+    },
+    "jpeg_50": {
+     "exactitude": 0.36790123456790125,
+     "macro_f1": 0.37924297924297923,
+     "rappels": {
+      "healthy": 0.13861386138613863,
+      "septoria": 0.8556701030927835,
+      "yellow_rust": 0.25120772946859904
+     }
+    },
+    "jpeg_20": {
+     "exactitude": 0.3160493827160494,
+     "macro_f1": 0.2762139262967887,
+     "rappels": {
+      "healthy": 0.06930693069306931,
+      "septoria": 0.9381443298969072,
+      "yellow_rust": 0.14492753623188406
+     }
+    },
+    "rotation_15": {
+     "exactitude": 0.3037037037037037,
+     "macro_f1": 0.3551942186088528,
+     "rappels": {
+      "healthy": 0.1782178217821782,
+      "septoria": 0.7216494845360825,
+      "yellow_rust": 0.16908212560386474
+     }
+    },
+    "rotation_30": {
+     "exactitude": 0.291358024691358,
+     "macro_f1": 0.31020939978127954,
+     "rappels": {
+      "healthy": 0.09900990099009901,
+      "septoria": 0.7628865979381443,
+      "yellow_rust": 0.1642512077294686
+     }
+    },
+    "recadrage_0.8": {
+     "exactitude": 0.23703703703703705,
+     "macro_f1": 0.28752234015391914,
+     "rappels": {
+      "healthy": 0.0891089108910891,
+      "septoria": 0.4639175257731959,
+      "yellow_rust": 0.2028985507246377
+     }
+    },
+    "recadrage_0.6": {
+     "exactitude": 0.2074074074074074,
+     "macro_f1": 0.2615777659637309,
+     "rappels": {
+      "healthy": 0.06930693069306931,
+      "septoria": 0.3711340206185567,
+      "yellow_rust": 0.19806763285024154
+     }
+    }
+   },
+   "44": {
+    "intacte": {
+     "exactitude": 0.34814814814814815,
+     "macro_f1": 0.3648288815461577,
+     "rappels": {
+      "healthy": 0.06930693069306931,
+      "septoria": 0.5051546391752577,
+      "yellow_rust": 0.4106280193236715
+     }
+    },
+    "flou_1": {
+     "exactitude": 0.3728395061728395,
+     "macro_f1": 0.35199222726679347,
+     "rappels": {
+      "healthy": 0.10891089108910891,
+      "septoria": 0.8556701030927835,
+      "yellow_rust": 0.2753623188405797
+     }
+    },
+    "flou_2": {
+     "exactitude": 0.2962962962962963,
+     "macro_f1": 0.25225766304139285,
+     "rappels": {
+      "healthy": 0.1188118811881188,
+      "septoria": 0.9587628865979382,
+      "yellow_rust": 0.07246376811594203
+     }
+    },
+    "bruit_5": {
+     "exactitude": 0.35555555555555557,
+     "macro_f1": 0.3489652566007246,
+     "rappels": {
+      "healthy": 0.0594059405940594,
+      "septoria": 0.4845360824742268,
+      "yellow_rust": 0.4396135265700483
+     }
+    },
+    "bruit_10": {
+     "exactitude": 0.37777777777777777,
+     "macro_f1": 0.35544293033686136,
+     "rappels": {
+      "healthy": 0.06930693069306931,
+      "septoria": 0.5876288659793815,
+      "yellow_rust": 0.42995169082125606
+     }
+    },
+    "luminosite_0.7": {
+     "exactitude": 0.3333333333333333,
+     "macro_f1": 0.36556669451406293,
+     "rappels": {
+      "healthy": 0.09900990099009901,
+      "septoria": 0.41237113402061853,
+      "yellow_rust": 0.4106280193236715
+     }
+    },
+    "luminosite_1.3": {
+     "exactitude": 0.3012345679012346,
+     "macro_f1": 0.310914617297596,
+     "rappels": {
+      "healthy": 0.0297029702970297,
+      "septoria": 0.5257731958762887,
+      "yellow_rust": 0.3285024154589372
+     }
+    },
+    "contraste_0.7": {
+     "exactitude": 0.3037037037037037,
+     "macro_f1": 0.33793185309314344,
+     "rappels": {
+      "healthy": 0.09900990099009901,
+      "septoria": 0.31958762886597936,
+      "yellow_rust": 0.3961352657004831
+     }
+    },
+    "contraste_1.3": {
+     "exactitude": 0.32592592592592595,
+     "macro_f1": 0.32509305609036065,
+     "rappels": {
+      "healthy": 0.0297029702970297,
+      "septoria": 0.5876288659793815,
+      "yellow_rust": 0.34782608695652173
+     }
+    },
+    "jpeg_50": {
+     "exactitude": 0.49382716049382713,
+     "macro_f1": 0.524185787778269,
+     "rappels": {
+      "healthy": 0.26732673267326734,
+      "septoria": 0.6907216494845361,
+      "yellow_rust": 0.5120772946859904
+     }
+    },
+    "jpeg_20": {
+     "exactitude": 0.4246913580246914,
+     "macro_f1": 0.44780662803241267,
+     "rappels": {
+      "healthy": 0.2376237623762376,
+      "septoria": 0.8144329896907216,
+      "yellow_rust": 0.3333333333333333
+     }
+    },
+    "rotation_15": {
+     "exactitude": 0.3851851851851852,
+     "macro_f1": 0.3826598167322586,
+     "rappels": {
+      "healthy": 0.07920792079207921,
+      "septoria": 0.7319587628865979,
+      "yellow_rust": 0.3719806763285024
+     }
+    },
+    "rotation_30": {
+     "exactitude": 0.43950617283950616,
+     "macro_f1": 0.41968405915816015,
+     "rappels": {
+      "healthy": 0.0891089108910891,
+      "septoria": 0.8247422680412371,
+      "yellow_rust": 0.42995169082125606
+     }
+    },
+    "recadrage_0.8": {
+     "exactitude": 0.3432098765432099,
+     "macro_f1": 0.35937183149857815,
+     "rappels": {
+      "healthy": 0.04950495049504951,
+      "septoria": 0.4742268041237113,
+      "yellow_rust": 0.4251207729468599
+     }
+    },
+    "recadrage_0.6": {
+     "exactitude": 0.3432098765432099,
+     "macro_f1": 0.34670077258636,
+     "rappels": {
+      "healthy": 0.039603960396039604,
+      "septoria": 0.4020618556701031,
+      "yellow_rust": 0.463768115942029
+     }
+    }
+   },
+   "45": {
+    "intacte": {
+     "exactitude": 0.32839506172839505,
+     "macro_f1": 0.3917761762506218,
+     "rappels": {
+      "healthy": 0.1782178217821782,
+      "septoria": 0.5876288659793815,
+      "yellow_rust": 0.28019323671497587
+     }
+    },
+    "flou_1": {
+     "exactitude": 0.2716049382716049,
+     "macro_f1": 0.2573011103080714,
+     "rappels": {
+      "healthy": 0.04950495049504951,
+      "septoria": 0.7319587628865979,
+      "yellow_rust": 0.1642512077294686
+     }
+    },
+    "flou_2": {
+     "exactitude": 0.23703703703703705,
+     "macro_f1": 0.18563715651094292,
+     "rappels": {
+      "healthy": 0.019801980198019802,
+      "septoria": 0.8144329896907216,
+      "yellow_rust": 0.07246376811594203
+     }
+    },
+    "bruit_5": {
+     "exactitude": 0.34074074074074073,
+     "macro_f1": 0.3676162481628569,
+     "rappels": {
+      "healthy": 0.1188118811881188,
+      "septoria": 0.6907216494845361,
+      "yellow_rust": 0.28502415458937197
+     }
+    },
+    "bruit_10": {
+     "exactitude": 0.29876543209876544,
+     "macro_f1": 0.2828336471459148,
+     "rappels": {
+      "healthy": 0.039603960396039604,
+      "septoria": 0.7319587628865979,
+      "yellow_rust": 0.2222222222222222
+     }
+    },
+    "luminosite_0.7": {
+     "exactitude": 0.3308641975308642,
+     "macro_f1": 0.3966078436835409,
+     "rappels": {
+      "healthy": 0.21782178217821782,
+      "septoria": 0.5773195876288659,
+      "yellow_rust": 0.27053140096618356
+     }
+    },
+    "luminosite_1.3": {
+     "exactitude": 0.254320987654321,
+     "macro_f1": 0.2958252866986148,
+     "rappels": {
+      "healthy": 0.0891089108910891,
+      "septoria": 0.5360824742268041,
+      "yellow_rust": 0.2028985507246377
+     }
+    },
+    "contraste_0.7": {
+     "exactitude": 0.3308641975308642,
+     "macro_f1": 0.4060182416543923,
+     "rappels": {
+      "healthy": 0.2376237623762376,
+      "septoria": 0.5257731958762887,
+      "yellow_rust": 0.28502415458937197
+     }
+    },
+    "contraste_1.3": {
+     "exactitude": 0.28888888888888886,
+     "macro_f1": 0.3352280348759222,
+     "rappels": {
+      "healthy": 0.10891089108910891,
+      "septoria": 0.5773195876288659,
+      "yellow_rust": 0.24154589371980675
+     }
+    },
+    "jpeg_50": {
+     "exactitude": 0.362962962962963,
+     "macro_f1": 0.4073557878435927,
+     "rappels": {
+      "healthy": 0.19801980198019803,
+      "septoria": 0.7010309278350515,
+      "yellow_rust": 0.28502415458937197
+     }
+    },
+    "jpeg_20": {
+     "exactitude": 0.2839506172839506,
+     "macro_f1": 0.268117770344202,
+     "rappels": {
+      "healthy": 0.0594059405940594,
+      "septoria": 0.8144329896907216,
+      "yellow_rust": 0.14492753623188406
+     }
+    },
+    "rotation_15": {
+     "exactitude": 0.345679012345679,
+     "macro_f1": 0.360224626248967,
+     "rappels": {
+      "healthy": 0.12871287128712872,
+      "septoria": 0.7938144329896907,
+      "yellow_rust": 0.24154589371980675
+     }
+    },
+    "rotation_30": {
+     "exactitude": 0.3333333333333333,
+     "macro_f1": 0.3473802138209329,
+     "rappels": {
+      "healthy": 0.12871287128712872,
+      "septoria": 0.711340206185567,
+      "yellow_rust": 0.2560386473429952
+     }
+    },
+    "recadrage_0.8": {
+     "exactitude": 0.32839506172839505,
+     "macro_f1": 0.37329815456077403,
+     "rappels": {
+      "healthy": 0.12871287128712872,
+      "septoria": 0.5360824742268041,
+      "yellow_rust": 0.3285024154589372
+     }
+    },
+    "recadrage_0.6": {
+     "exactitude": 0.36049382716049383,
+     "macro_f1": 0.41430854079686613,
+     "rappels": {
+      "healthy": 0.1485148514851485,
+      "septoria": 0.5567010309278351,
+      "yellow_rust": 0.3719806763285024
+     }
+    }
+   },
+   "46": {
+    "intacte": {
+     "exactitude": 0.4567901234567901,
+     "macro_f1": 0.44117640559919574,
+     "rappels": {
+      "healthy": 0.10891089108910891,
+      "septoria": 0.7010309278350515,
+      "yellow_rust": 0.5120772946859904
+     }
+    },
+    "flou_1": {
+     "exactitude": 0.43950617283950616,
+     "macro_f1": 0.3651177904002381,
+     "rappels": {
+      "healthy": 0.039603960396039604,
+      "septoria": 0.9381443298969072,
+      "yellow_rust": 0.40096618357487923
+     }
+    },
+    "flou_2": {
+     "exactitude": 0.30864197530864196,
+     "macro_f1": 0.23466055943146993,
+     "rappels": {
+      "healthy": 0.0297029702970297,
+      "septoria": 0.9587628865979382,
+      "yellow_rust": 0.14009661835748793
+     }
+    },
+    "bruit_5": {
+     "exactitude": 0.45185185185185184,
+     "macro_f1": 0.3963320867761106,
+     "rappels": {
+      "healthy": 0.04950495049504951,
+      "septoria": 0.7216494845360825,
+      "yellow_rust": 0.5217391304347826
+     }
+    },
+    "bruit_10": {
+     "exactitude": 0.42962962962962964,
+     "macro_f1": 0.3682580318586608,
+     "rappels": {
+      "healthy": 0.04950495049504951,
+      "septoria": 0.8556701030927835,
+      "yellow_rust": 0.41545893719806765
+     }
+    },
+    "luminosite_0.7": {
+     "exactitude": 0.4666666666666667,
+     "macro_f1": 0.45306357612752884,
+     "rappels": {
+      "healthy": 0.13861386138613863,
+      "septoria": 0.6907216494845361,
+      "yellow_rust": 0.5217391304347826
+     }
+    },
+    "luminosite_1.3": {
+     "exactitude": 0.41728395061728396,
+     "macro_f1": 0.39409313428005016,
+     "rappels": {
+      "healthy": 0.0594059405940594,
+      "septoria": 0.7835051546391752,
+      "yellow_rust": 0.42028985507246375
+     }
+    },
+    "contraste_0.7": {
+     "exactitude": 0.4567901234567901,
+     "macro_f1": 0.45545183209500223,
+     "rappels": {
+      "healthy": 0.1485148514851485,
+      "septoria": 0.6185567010309279,
+      "yellow_rust": 0.5314009661835749
+     }
+    },
+    "contraste_1.3": {
+     "exactitude": 0.4246913580246914,
+     "macro_f1": 0.3948190858325265,
+     "rappels": {
+      "healthy": 0.0594059405940594,
+      "septoria": 0.7628865979381443,
+      "yellow_rust": 0.4444444444444444
+     }
+    },
+    "jpeg_50": {
+     "exactitude": 0.5185185185185185,
+     "macro_f1": 0.4760471551836682,
+     "rappels": {
+      "healthy": 0.13861386138613863,
+      "septoria": 0.8762886597938144,
+      "yellow_rust": 0.5362318840579711
+     }
+    },
+    "jpeg_20": {
+     "exactitude": 0.38271604938271603,
+     "macro_f1": 0.3203842172512572,
+     "rappels": {
+      "healthy": 0.04950495049504951,
+      "septoria": 0.9587628865979382,
+      "yellow_rust": 0.2753623188405797
+     }
+    },
+    "rotation_15": {
+     "exactitude": 0.45925925925925926,
+     "macro_f1": 0.421284379617713,
+     "rappels": {
+      "healthy": 0.07920792079207921,
+      "septoria": 0.7938144329896907,
+      "yellow_rust": 0.48792270531400966
+     }
+    },
+    "rotation_30": {
+     "exactitude": 0.48641975308641977,
+     "macro_f1": 0.44318138964727455,
+     "rappels": {
+      "healthy": 0.09900990099009901,
+      "septoria": 0.8556701030927835,
+      "yellow_rust": 0.5024154589371981
+     }
+    },
+    "recadrage_0.8": {
+     "exactitude": 0.4765432098765432,
+     "macro_f1": 0.44541629642757224,
+     "rappels": {
+      "healthy": 0.06930693069306931,
+      "septoria": 0.7422680412371134,
+      "yellow_rust": 0.5507246376811594
+     }
+    },
+    "recadrage_0.6": {
+     "exactitude": 0.4641975308641975,
+     "macro_f1": 0.4292271492012992,
+     "rappels": {
+      "healthy": 0.0594059405940594,
+      "septoria": 0.6701030927835051,
+      "yellow_rust": 0.5652173913043478
+     }
+    }
+   }
+  },
+  "synthese": {
+   "intacte": {
+    "exactitude": 0.3432098765432099,
+    "macro_f1": 0.37429913056257896,
+    "rappels": {
+     "healthy": 0.12673267326732673,
+     "septoria": 0.5443298969072166,
+     "yellow_rust": 0.3545893719806763
+    },
+    "baisse_macro_f1": 0.0,
+    "baisses_rappel": {
+     "healthy": 0.0,
+     "septoria": 0.0,
+     "yellow_rust": 0.0
+    },
+    "statut": "reference"
+   },
+   "flou_1": {
+    "exactitude": 0.3451851851851852,
+    "macro_f1": 0.31308890083135454,
+    "rappels": {
+     "healthy": 0.0792079207920792,
+     "septoria": 0.8226804123711341,
+     "yellow_rust": 0.25120772946859904
+    },
+    "baisse_macro_f1": 0.06121022973122442,
+    "baisses_rappel": {
+     "healthy": 0.04752475247524754,
+     "septoria": -0.27835051546391754,
+     "yellow_rust": 0.10338164251207727
+    },
+    "statut": "sensible"
+   },
+   "flou_2": {
+    "exactitude": 0.28691358024691355,
+    "macro_f1": 0.2329606154373361,
+    "rappels": {
+     "healthy": 0.05940594059405942,
+     "septoria": 0.8721649484536084,
+     "yellow_rust": 0.12367149758454106
+    },
+    "baisse_macro_f1": 0.14133851512524287,
+    "baisses_rappel": {
+     "healthy": 0.06732673267326732,
+     "septoria": -0.3278350515463918,
+     "yellow_rust": 0.23091787439613526
+    },
+    "statut": "sensible"
+   },
+   "bruit_5": {
+    "exactitude": 0.3525925925925926,
+    "macro_f1": 0.3496702210820377,
+    "rappels": {
+     "healthy": 0.08316831683168316,
+     "septoria": 0.6288659793814434,
+     "yellow_rust": 0.3545893719806763
+    },
+    "baisse_macro_f1": 0.02462890948054125,
+    "baisses_rappel": {
+     "healthy": 0.043564356435643575,
+     "septoria": -0.08453608247422684,
+     "yellow_rust": 0.0
+    },
+    "statut": "toleree"
+   },
+   "bruit_10": {
+    "exactitude": 0.34172839506172836,
+    "macro_f1": 0.3136159785557654,
+    "rappels": {
+     "healthy": 0.05544554455445545,
+     "septoria": 0.7278350515463918,
+     "yellow_rust": 0.3004830917874396
+    },
+    "baisse_macro_f1": 0.06068315200681357,
+    "baisses_rappel": {
+     "healthy": 0.07128712871287128,
+     "septoria": -0.18350515463917527,
+     "yellow_rust": 0.05410628019323671
+    },
+    "statut": "sensible"
+   },
+   "luminosite_0.7": {
+    "exactitude": 0.3358024691358025,
+    "macro_f1": 0.37622943233918216,
+    "rappels": {
+     "healthy": 0.16237623762376235,
+     "septoria": 0.48247422680412366,
+     "yellow_rust": 0.3516908212560387
+    },
+    "baisse_macro_f1": -0.0019303017766031938,
+    "baisses_rappel": {
+     "healthy": -0.03564356435643562,
+     "septoria": 0.0618556701030929,
+     "yellow_rust": 0.0028985507246376274
+    },
+    "statut": "toleree"
+   },
+   "luminosite_1.3": {
+    "exactitude": 0.30320987654320986,
+    "macro_f1": 0.3246757800254002,
+    "rappels": {
+     "healthy": 0.0792079207920792,
+     "septoria": 0.5670103092783505,
+     "yellow_rust": 0.2888888888888889
+    },
+    "baisse_macro_f1": 0.049623350537178756,
+    "baisses_rappel": {
+     "healthy": 0.04752475247524754,
+     "septoria": -0.02268041237113394,
+     "yellow_rust": 0.06570048309178739
+    },
+    "statut": "toleree"
+   },
+   "contraste_0.7": {
+    "exactitude": 0.3254320987654321,
+    "macro_f1": 0.3721127595933481,
+    "rappels": {
+     "healthy": 0.17623762376237623,
+     "septoria": 0.41030927835051545,
+     "yellow_rust": 0.35845410628019325
+    },
+    "baisse_macro_f1": 0.0021863709692308553,
+    "baisses_rappel": {
+     "healthy": -0.04950495049504949,
+     "septoria": 0.1340206185567011,
+     "yellow_rust": -0.0038647342995169476
+    },
+    "statut": "sensible"
+   },
+   "contraste_1.3": {
+    "exactitude": 0.32592592592592595,
+    "macro_f1": 0.3413026508282098,
+    "rappels": {
+     "healthy": 0.07920792079207921,
+     "septoria": 0.6061855670103092,
+     "yellow_rust": 0.314975845410628
+    },
+    "baisse_macro_f1": 0.032996479734369144,
+    "baisses_rappel": {
+     "healthy": 0.047524752475247525,
+     "septoria": -0.061855670103092675,
+     "yellow_rust": 0.039613526570048296
+    },
+    "statut": "toleree"
+   },
+   "jpeg_50": {
+    "exactitude": 0.43160493827160495,
+    "macro_f1": 0.44240853860393736,
+    "rappels": {
+     "healthy": 0.18217821782178217,
+     "septoria": 0.752577319587629,
+     "yellow_rust": 0.4028985507246377
+    },
+    "baisse_macro_f1": -0.0681094080413584,
+    "baisses_rappel": {
+     "healthy": -0.05544554455445544,
+     "septoria": -0.2082474226804124,
+     "yellow_rust": -0.0483091787439614
+    },
+    "statut": "toleree"
+   },
+   "jpeg_20": {
+    "exactitude": 0.3501234567901234,
+    "macro_f1": 0.32591331270750634,
+    "rappels": {
+     "healthy": 0.09702970297029703,
+     "septoria": 0.8577319587628865,
+     "yellow_rust": 0.2357487922705314
+    },
+    "baisse_macro_f1": 0.04838581785507262,
+    "baisses_rappel": {
+     "healthy": 0.0297029702970297,
+     "septoria": -0.31340206185567,
+     "yellow_rust": 0.11884057971014492
+    },
+    "statut": "sensible"
+   },
+   "rotation_15": {
+    "exactitude": 0.3728395061728395,
+    "macro_f1": 0.38303715953725714,
+    "rappels": {
+     "healthy": 0.12673267326732673,
+     "septoria": 0.7484536082474226,
+     "yellow_rust": 0.3169082125603865
+    },
+    "baisse_macro_f1": -0.00873802897467818,
+    "baisses_rappel": {
+     "healthy": 0.0,
+     "septoria": -0.20412371134020602,
+     "yellow_rust": 0.03768115942028982
+    },
+    "statut": "toleree"
+   },
+   "rotation_30": {
+    "exactitude": 0.3916049382716049,
+    "macro_f1": 0.3826200945495924,
+    "rappels": {
+     "healthy": 0.10495049504950496,
+     "septoria": 0.797938144329897,
+     "yellow_rust": 0.34106280193236715
+    },
+    "baisse_macro_f1": -0.00832096398701343,
+    "baisses_rappel": {
+     "healthy": 0.021782178217821774,
+     "septoria": -0.2536082474226804,
+     "yellow_rust": 0.01352657004830915
+    },
+    "statut": "toleree"
+   },
+   "recadrage_0.8": {
+    "exactitude": 0.3476543209876543,
+    "macro_f1": 0.3649308165834988,
+    "rappels": {
+     "healthy": 0.08514851485148514,
+     "septoria": 0.5298969072164949,
+     "yellow_rust": 0.3903381642512077
+    },
+    "baisse_macro_f1": 0.009368313979080167,
+    "baisses_rappel": {
+     "healthy": 0.04158415841584159,
+     "septoria": 0.01443298969072171,
+     "yellow_rust": -0.035748792270531404
+    },
+    "statut": "toleree"
+   },
+   "recadrage_0.6": {
+    "exactitude": 0.3437037037037037,
+    "macro_f1": 0.36001429159187626,
+    "rappels": {
+     "healthy": 0.07722772277227723,
+     "septoria": 0.4783505154639175,
+     "yellow_rust": 0.41062801932367143
+    },
+    "baisse_macro_f1": 0.014284838970702707,
+    "baisses_rappel": {
+     "healthy": 0.04950495049504951,
+     "septoria": 0.06597938144329907,
+     "yellow_rust": -0.05603864734299513
+    },
+    "statut": "toleree"
+   }
+  },
+  "seuils": {
+   "baisse_macro_f1": 0.05,
+   "baisse_rappel": 0.1
+  }
+ }
+}
