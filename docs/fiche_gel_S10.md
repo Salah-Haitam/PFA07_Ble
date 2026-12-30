@@ -15,7 +15,7 @@ Le script refuse de s'exécuter si l'une de ces empreintes a changé (SHA-256 ; 
 | Images déjà vues avant S10 | `out/getachew/images_vues_avant_s10.csv` | `ce65ba1ae7e248d2691b943ea9d00550c2c69ef9db95ac10845b57bf19e6d368` |
 | Température et seuil gelés (H5) | `out/s9/h5/calibration_gelee.json` | `691e31afcdf14f60ce8f0d4199f697dae4eeff1b1c97ab01cb9c2cd45b79cf9c` |
 | Script d'évaluation | `evaluer_getachew.py` | `e4ac8d6967d9317e1b71b03a8b4f6cbfa1709f6ddb29abc49e55387b3c7e00ad` |
-| Fichier de gel (toutes les empreintes et tous les paramètres) | `out/getachew/gel_s10.json` | voir le commit de cette fiche |
+| Fichier de gel (toutes les empreintes et tous les paramètres) | `out/getachew/gel_s10.json` | `41117e55f84525107368a8fdb4cfc0fcd0abae1445b67356cbaa0b0397f84993` |
 
 ## 2. Modèle retenu
 
