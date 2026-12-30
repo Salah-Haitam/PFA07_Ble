@@ -1,0 +1,288 @@
+{
+  "criteres": {
+    "baisse_macro_f1": 0.01,
+    "baisse_rappel": 0.03,
+    "concordance_classes": 0.98,
+    "ecart_proba_max": 0.05,
+    "concordance_abstention": 0.97,
+    "gain_taille_int8_vs_fp16": 0.4
+  },
+  "par_graine": {
+    "42": {
+      "modele_keras": "out/s9/campagne/reference/seed_42/degel/modele.keras",
+      "temperature": 1.8209906528782798,
+      "seuil_abstention": 0.36169640578640966,
+      "fp32": {
+        "fichier": "modele_fp32.tflite",
+        "sha256": "157d0b5ac3d84fb2e0aa61df55080a28b17f47e10baf31f8051c2f099b55e4ff",
+        "taille_octets": 11938244,
+        "macro_f1": 0.6546529338170377,
+        "baisse_macro_f1": 0.0,
+        "baisse_rappel_max": 0.0,
+        "concordance_classes": 1.0,
+        "ecart_proba_max": 0.0,
+        "moteur": "XNNPACK (defaut)",
+        "concordance_abstention": 1.0,
+        "benchmark_pc": [
+          "  min/max: 1.2 / 2.2 ms",
+          "  medianes par repetition: 1.4, 1.5, 1.5 ms",
+          "Traces brutes: out/s9/quantification/seed_42/benchmark_modele_fp32_4t.json"
+        ]
+      },
+      "fp16": {
+        "fichier": "modele_fp16.tflite",
+        "sha256": "c25dd52a8a81e0ca6f2f91ce3d78679a39be9ee5f8e0147ea1deaa16b39c4db2",
+        "taille_octets": 6048260,
+        "macro_f1": 0.6578086815955879,
+        "baisse_macro_f1": -0.003155747778550211,
+        "baisse_rappel_max": 0.0,
+        "concordance_classes": 0.9937888198757764,
+        "ecart_proba_max": 0.007884012531601259,
+        "moteur": "XNNPACK (defaut)",
+        "concordance_abstention": 0.9937888198757764,
+        "criteres_precision": true,
+        "benchmark_pc": [
+          "  min/max: 1.3 / 2.2 ms",
+          "  medianes par repetition: 1.4, 1.4, 1.4 ms",
+          "Traces brutes: out/s9/quantification/seed_42/benchmark_modele_fp16_4t.json"
+        ]
+      },
+      "int8": {
+        "fichier": "modele_int8.tflite",
+        "sha256": "7b2b0a2926fd37a0794ae48e61cb0b287e16f100de0494985899885733fdaec3",
+        "taille_octets": 3518808,
+        "macro_f1": 0.2211080918500695,
+        "baisse_macro_f1": 0.4335448419669682,
+        "baisse_rappel_max": 0.9,
+        "concordance_classes": 0.4906832298136646,
+        "ecart_proba_max": 0.9262921830585004,
+        "moteur": "noyaux LiteRT sans delegue (XNNPACK refuse le graphe)",
+        "concordance_abstention": 0.8819875776397516,
+        "criteres_precision": false,
+        "benchmark_pc": "echec : l/lib/python3.11/site-packages/tensorflow/lite/python/interpreter.py\", line 554, in allocate_tensors\n    return self._interpreter.AllocateTensors()\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: failed to create XNNPACK runtimeNode number 123 (TfLiteXNNPackDelegate) failed to prepare.\n"
+      },
+      "int8_gain_taille_vs_fp16": 0.4182115186847126
+    },
+    "43": {
+      "modele_keras": "out/s9/campagne/reference/seed_43/degel/modele.keras",
+      "temperature": 1.4646261384905068,
+      "seuil_abstention": 0.3463687599805136,
+      "fp32": {
+        "fichier": "modele_fp32.tflite",
+        "sha256": "41bc21fcfa4782562101a428e3af1417f0c680784a647617cdff0493e5572ba6",
+        "taille_octets": 11938244,
+        "macro_f1": 0.5941191306800959,
+        "baisse_macro_f1": 0.0,
+        "baisse_rappel_max": 0.0,
+        "concordance_classes": 1.0,
+        "ecart_proba_max": 0.0,
+        "moteur": "XNNPACK (defaut)",
+        "concordance_abstention": 1.0,
+        "benchmark_pc": [
+          "  min/max: 1.2 / 2.0 ms",
+          "  medianes par repetition: 1.5, 1.5, 1.4 ms",
+          "Traces brutes: out/s9/quantification/seed_43/benchmark_modele_fp32_4t.json"
+        ]
+      },
+      "fp16": {
+        "fichier": "modele_fp16.tflite",
+        "sha256": "fd952f7bea8b768c6cd34b2222af15c34c75ee124f87c0c46a2d93936aab9dbc",
+        "taille_octets": 6048260,
+        "macro_f1": 0.5941191306800959,
+        "baisse_macro_f1": 0.0,
+        "baisse_rappel_max": 0.0,
+        "concordance_classes": 1.0,
+        "ecart_proba_max": 0.006191142222159884,
+        "moteur": "XNNPACK (defaut)",
+        "concordance_abstention": 1.0,
+        "criteres_precision": true,
+        "benchmark_pc": [
+          "  min/max: 1.3 / 2.6 ms",
+          "  medianes par repetition: 1.5, 1.4, 1.5 ms",
+          "Traces brutes: out/s9/quantification/seed_43/benchmark_modele_fp16_4t.json"
+        ]
+      },
+      "int8": {
+        "fichier": "modele_int8.tflite",
+        "sha256": "d24e71944e2cc28979bea67fe93153d90c503ef4b7e7527d32f0ae6fbc13a1ec",
+        "taille_octets": 3518808,
+        "macro_f1": 0.21129781420765026,
+        "baisse_macro_f1": 0.38282131647244566,
+        "baisse_rappel_max": 0.85,
+        "concordance_classes": 0.5838509316770186,
+        "ecart_proba_max": 0.89458250384542,
+        "moteur": "noyaux LiteRT sans delegue (XNNPACK refuse le graphe)",
+        "concordance_abstention": 0.8695652173913043,
+        "criteres_precision": false,
+        "benchmark_pc": "echec : l/lib/python3.11/site-packages/tensorflow/lite/python/interpreter.py\", line 554, in allocate_tensors\n    return self._interpreter.AllocateTensors()\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: failed to create XNNPACK runtimeNode number 123 (TfLiteXNNPackDelegate) failed to prepare.\n"
+      },
+      "int8_gain_taille_vs_fp16": 0.4182115186847126
+    },
+    "44": {
+      "modele_keras": "out/s9/campagne/reference/seed_44/degel/modele.keras",
+      "temperature": 1.8424936904177767,
+      "seuil_abstention": 0.3533758122795464,
+      "fp32": {
+        "fichier": "modele_fp32.tflite",
+        "sha256": "bbc1b2f95ef6ac8bab964db8275810c8adf535fa387422423135ba60b4ee81ab",
+        "taille_octets": 11938244,
+        "macro_f1": 0.6286176224875916,
+        "baisse_macro_f1": 0.0,
+        "baisse_rappel_max": 0.0,
+        "concordance_classes": 1.0,
+        "ecart_proba_max": 0.0,
+        "moteur": "XNNPACK (defaut)",
+        "concordance_abstention": 1.0,
+        "benchmark_pc": [
+          "  min/max: 1.2 / 2.3 ms",
+          "  medianes par repetition: 1.4, 1.5, 1.4 ms",
+          "Traces brutes: out/s9/quantification/seed_44/benchmark_modele_fp32_4t.json"
+        ]
+      },
+      "fp16": {
+        "fichier": "modele_fp16.tflite",
+        "sha256": "51309749e2b4f19adc83e9b6e132f48a999965f38f4bc42d4b3610dd46b9fc01",
+        "taille_octets": 6048260,
+        "macro_f1": 0.6286176224875916,
+        "baisse_macro_f1": 0.0,
+        "baisse_rappel_max": 0.0,
+        "concordance_classes": 1.0,
+        "ecart_proba_max": 0.008642449997960489,
+        "moteur": "XNNPACK (defaut)",
+        "concordance_abstention": 0.9875776397515528,
+        "criteres_precision": true,
+        "benchmark_pc": [
+          "  min/max: 1.2 / 2.2 ms",
+          "  medianes par repetition: 1.4, 1.4, 1.4 ms",
+          "Traces brutes: out/s9/quantification/seed_44/benchmark_modele_fp16_4t.json"
+        ]
+      },
+      "int8": {
+        "fichier": "modele_int8.tflite",
+        "sha256": "48569d74d4ce77c1d76c0241e2d6b5d7ee293df0108b5750dcfcee1cfe1c1071",
+        "taille_octets": 3518808,
+        "macro_f1": 0.21595152620282257,
+        "baisse_macro_f1": 0.412666096284769,
+        "baisse_rappel_max": 0.85,
+        "concordance_classes": 0.45962732919254656,
+        "ecart_proba_max": 0.9306659758872211,
+        "moteur": "noyaux LiteRT sans delegue (XNNPACK refuse le graphe)",
+        "concordance_abstention": 0.8944099378881988,
+        "criteres_precision": false,
+        "benchmark_pc": "echec : l/lib/python3.11/site-packages/tensorflow/lite/python/interpreter.py\", line 554, in allocate_tensors\n    return self._interpreter.AllocateTensors()\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: failed to create XNNPACK runtimeNode number 123 (TfLiteXNNPackDelegate) failed to prepare.\n"
+      },
+      "int8_gain_taille_vs_fp16": 0.4182115186847126
+    },
+    "45": {
+      "modele_keras": "out/s9/campagne/reference/seed_45/degel/modele.keras",
+      "temperature": 1.6231651791795345,
+      "seuil_abstention": 0.36564959023476107,
+      "fp32": {
+        "fichier": "modele_fp32.tflite",
+        "sha256": "479b67ebafe369e48b01354b09fd468c1f5cd0de6caf93b1c40838e76b8ca3f9",
+        "taille_octets": 11938244,
+        "macro_f1": 0.6421482481864487,
+        "baisse_macro_f1": 0.0,
+        "baisse_rappel_max": 0.0,
+        "concordance_classes": 1.0,
+        "ecart_proba_max": 0.0,
+        "moteur": "XNNPACK (defaut)",
+        "concordance_abstention": 1.0,
+        "benchmark_pc": [
+          "  min/max: 1.4 / 6.1 ms",
+          "  medianes par repetition: 2.8, 1.6, 1.6 ms",
+          "Traces brutes: out/s9/quantification/seed_45/benchmark_modele_fp32_4t.json"
+        ]
+      },
+      "fp16": {
+        "fichier": "modele_fp16.tflite",
+        "sha256": "c84ed5b2b00a8f5550924d78b40fc0c2819c441472f032615eefbee897b6c967",
+        "taille_octets": 6048260,
+        "macro_f1": 0.6421482481864487,
+        "baisse_macro_f1": 0.0,
+        "baisse_rappel_max": 0.0,
+        "concordance_classes": 1.0,
+        "ecart_proba_max": 0.006884545360988925,
+        "moteur": "XNNPACK (defaut)",
+        "concordance_abstention": 0.9937888198757764,
+        "criteres_precision": true,
+        "benchmark_pc": [
+          "  min/max: 1.3 / 2.3 ms",
+          "  medianes par repetition: 1.5, 1.6, 1.6 ms",
+          "Traces brutes: out/s9/quantification/seed_45/benchmark_modele_fp16_4t.json"
+        ]
+      },
+      "int8": {
+        "fichier": "modele_int8.tflite",
+        "sha256": "4800c91b6714f3d634e4f357acfc64ce98a46ac0024676e090f49bba709c2acd",
+        "taille_octets": 3518808,
+        "macro_f1": 0.23725336636284697,
+        "baisse_macro_f1": 0.40489488182360167,
+        "baisse_rappel_max": 0.9,
+        "concordance_classes": 0.5217391304347826,
+        "ecart_proba_max": 0.8873364614487106,
+        "moteur": "noyaux LiteRT sans delegue (XNNPACK refuse le graphe)",
+        "concordance_abstention": 0.8695652173913043,
+        "criteres_precision": false,
+        "benchmark_pc": "echec : l/lib/python3.11/site-packages/tensorflow/lite/python/interpreter.py\", line 554, in allocate_tensors\n    return self._interpreter.AllocateTensors()\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: failed to create XNNPACK runtimeNode number 123 (TfLiteXNNPackDelegate) failed to prepare.\n"
+      },
+      "int8_gain_taille_vs_fp16": 0.4182115186847126
+    },
+    "46": {
+      "modele_keras": "out/s9/campagne/reference/seed_46/degel/modele.keras",
+      "temperature": 1.8391116283387932,
+      "seuil_abstention": 0.34622587479781786,
+      "fp32": {
+        "fichier": "modele_fp32.tflite",
+        "sha256": "da23978ff16d09e759eecd51388ca6203d234cb950095be1d95bff9d79eecb4c",
+        "taille_octets": 11938244,
+        "macro_f1": 0.6315424903032945,
+        "baisse_macro_f1": 0.0,
+        "baisse_rappel_max": 0.0,
+        "concordance_classes": 1.0,
+        "ecart_proba_max": 0.0,
+        "moteur": "XNNPACK (defaut)",
+        "concordance_abstention": 1.0,
+        "benchmark_pc": [
+          "  min/max: 1.6 / 5.7 ms",
+          "  medianes par repetition: 2.9, 2.9, 2.7 ms",
+          "Traces brutes: out/s9/quantification/seed_46/benchmark_modele_fp32_4t.json"
+        ]
+      },
+      "fp16": {
+        "fichier": "modele_fp16.tflite",
+        "sha256": "14e3b2166dc7698df0ea5d8c61a3cb3b1e8b86bc1b612bd1e3678cfcbded23cd",
+        "taille_octets": 6048260,
+        "macro_f1": 0.638890309992312,
+        "baisse_macro_f1": -0.007347819689017543,
+        "baisse_rappel_max": 0.0,
+        "concordance_classes": 0.9937888198757764,
+        "ecart_proba_max": 0.0066382566310917435,
+        "moteur": "XNNPACK (defaut)",
+        "concordance_abstention": 0.9937888198757764,
+        "criteres_precision": true,
+        "benchmark_pc": [
+          "  min/max: 2.8 / 6.3 ms",
+          "  medianes par repetition: 3.7, 3.7, 4.2 ms",
+          "Traces brutes: out/s9/quantification/seed_46/benchmark_modele_fp16_4t.json"
+        ]
+      },
+      "int8": {
+        "fichier": "modele_int8.tflite",
+        "sha256": "e496da2477944505bfa874a7ec98f0b4cf2683f8709a7919f94af8c1f55f177f",
+        "taille_octets": 3518808,
+        "macro_f1": 0.22689306234456738,
+        "baisse_macro_f1": 0.40464942795872705,
+        "baisse_rappel_max": 0.85,
+        "concordance_classes": 0.5527950310559007,
+        "ecart_proba_max": 0.8295448056765893,
+        "moteur": "noyaux LiteRT sans delegue (XNNPACK refuse le graphe)",
+        "concordance_abstention": 0.8944099378881988,
+        "criteres_precision": false,
+        "benchmark_pc": "echec : l/lib/python3.11/site-packages/tensorflow/lite/python/interpreter.py\", line 554, in allocate_tensors\n    return self._interpreter.AllocateTensors()\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: failed to create XNNPACK runtimeNode number 123 (TfLiteXNNPackDelegate) failed to prepare.\n"
+      },
+      "int8_gain_taille_vs_fp16": 0.4182115186847126
+    }
+  },
+  "choix": "FP16"
+}

@@ -45,3 +45,6 @@ out/s9/telephone/app/parite/tenseur_*.bin
 out/s9/telephone_a35/entrees/
 out/s9/telephone_a35/modeles/
 out/s9/telephone_a35/app/parite/tenseur_*.bin
+
+# modeles TFLite de la quantification S8 (105 Mo) : sha256 dans quantification.json
+out/s9/quantification/**/*.tflite

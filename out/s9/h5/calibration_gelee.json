@@ -1,0 +1,27 @@
+{
+  "42": {
+    "temperature": 1.8209906528782798,
+    "seuil_abstention": 0.36169640578640966,
+    "fichier_ajustement": "out/s9/campagne/reference/seed_42/degel/predictions_val.csv"
+  },
+  "43": {
+    "temperature": 1.4646261384905068,
+    "seuil_abstention": 0.3463687599805136,
+    "fichier_ajustement": "out/s9/campagne/reference/seed_43/degel/predictions_val.csv"
+  },
+  "44": {
+    "temperature": 1.8424936904177767,
+    "seuil_abstention": 0.3533758122795464,
+    "fichier_ajustement": "out/s9/campagne/reference/seed_44/degel/predictions_val.csv"
+  },
+  "45": {
+    "temperature": 1.6231651791795345,
+    "seuil_abstention": 0.36564959023476107,
+    "fichier_ajustement": "out/s9/campagne/reference/seed_45/degel/predictions_val.csv"
+  },
+  "46": {
+    "temperature": 1.8391116283387932,
+    "seuil_abstention": 0.34622587479781786,
+    "fichier_ajustement": "out/s9/campagne/reference/seed_46/degel/predictions_val.csv"
+  }
+}
