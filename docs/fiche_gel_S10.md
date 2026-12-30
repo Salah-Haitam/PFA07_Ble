@@ -14,8 +14,9 @@ Le script refuse de s'exécuter si l'une de ces empreintes a changé (SHA-256 ; 
 | Strate « fond de jean » (codes J / A / I) | `out/getachew/strate/codes.csv` | `70794ba042869fd19236a365886a67a64a58ced039e412eeac5150ffaa999ce2` |
 | Images déjà vues avant S10 | `out/getachew/images_vues_avant_s10.csv` | `ce65ba1ae7e248d2691b943ea9d00550c2c69ef9db95ac10845b57bf19e6d368` |
 | Température et seuil gelés (H5) | `out/s9/h5/calibration_gelee.json` | `691e31afcdf14f60ce8f0d4199f697dae4eeff1b1c97ab01cb9c2cd45b79cf9c` |
-| Script d'évaluation | `evaluer_getachew.py` | `e4ac8d6967d9317e1b71b03a8b4f6cbfa1709f6ddb29abc49e55387b3c7e00ad` |
-| Fichier de gel (toutes les empreintes et tous les paramètres) | `out/getachew/gel_s10.json` | `41117e55f84525107368a8fdb4cfc0fcd0abae1445b67356cbaa0b0397f84993` |
+| Script d'évaluation | `evaluer_getachew.py` | `2a3e8de4e083dd654bde1f222eb67c2aadef66267e67dec7d3c90c1a101c2b0e` |
+| Perturbations H2 (importées par le script, inchangées depuis S8) | `h2_robustesse.py` | `423e0622f4c0ef9ba42928a52641b776908170191d0c170c1ab4af9954e90e16` |
+| Fichier de gel (toutes les empreintes et tous les paramètres) | `out/getachew/gel_s10.json` | `72007334b4749c7277c37f190835041b529687a649b444455f72c5aea74c4e61` |
 
 ## 2. Modèle retenu
 
@@ -82,7 +83,8 @@ Pour chaque graine, puis en moyenne ± écart-type sur les 5 graines :
 - avec abstention (t gelé) : couverture et risque ;
 - sur les **405 images**, **sans les 32 images vues**, et **par strate** (J, A, I), avec et sans les images vues ;
 - IC 95 % de l'exactitude et du macro-F1 moyens, par bootstrap sur les groupes du manifeste (2 000 tirages, graine 20261230) ;
-- prédictions par image : `out/s10/getachew/predictions_seed_<g>.csv`.
+- prédictions par image : `out/s10/getachew/predictions_seed_<g>.csv` ;
+- **robustesse H2** (protocole v2, § 6 : la grille est appliquée « au test interne […], puis à Getachew en S10 ») : les 14 perturbations de `h2_robustesse.py`, sans modification, appliquées après l'orientation EXIF, avec le même modèle FP16. Pour chaque condition : exactitude, macro-F1 sur les classes présentes, rappels des 3 classes, baisse par rapport à l'image intacte, et statut « tolérée » ou « sensible » avec les seuils fixés d'avance (baisse de macro-F1 ≤ 0,05 ; aucune baisse de rappel > 0,10).
 
 Les résultats défavorables sont publiés tels quels. **Aucune retouche du modèle**, de T ou de t après lecture des résultats.
 
@@ -91,10 +93,10 @@ Les résultats défavorables sont publiés tels quels. **Aucune retouche du mod�
 - **une seule fois**, dans le conteneur `pfa07-gpu:2026-11-22`, avec `ACCORD_S10=oui python evaluer_getachew.py` ;
 - avant l'exécution, une ligne est ajoutée au journal `docs/journal_consultations_test.md` et commitée ;
 - le script vérifie toutes les empreintes du § 1. Il refuse de s'exécuter sans `ACCORD_S10=oui`, ou si `out/s10/getachew/resultats.json` existe déjà ;
-- il a été testé **seulement sur des images et des modèles synthétiques** (`python evaluer_getachew.py --test-synthetique DIR`). Ce test vérifie la rotation EXIF, les trois refus et le recalcul des mesures à partir des prédictions écrites. Aucune image de Getachew n'a été lue par le script.
+- il a été testé **seulement sur des images et des modèles synthétiques** (`python evaluer_getachew.py --test-synthetique DIR`). Ce test vérifie la rotation EXIF, les trois refus, le recalcul des mesures à partir des prédictions écrites, l'identité entre l'image intacte de H2 et celle de l'évaluation, et l'effet de chaque perturbation. Aucune image de Getachew n'a été lue par le script.
 
 ## 10. Accord de l'encadrant
 
-En donnant son accord, l'encadrant approuve l'ensemble de cette fiche : modèle, format, T et t, dictionnaire, prétraitement, absence d'exclusion, liste des images vues, strate et mesures rapportées. Il autorise ainsi l'évaluation unique sur Getachew.
+En donnant son accord, l'encadrant approuve l'ensemble de cette fiche : modèle, format, T et t, dictionnaire, prétraitement, absence d'exclusion, liste des images vues, strate, mesures rapportées et grille H2. Il autorise ainsi l'évaluation unique sur Getachew.
 
 ☐ Accord  ☐ Refus  ☐ Accord avec réserves : …………………………………………

@@ -12,6 +12,10 @@ Evaluation stricte (D05) : modele a 5 sorties ; une prediction brune ou oidium c
 graine puis en moyenne : exactitude, rappel / precision / F1 des 3 classes communes, macro-F1 sur ces 3 classes, part
 des predictions hors des 3 classes, matrice 3 x 5, couverture et risque avec abstention ; sur toutes les images, sans
 les images deja vues, et par strate (J / A / I) ; IC 95 % par bootstrap sur les groupes du manifeste.
+Robustesse H2 (protocole v2, § 6 : « la meme grille [...] puis a Getachew en S10 ») : les 14 perturbations de
+h2_robustesse.py (fonction perturber, inchangee), appliquees apres l'orientation EXIF, sur le meme modele FP16 ;
+exactitude, macro-F1 sur les classes presentes et rappels des 3 classes ; statut tolere / sensible avec les seuils
+fixes d'avance (baisse de macro-F1 <= 0,05, aucune baisse de rappel > 0,10).
 
 Gardes (mode reel) : variable ACCORD_S10=oui ; empreintes SHA-256 de tous les fichiers geles egales a celles de
 out/getachew/gel_s10.json ; refus si le dossier de sortie contient deja des resultats (une seule execution).
@@ -50,11 +54,27 @@ def orientation(p):
     return o
 
 
-def charger(chemin, img=224):
+def brute(chemin):
+    """Image decodee par TensorFlow (uint8, H x W x 3), orientation EXIF appliquee."""
     import tensorflow as tf
     x = tf.io.decode_image(tf.io.read_file(str(chemin)), channels=3, expand_animations=False).numpy()
-    x = np.rot90(x, k=ROT[orientation(chemin)])
-    return tf.image.resize(np.ascontiguousarray(x), (img, img)).numpy().astype(np.float32)
+    return np.ascontiguousarray(np.rot90(x, k=ROT[orientation(chemin)]))
+
+
+def pretraiter(chemins, img):
+    """Image intacte (float32) et les 14 perturbations H2, une image a la fois (les originaux 6000 x 4000 ne tiennent
+    pas tous en memoire). perturber(b, None) est exactement tf.image.resize bilineaire, comme la validation."""
+    import h2_robustesse as H2
+    n = len(chemins); X = np.empty((n, img, img, 3), np.float32)
+    XP = {nom: np.empty((n, img, img, 3), np.float32 if c[0] == "recadrage" else np.uint8) for nom, c in H2.CONDITIONS if c}
+    for i, ch in enumerate(chemins):
+        b = brute(ch); X[i] = H2.perturber(b, None, i, img)
+        for nom, c in H2.CONDITIONS:
+            if not c: continue
+            v = H2.perturber(b, c, i, img)
+            if XP[nom].dtype == np.uint8: assert (v == np.round(v)).all() and v.min() >= 0 and v.max() <= 255
+            XP[nom][i] = v
+    return X, XP, Path(H2.__file__).resolve()
 
 
 def executer(chemin, X):
@@ -135,7 +155,9 @@ def evaluer(a):
 
     y = np.array([IDX[r["classe_harmonisee"]] for r in man]); groupes = [r["groupe"] for r in man]
     strate = np.array([codes[r["id"]] for r in man]); vue = np.array([r["id"] in vues for r in man])
-    X = np.stack([charger(base / gel["racine_images"] / r["path"], gel["taille_entree"]) for r in man])
+    X, XP, fichier_h2 = pretraiter([base / gel["racine_images"] / r["path"] for r in man], gel["taille_entree"])
+    if "h2_robustesse.py" in gel["empreintes"]:
+        assert fichier_h2 == (base / "h2_robustesse.py").resolve(), "h2_robustesse.py importe n'est pas le fichier gele"
     out.mkdir(parents=True, exist_ok=True)
 
     sous = {"toutes": np.ones(len(man), bool), "sans_images_vues": ~vue}
@@ -168,6 +190,25 @@ def evaluer(a):
             m.update({c: {x: moy(lambda r, c=c, x=x: r[c][x]) for x in ("rappel", "precision", "f1")} for c in COMMUNES})
             m["couverture"] = moy(lambda r: r["abstention"]["couverture"]); m["risque"] = moy(lambda r: r["abstention"]["risque"])
         res["moyenne"][k] = m
+    # H2 : memes modeles, argmax (la temperature ne change pas la classe predite)
+    tout = np.ones(len(man), bool); h2 = {}
+    for g, rel in sorted(gel["modeles"].items()):
+        h2[g] = {}
+        for nom, Xc in [("intacte", X)] + list(XP.items()):
+            p = executer(base / rel, Xc).argmax(1); m = mesures(y, p, tout)
+            h2[g][nom] = {"exactitude": m["exactitude"], "macro_f1": m["macro_f1_classes_presentes"],
+                          "rappels": {c: m[c]["rappel"] for c in COMMUNES}}
+    synth = {}
+    for nom in h2[next(iter(h2))]:
+        synth[nom] = {x: float(np.mean([h2[g][nom][x] for g in h2])) for x in ("exactitude", "macro_f1")}
+        synth[nom]["rappels"] = {c: float(np.mean([h2[g][nom]["rappels"][c] for g in h2])) for c in COMMUNES}
+    ref = synth["intacte"]
+    for nom, s_ in synth.items():
+        s_["baisse_macro_f1"] = ref["macro_f1"] - s_["macro_f1"]
+        s_["baisses_rappel"] = {c: ref["rappels"][c] - s_["rappels"][c] for c in COMMUNES}
+        s_["statut"] = "reference" if nom == "intacte" else ("toleree" if s_["baisse_macro_f1"] <= 0.05 + 1e-12 and
+                                                            max(s_["baisses_rappel"].values()) <= 0.10 + 1e-12 else "sensible")
+    res["h2"] = {"par_graine": h2, "synthese": synth, "seuils": {"baisse_macro_f1": 0.05, "baisse_rappel": 0.10}}
     for k in ("toutes", "sans_images_vues"):
         res["ic95"][k] = bootstrap(groupes, y, P_toutes, sous[k], gel["bootstrap"]["n"], gel["bootstrap"]["graine"])
     (out / "resultats.json").write_text(json.dumps(res, indent=1, ensure_ascii=False), encoding="utf-8")
@@ -195,6 +236,12 @@ def rapport(res):
         L += [f"Graine {g}", "", "| vraie \\ predite | " + " | ".join(CLASSES) + " |", "|---" * (len(CLASSES) + 1) + "|"]
         for c, ligne in r["toutes"]["confusion"].items(): L.append(f"| {c} | " + " | ".join(str(ligne[q]) for q in CLASSES) + " |")
         L.append("")
+    if "h2" in res:
+        L += [f"Robustesse H2 ({res['n_images']} images, moyenne des graines ; macro-F1 sur les classes presentes) :", "",
+              "| Condition | exactitude | macro-F1 | baisse | plus forte baisse de rappel | statut |", "|---|---|---|---|---|---|"]
+        for nom, s_ in res["h2"]["synthese"].items():
+            pire = max(s_["baisses_rappel"].items(), key=lambda kv: kv[1])
+            L.append(f"| {nom} | {s_['exactitude']:.3f} | {s_['macro_f1']:.3f} | {s_['baisse_macro_f1']:+.3f} | {pire[1]:+.3f} ({pire[0]}) | {s_['statut']} |")
     return "\n".join(L) + "\n"
 
 
@@ -243,6 +290,12 @@ def test_synthetique(d):
            "bootstrap": {"n": 50, "graine": 1}, "empreintes": {f: sha(d / f) for f in fich}}
     (d / "gel.json").write_text(json.dumps(gel, indent=1), encoding="utf-8")
     ns = argparse.Namespace(base=str(d), gel="gel.json", synthetique=True)
+    # 3 bis. pretraitement H2 : l'image intacte est le redimensionnement de l'image orientee ; chaque perturbation la modifie
+    ch = [d / "img" / man[i]["path"] for i in (1, 2)]
+    X, XP, _ = pretraiter(ch, 224)
+    for j, c in enumerate(ch):
+        assert np.array_equal(X[j], tf.image.resize(brute(c), (224, 224)).numpy().astype(np.float32))
+    assert len(XP) == 14 and all(np.abs(v.astype(np.float32) - X).mean() > 0.1 for v in XP.values()), "perturbation sans effet"
     # 4. garde d'accord (mode reel sans ACCORD_S10) -> refus
     os.environ.pop("ACCORD_S10", None)
     try: evaluer(argparse.Namespace(base=str(d), gel="gel.json", synthetique=False)); raise AssertionError("garde accord")
@@ -264,10 +317,12 @@ def test_synthetique(d):
         assert ((pm >= 0.21) == acc).all()
         hors = np.isin(pp, [0, 2]).mean(); assert abs(res["par_graine"][g]["toutes"]["hors_classes_communes"] - hors) < 1e-12
     assert sum(res["effectifs_strate"].values()) == 36
+    h = res["h2"]["synthese"]; assert len(h) == 15 and h["intacte"]["baisse_macro_f1"] == 0
+    assert abs(h["intacte"]["exactitude"] - np.mean([res["par_graine"][g]["toutes"]["exactitude"] for g in modeles])) < 1e-12
     # 7. seconde execution -> refus
     try: evaluer(ns); raise AssertionError("garde execution unique")
     except SystemExit as e: assert "une seule execution" in str(e)
-    print("TEST SYNTHETIQUE : OK (orientation EXIF, gardes accord / empreintes / execution unique, mesures recalculees)")
+    print("TEST SYNTHETIQUE : OK (orientation EXIF, gardes accord / empreintes / execution unique, mesures recalculees, H2)")
 
 
 if __name__ == "__main__":
