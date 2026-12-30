@@ -90,6 +90,8 @@ Les résultats défavorables sont publiés tels quels. **Aucune retouche du mod�
 
 ## 9. Exécution
 
+**Condition préalable, en plus de l'accord sur cette fiche :** le rejeu de la campagne par un **autre opérateur** (R4, mode d'emploi `docs/rejeu_independant.md`) doit être fait **avant** S10, comme le prévoit la question Q3 de la fiche d'accord de la campagne S8. Il n'est pas encore fait. L'évaluation sur Getachew attend donc ces deux conditions.
+
 - **une seule fois**, dans le conteneur `pfa07-gpu:2026-11-22`, avec `ACCORD_S10=oui python evaluer_getachew.py` ;
 - avant l'exécution, une ligne est ajoutée au journal `docs/journal_consultations_test.md` et commitée ;
 - le script vérifie toutes les empreintes du § 1. Il refuse de s'exécuter sans `ACCORD_S10=oui`, ou si `out/s10/getachew/resultats.json` existe déjà ;
@@ -97,6 +99,6 @@ Les résultats défavorables sont publiés tels quels. **Aucune retouche du mod�
 
 ## 10. Accord de l'encadrant
 
-En donnant son accord, l'encadrant approuve l'ensemble de cette fiche : modèle, format, T et t, dictionnaire, prétraitement, absence d'exclusion, liste des images vues, strate, mesures rapportées et grille H2. Il autorise ainsi l'évaluation unique sur Getachew.
+En donnant son accord, l'encadrant approuve l'ensemble de cette fiche : modèle, format, T et t, dictionnaire, prétraitement, absence d'exclusion, liste des images vues, strate, mesures rapportées et grille H2. Il autorise ainsi l'évaluation unique sur Getachew, qui sera lancée après le rejeu R4 (§ 9).
 
 ☐ Accord  ☐ Refus  ☐ Accord avec réserves : …………………………………………
