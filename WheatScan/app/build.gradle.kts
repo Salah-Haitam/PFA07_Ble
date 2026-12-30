@@ -78,6 +78,7 @@ dependencies {
     implementation("com.google.ai.edge.litert:litert:1.4.2")
 
     testImplementation("junit:junit:4.13.2")
+    testImplementation("org.json:json:20240303")   // tests JVM seulement : org.json est fourni par Android
     androidTestImplementation("androidx.test.ext:junit:1.2.1")
     androidTestImplementation("androidx.test:runner:1.6.2")
     androidTestImplementation("junit:junit:4.13.2")
