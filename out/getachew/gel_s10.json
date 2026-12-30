@@ -1,0 +1,35 @@
+{
+ "fiche": "docs/fiche_gel_S10.md",
+ "manifeste": "out/getachew/manifeste_externe_final.csv",
+ "strate": "out/getachew/strate/codes.csv",
+ "vues": "out/getachew/images_vues_avant_s10.csv",
+ "calibration": "out/s9/h5/calibration_gelee.json",
+ "racine_images": "data/getachew",
+ "taille_entree": 224,
+ "n_images": 405,
+ "modeles": {
+  "42": "out/s9/quantification/seed_42/modele_fp16.tflite",
+  "43": "out/s9/quantification/seed_43/modele_fp16.tflite",
+  "44": "out/s9/quantification/seed_44/modele_fp16.tflite",
+  "45": "out/s9/quantification/seed_45/modele_fp16.tflite",
+  "46": "out/s9/quantification/seed_46/modele_fp16.tflite"
+ },
+ "sortie": "out/s10/getachew",
+ "bootstrap": {
+  "n": 2000,
+  "graine": 20261230
+ },
+ "pretraitement": "decodage TensorFlow, orientation EXIF appliquee (tags 3, 6, 8), redimensionnement bilineaire 224 x 224 sans recadrage",
+ "empreintes": {
+  "out/getachew/manifeste_externe_final.csv": "79f0525ef8d2bf714242138430173f684f9932bbddff0d4ea86848a039177c9f",
+  "out/getachew/strate/codes.csv": "70794ba042869fd19236a365886a67a64a58ced039e412eeac5150ffaa999ce2",
+  "out/getachew/images_vues_avant_s10.csv": "ce65ba1ae7e248d2691b943ea9d00550c2c69ef9db95ac10845b57bf19e6d368",
+  "out/s9/h5/calibration_gelee.json": "691e31afcdf14f60ce8f0d4199f697dae4eeff1b1c97ab01cb9c2cd45b79cf9c",
+  "evaluer_getachew.py": "e4ac8d6967d9317e1b71b03a8b4f6cbfa1709f6ddb29abc49e55387b3c7e00ad",
+  "out/s9/quantification/seed_42/modele_fp16.tflite": "c25dd52a8a81e0ca6f2f91ce3d78679a39be9ee5f8e0147ea1deaa16b39c4db2",
+  "out/s9/quantification/seed_43/modele_fp16.tflite": "fd952f7bea8b768c6cd34b2222af15c34c75ee124f87c0c46a2d93936aab9dbc",
+  "out/s9/quantification/seed_44/modele_fp16.tflite": "51309749e2b4f19adc83e9b6e132f48a999965f38f4bc42d4b3610dd46b9fc01",
+  "out/s9/quantification/seed_45/modele_fp16.tflite": "c84ed5b2b00a8f5550924d78b40fc0c2819c441472f032615eefbee897b6c967",
+  "out/s9/quantification/seed_46/modele_fp16.tflite": "14e3b2166dc7698df0ea5d8c61a3cb3b1e8b86bc1b612bd1e3678cfcbded23cd"
+ }
+}
