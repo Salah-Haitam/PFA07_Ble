@@ -1,0 +1,42 @@
+.outils_android/benchmark_model: 1 file pushed, 0 skipped. 71.4 MB/s (7170632 bytes in 0.096s)
+out/s9/telephone_a35/modeles/.\: 3 files pushed, 0 skipped. 38.8 MB/s (21505312 bytes in 0.528s)
+out/s9/telephone_a35/entrees/.\: 50 files pushed, 0 skipped. 43.5 MB/s (30105600 bytes in 0.660s)
+out/s9/telephone_a35/essai_telephone.sh: 1 file pushed, 0 skipped. 13.9 MB/s (2999 bytes in 0.000s)
+50
+total 28043
+-rwxr-xr-x 1 shell shell  7170632 2026-11-29 17:07 benchmark_model
+drwxrwxrwx 2 shell shell     3452 2026-12-30 13:30 entrees
+-rw-rw-rw- 1 shell shell     2999 2026-12-30 13:30 essai_telephone.sh
+-rw-rw-rw- 1 shell shell  6048260 2026-12-30 13:30 modele_fp16.tflite
+-rw-rw-rw- 1 shell shell 11938244 2026-12-30 13:30 modele_fp32.tflite
+-rw-rw-rw- 1 shell shell  3518808 2026-12-30 13:30 modele_int8.tflite
+== session 1 : 13:30:44
+Failed to write while dumping service power: Broken pipe
+fp32 fait
+fp16 fait
+int8 fait
+Failed to write while dumping service power: Broken pipe
+session 1 finie
+== repos 300 s
+== session 2 : 13:40:03
+Failed to write while dumping service power: Broken pipe
+fp32 fait
+fp16 fait
+int8 fait
+Failed to write while dumping service power: Broken pipe
+session 2 finie
+== repos 300 s
+== session 3 : 13:49:21
+Failed to write while dumping service power: Broken pipe
+fp32 fait
+fp16 fait
+int8 fait
+Failed to write while dumping service power: Broken pipe
+session 3 finie
+/data/local/tmp/pfa07_s9/session_1/: 312 files pulled, 0 skipped. 0.2 MB/s (291921 bytes in 1.151s)
+/data/local/tmp/pfa07_s9/session_2/: 312 files pulled, 0 skipped. 0.2 MB/s (291630 bytes in 1.142s)
+/data/local/tmp/pfa07_s9/session_3/: 312 files pulled, 0 skipped. 0.3 MB/s (292492 bytes in 0.893s)
+== recupere : session_1
+session_2
+session_3
+code 0

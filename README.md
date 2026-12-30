@@ -61,6 +61,7 @@ projet/
 │   ├── e0_seances60/             E0 réentraîné sur la partition par séance (R4)
 │   ├── e0_publie_2026-11-14/     E0 tel que publié dans le livrable S3–S4 (référence historique)
 │   ├── s9/telephone/             mesures exploratoires sur le Galaxy A52 : moteur (resultat.md) et application (resultat_app.md)
+│   ├── s9/telephone_a35/         mêmes mesures sur le Galaxy A35 (D24, changement de téléphone)
 │   └── journal_execution.txt     dernier journal de reproduire.py
 └── docs/
     ├── avenant_R1_changement_culture.md   R1 (à signer)
@@ -71,8 +72,9 @@ projet/
     ├── protocole_S8_v2.md                 protocole S8 révisé après l'expertise S8 (la version 1 est conservée)
     ├── protocole_S8_v3.md                 protocole S8 révisé après l'expertise S9 (partition D22 ; v1 et v2 conservées)
     ├── decision_D22_partition_composantes.md   écart à D14 : partition par composantes (proposée)
-    ├── registre_decisions_suite.md        décisions postérieures au registre gelé du 06/12 (D21 à D23)
+    ├── registre_decisions_suite.md        décisions postérieures au registre gelé du 06/12 (D21 à D24)
     ├── avenant_S8_v3_telephone.md         mesures exploratoires sur le Galaxy A52 et application WheatScan (D23)
+    ├── avenant_D24_telephone_A35.md       mêmes mesures sur le Galaxy A35 (D24)
     ├── methode_R3_inspection.md           inspection des paires limites (R3, D17 à D20)
     ├── methode_R3_revue_humaine.md        revue humaine des 60 paires R3 (D21)
     ├── registre_decisions.md              décisions D01–D20 et règles de modification du protocole
@@ -186,6 +188,19 @@ Avenant au protocole : `docs/avenant_S8_v3_telephone.md` (D23). Modèle : E1 dé
 | Application : chaîne complète (médiane) | 48 ms, dont 20 ms d'inférence | idem |
 
 L'application est décrite dans `WheatScan/README.md`.
+
+**Changement de téléphone (30/12, D24).** Le Galaxy A52 n'étant plus disponible, les mêmes mesures ont été refaites à l'identique sur un **Galaxy A35 5G** (SM-A356E, Exynos 1380, Android 17), selon `docs/avenant_D24_telephone_A35.md`, écrit avant la mesure. Résultats : `out/s9/telephone_a35/resultat.md` et `resultat_app.md`. Les deux téléphones ne sont pas comparés pour choisir.
+
+| Mesure | Galaxy A52 (24/12) | Galaxy A35 (30/12) |
+|---|---|---|
+| FP32 et FP16 : classes identiques au PC, 3 sessions | 50/50 | 50/50 |
+| Écart max. des probabilités FP32 / FP16 | 2,0e-6 / 2,3e-6 | 2,6e-6 / 2,1e-6 |
+| Sorties identiques d'une session à l'autre | oui (écart 0) | FP32 / FP16 : écart des logits ≤ 9,1e-6 ; INT8 : 0 |
+| INT8 | non conforme : 45/50, 25/50 justes | non conforme : 45/50, 25/50 justes |
+| Latence médiane FP32, 4 threads / 1 thread | 11 à 12 ms / 19 ms | 8,4 à 13,8 ms / 21 à 22 ms |
+| Mémoire max. FP32 / FP16 / INT8 | 38 / 32 / 14 Mo | 41 à 44 / 36 à 38 / 14 à 17 Mo |
+| Application : tenseur, classes, écart des probabilités | 0 niveau, 50/50, 2,0e-6 | 0 niveau, 50/50, 1,4e-6 |
+| Application : chaîne complète (médiane), dont inférence | 48 ms, dont 20 ms | 60 ms, dont 24 ms |
 
 ## Application Android
 
