@@ -8,11 +8,18 @@ Application Android native du projet PFA 07 (EMSI). Elle reconnaît 5 classes à
 
 | Écran | Contenu |
 |---|---|
-| Accueil | Deux boutons : « Prendre une photo » et « Choisir depuis la galerie ». La mention « Fonctionne hors ligne » rappelle que rien n'est envoyé. |
-| Appareil photo | Aperçu CameraX en plein écran, cadre vert de 70 % de la largeur, déclencheur rond et bouton retour. Avant la première demande d'accès à la caméra, un écran explique pourquoi elle est nécessaire. |
-| Résultat | La photo, la classe prédite et sa probabilité calibrée, les 2 autres possibilités et des « Détails techniques » : les 5 classes, la latence et le modèle. Si la probabilité calibrée est inférieure à **t = 0,3617**, l'écran affiche « Diagnostic incertain » et **aucune maladie** : le modèle s'abstient et demande une autre photo. |
+| Accueil | Nombre d'analyses de la semaine (depuis lundi), feuille animée, pastille « Modèle prêt · hors ligne » affichée seulement quand le modèle est chargé, boutons « Diagnostiquer », « Galerie » et « Mes fiches ». |
+| Appareil photo | Aperçu CameraX, cadre vert de 72 % de la largeur, pastille « Lumière correcte », « Trop sombre » ou « Trop clair », niveau à bulle, galerie, déclencheur et flash. Avant la première demande d'accès à la caméra, un écran explique pourquoi elle est nécessaire. |
+| Résultat | Photo, durée mesurée du modèle, classe et nom latin, « Score du modèle » (barre verte au-dessus de 70 %, orange en dessous), avertissement, fiche de la maladie avec sa source, 2 autres possibilités, « Détails techniques » et partage. Si le score est inférieur à **t = 0,3617**, l'écran affiche « Diagnostic incertain », **sans maladie, ni fiche, ni partage**. |
+| Mes fiches | Les 100 derniers diagnostics, le plus récent en premier. Un appui rouvre le résultat ; la suppression demande une confirmation. Les analyses incertaines et les photos rejetées ne sont ni enregistrées ni comptées. |
 
-**Contrôle de qualité.** Avant le diagnostic, l'application rejette une photo trop sombre, trop claire ou uniforme. La raison : le premier modèle embarqué répondait « Septoriose à 99,6 % » pour une photo entièrement noire. Les seuils (luminance moyenne < 25 ou > 235, écart-type < 10) ne rejettent aucune des 999 images du jeu Long 2023.
+L'interface suit la maquette `../docs/maquette_finale.html`, en thème clair et sombre.
+
+**Données.** Les fiches (un fichier JSON et des photos réduites) restent dans le stockage privé de l'application. Rien n'est envoyé. « Partager » ouvre la feuille de partage d'Android : c'est l'utilisateur qui choisit le destinataire. La photo partagée est recompressée, donc sans position GPS.
+
+**Textes des maladies.** Ils résument les sources affichées dans l'application, sans chiffre, ni gravité, ni perte de rendement : [rouille brune](https://extensionpubs.unl.edu/publication/g2180/na/html/view), [rouille jaune](https://extension.usu.edu/crops/research/wheat-stripe-rust), [septoriose](https://ohioline.osu.edu/factsheet/plpath-cer-07), [oïdium](https://ohioline.osu.edu/factsheet/plpath-cer-11). **Ils n'ont pas été relus par un agronome.**
+
+**Contrôle de qualité.** Avant le diagnostic, l'application rejette une photo trop sombre, trop claire ou uniforme. La raison : le premier modèle embarqué répondait « Septoriose à 99,6 % » pour une photo entièrement noire. Les seuils (luminance moyenne < 25 ou > 235, écart-type < 10) ne rejettent aucune des 999 images du jeu Long 2023. La pastille de lumière de la caméra utilise les mêmes limites.
 
 ## Le modèle
 
@@ -36,16 +43,18 @@ Le contrat est décrit dans `app/src/main/assets/modele.json`. **Pour changer de
 - l'orientation EXIF est appliquée.
 
 C'est vérifié de deux façons :
-- **Tests unitaires** (`app/src/test`) : sur la JVM, le bilinéaire est égal au bit près aux valeurs de TensorFlow. Les 8 orientations EXIF, le softmax calibré et la règle d'abstention sont aussi testés.
-- **Test de parité sur le téléphone** (`app/src/androidTest/.../PariteTest.kt`). Les 50 images du lot de parité du projet passent par le vrai pipeline de l'application. Résultat sur le Galaxy A52 (`../out/s9/telephone/resultat_app.md`) : le tenseur d'entrée est **identique au bit près** à celui de TensorFlow sur PC, l'écart des probabilités vaut 2e-6 et les classes concordent à **50/50**.
+- **Tests unitaires** (`app/src/test`) : sur la JVM, le bilinéaire est égal au bit près aux valeurs de TensorFlow. Les 8 orientations EXIF, le softmax calibré, la règle d'abstention, les seuils du score, le compteur de la semaine et la limite de 100 fiches sont aussi testés.
+- **Test de parité sur le téléphone** (`app/src/androidTest/.../PariteTest.kt`). Les 50 images du lot de parité du projet passent par le vrai pipeline de l'application. Résultat sur le Galaxy A35 (`../out/s9/telephone_final_a35/resultat_app.md`) : le tenseur d'entrée est **identique au bit près** à celui de TensorFlow sur PC, l'écart des probabilités vaut 2e-6 et les classes concordent à **50/50**.
 
-## Performances mesurées avec le modèle précédent (E1 D14, FP32 ; Samsung Galaxy A52, Android 14)
+## Performances mesurées (modèle embarqué, FP16 ; Samsung Galaxy A35, Android 17)
 
 | Étape | Durée (médiane) |
 |---|---|
-| Inférence (LiteRT, XNNPACK, 4 threads) | 20 ms |
-| Chaîne complète sur une image de validation (PNG → logits) | 48 ms |
-| Photo de l'appareil (960 × 1280) : décodage, EXIF et redimensionnement, version release | ≈ 100 ms |
+| Inférence dans l'application (LiteRT, XNNPACK, 4 threads) | 24 ms |
+| Décodage, EXIF et redimensionnement d'une image de validation | 35 ms |
+| Chaîne complète (PNG → logits) | 60 ms |
+
+Mesures faites avec la version 1.1 en compilation de débogage ; l'affichage n'est pas compté. La refonte 1.2 ne touche pas au dossier `ml/`, et ses 200 sorties du test de parité sont identiques octet par octet.
 
 ## Compiler et installer
 
@@ -70,13 +79,13 @@ L'APK release est signé avec la clé de débogage locale. Cela suffit pour une 
 
 ### Tests
 ```bash
-./gradlew testDebugUnitTest                       # tests JVM (bilineaire, EXIF, softmax calibre, abstention)
+./gradlew testDebugUnitTest                       # tests JVM (pretraitement, abstention, score, fiches, lumiere, niveau)
 
 # parite sur le telephone (depuis le dossier projet/) :
 python preparer_parite_app.py --lot out/s9/telephone_final_a35/lot_parite.csv   # copie les 50 PNG du lot (SHA-256 verifies)
 cd WheatScan && ./gradlew installDebug installDebugAndroidTest && cd ..
 adb shell am instrument -w -e class ma.emsi.wheatscan.PariteTest ma.emsi.wheatscan.test/androidx.test.runner.AndroidJUnitRunner
-adb exec-out run-as ma.emsi.wheatscan tar cf - files/parite > parite.tar   # puis extraire dans out/s9/telephone_final_a35/app/
+adb exec-out run-as ma.emsi.wheatscan tar c -C files parite > parite.tar   # puis extraire dans out/s9/telephone_final_a35/app/
 python mesures_telephone.py comparer-app --modele-final --format-app fp16 --out out/s9/telephone_final_a35 \
     --appareil "Samsung Galaxy A35 5G" --avenant docs/avenant_D26_modele_final_telephone.md
 ```
@@ -86,14 +95,19 @@ python mesures_telephone.py comparer-app --modele-final --format-app fp16 --out 
 ```
 app/src/main/java/ma/emsi/wheatscan/
 ├── MainActivity.kt                 point d'entrée, thème, navigation
-├── navigation/AppNavigation.kt     accueil → appareil photo → résultat
+├── navigation/AppNavigation.kt     accueil, appareil photo, résultat, mes fiches
 ├── ml/
 │   ├── TFLiteClassifier.kt         interpréteur unique (singleton), softmax calibré, tri, latence
 │   ├── Pretraitement.kt            décodage, EXIF, bilinéaire TensorFlow, contrôle qualité
 │   └── Prediction.kt               Prediction, Diagnostic
+├── donnees/                        Fiche (JSON, compteur de la semaine), DepotFiches (stockage privé, 100 au plus)
+├── partage/Partage.kt              feuille de partage d'Android (FileProvider)
 └── ui/
-    ├── WheatScanViewModel.kt       état de l'analyse ; libère l'interpréteur dans onCleared
-    ├── screens/                    HomeScreen, CameraScreen, ResultScreen
+    ├── WheatScanViewModel.kt       état de l'analyse et fiches ; libère l'interpréteur dans onCleared
+    ├── camera/                     mesure de la lumière, niveau à bulle
+    ├── composants/                 feuille en Canvas, icônes, effet verre, animations désactivables
+    ├── contenu/                    seuils du score, textes des maladies et sources
+    ├── screens/                    HomeScreen, CameraScreen, ResultScreen, FichesScreen
     └── theme/                      Color, Theme (clair et sombre), Typography
 ```
 
@@ -104,7 +118,7 @@ app/src/main/java/ma/emsi/wheatscan/
 | **LiteRT 1.4.2** (`com.google.ai.edge.litert:litert`) au lieu de `org.tensorflow:tensorflow-lite:2.14.0` | LiteRT est le nouveau nom de TensorFlow Lite, avec la même API `org.tensorflow.lite.Interpreter`. La version 2.14 est trop ancienne pour un modèle converti avec TensorFlow 2.21. |
 | Sélecteur de photos Android pour la galerie | Aucune permission de stockage n'est nécessaire. Le sélecteur est rétroporté jusqu'à Android 8. La seule permission demandée est la caméra. |
 | Photo en 1280 × 960 | Cette taille est proche de celle des images d'entraînement (environ 700 × 950). Elle évite de décoder des photos de 12 Mpx, que le modèle réduit de toute façon à 224 × 224. |
-| Polices Inter et Space Grotesk embarquées (`res/font`, licence SIL OFL 1.1) | Elles ne nécessitent aucun téléchargement, donc l'application reste hors ligne. |
+| Polices Inter et Fraunces embarquées (`res/font`, licence SIL OFL 1.1) | Elles ne nécessitent aucun téléchargement, donc l'application reste hors ligne. |
 
 ## Limites
 
@@ -112,5 +126,5 @@ app/src/main/java/ma/emsi/wheatscan/
 - Les pourcentages sont calibrés par une température ajustée sur la validation. Cette calibration ne se transfère pas bien : sur le test interne, elle dégrade l'erreur de calibration (0,08 → 0,14). Une forte probabilité n'est donc pas une garantie.
 - Le modèle est sensible au flou et à la compression JPEG forte ; l'application ne contrôle pas encore la netteté.
 - Le modèle ne sait pas dire « ce n'est pas une feuille de blé ». Le contrôle de qualité n'écarte que les photos inutilisables (noire, blanche, uniforme).
-- Le modèle n'a pas encore été évalué sur un corpus externe, ni au champ.
+- **Sur le corpus externe Getachew, l'exactitude n'est que de 34 %** (moyenne de 5 graines, `../out/s10/getachew/resultats.md`). Environ une feuille saine sur huit y est reconnue. Le modèle n'a pas été évalué au champ.
 - Le cadre vert sert seulement à cadrer la photo : le modèle analyse l'image entière, comme à l'entraînement.

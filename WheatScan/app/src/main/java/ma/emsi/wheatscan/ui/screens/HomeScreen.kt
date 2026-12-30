@@ -136,13 +136,13 @@ private fun DrawScope.fond() {
     val decalage = size.height * 0.088f   // tan(10 degres) / 2
     drawRect(
         Brush.linearGradient(
-            0f to VertNuit, 0.22f to VertForet, 0.50f to Color(0xFF3F6B33), 0.76f to Color(0xFF446F31),
+            0f to VertNuit, 0.22f to VertForet, 0.50f to Color(0xFF3B6531), 0.76f to Color(0xFF406A2F),
             0.88f to VertOr, 0.96f to OrBle, 1f to OrLumiere,
             start = Offset(size.width / 2 - decalage, 0f), end = Offset(size.width / 2 + decalage, size.height),
         )
     )
     val rHaut = size.width * 0.75f; val haut = Offset(size.width * 0.95f, size.height * 0.22f)
-    drawCircle(Brush.radialGradient(listOf(OrLumiere.copy(alpha = 0.26f), Color.Transparent), haut, rHaut), rHaut, haut)
+    drawCircle(Brush.radialGradient(listOf(OrLumiere.copy(alpha = 0.20f), Color.Transparent), haut, rHaut), rHaut, haut)
     val rBas = size.width * 0.7f; val bas = Offset(size.width * 0.1f, size.height * 0.86f)
     drawCircle(Brush.radialGradient(listOf(VertForet.copy(alpha = 0.5f), Color.Transparent), bas, rBas), rBas, bas)
 }
@@ -161,7 +161,8 @@ private fun Logo() {
 @Composable
 private fun CarteSemaine(n: Int?, onFiches: () -> Unit) {
     Row(
-        Modifier.fillMaxWidth().verre(RoundedCornerShape(18.dp))
+        // Voile plus leger que les 14 % de la maquette : contraste du texte d'au moins 4,5:1
+        Modifier.fillMaxWidth().verre(RoundedCornerShape(18.dp), fond = Color.White.copy(alpha = 0.07f))
             .clickable(onClickLabel = "Ouvrir mes fiches", role = Role.Button, onClick = onFiches)
             .heightIn(min = 64.dp).padding(horizontal = 17.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -179,7 +180,7 @@ private fun CarteSemaine(n: Int?, onFiches: () -> Unit) {
                         if (n == 1) "feuille analysée" else "feuilles analysées",
                         style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold, color = Ivoire,
                     )
-                    Text("cette semaine", style = MaterialTheme.typography.bodySmall, color = Ivoire.copy(alpha = 0.92f))
+                    Text("cette semaine", style = MaterialTheme.typography.bodySmall, color = Ivoire)
                 }
             }
         }
@@ -204,7 +205,7 @@ private fun PastilleModele(pret: Boolean) {
     val anime = animationsActives()
     AnimatedVisibility(pret, enter = if (anime) fadeIn() else EnterTransition.None, exit = ExitTransition.None) {
         Row(
-            Modifier.verre(CircleShape, fond = Color.White.copy(alpha = 0.10f)).padding(horizontal = 16.dp, vertical = 8.dp),
+            Modifier.verre(CircleShape, fond = Color.White.copy(alpha = 0.04f)).padding(horizontal = 16.dp, vertical = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             val pulsation = if (anime) {

@@ -184,7 +184,7 @@ Détails : `out/s5s6/comparaison.md`, protocole `docs/protocole_S5_S6.md`. Les m
 | B : augmentation | 0,611 ± 0,025 | non adoptée |
 | C : sans ImageNet | 0,098 | contrôle en échec (une seule classe prédite) |
 
-Test interne, lu une seule fois : macro-F1 **0,643 ± 0,022**, mais 65 feuilles saines sur 95 prédites oïdium. Format retenu : **FP16** (6,05 Mo) ; INT8 rejeté (macro-F1 de 0,21 à 0,24). Le modèle est sensible au flou et à la compression JPEG. Getachew n'a encore été passé dans aucun modèle.
+Test interne, lu une seule fois : macro-F1 **0,643 ± 0,022**, mais 65 feuilles saines sur 95 prédites oïdium. Format retenu : **FP16** (6,05 Mo) ; INT8 rejeté (macro-F1 de 0,21 à 0,24). Le modèle est sensible au flou et à la compression JPEG. Test externe Getachew, lu une seule fois : exactitude **0,343**, macro-F1 sur 3 classes **0,374 ± 0,048** (`out/s10/getachew/resultats.md`) ; le modèle ne se transfère pas.
 
 Détails : `out/s9/campagne/decision.md`, `out/s9/h2/`, `out/s9/h5/`, `out/s9/quantification/`, `out/s9/h2_test/`, `out/s9/h5_test/` ; protocole `docs/protocole_S8_v3.md` ; fiche de gel de l'évaluation externe `docs/fiche_gel_S10.md`.
 
