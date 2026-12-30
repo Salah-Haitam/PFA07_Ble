@@ -58,3 +58,34 @@
 [2026-12-30 15:32:51 UTC] ARRET AVANT LE TEST : commiter decision.json, calibration_gelee.json, h2, quantification, puis lancer l'etape 6 :
 [2026-12-30 15:32:51 UTC]   ETAPE=test bash lancer_s8.sh
 [2026-12-30 15:32:51 UTC] fin
+[2026-12-30 15:34:19 UTC] debut | commit 0d04ce597a25826c93e584c8d0094517c27bc8d9 | accord encadrant oui | partition out/long2023_composantes300
+[2026-12-30 15:34:19 UTC] reference seed 42 deja fait
+[2026-12-30 15:34:19 UTC] reference seed 43 deja fait
+[2026-12-30 15:34:19 UTC] reference seed 44 deja fait
+[2026-12-30 15:34:19 UTC] reference seed 45 deja fait
+[2026-12-30 15:34:19 UTC] reference seed 46 deja fait
+[2026-12-30 15:34:19 UTC] seuil gele : 0.655
+[2026-12-30 15:34:19 UTC] A seed 42 deja fait
+[2026-12-30 15:34:19 UTC] A seed 43 deja fait
+[2026-12-30 15:34:19 UTC] A seed 44 deja fait
+[2026-12-30 15:34:19 UTC] A seed 45 deja fait
+[2026-12-30 15:34:19 UTC] A seed 46 deja fait
+[2026-12-30 15:34:19 UTC] B seed 42 deja fait
+[2026-12-30 15:34:19 UTC] B seed 43 deja fait
+[2026-12-30 15:34:19 UTC] B seed 44 deja fait
+[2026-12-30 15:34:19 UTC] B seed 45 deja fait
+[2026-12-30 15:34:19 UTC] B seed 46 deja fait
+[2026-12-30 15:34:22 UTC] A+B non lancee (A et B ne sont pas adoptees toutes les deux)
+[2026-12-30 15:34:22 UTC] C seed 42 deja fait
+[2026-12-30 15:34:22 UTC] C seed 43 deja fait
+[2026-12-30 15:34:22 UTC] C seed 44 deja fait
+[2026-12-30 15:34:22 UTC] C seed 45 deja fait
+[2026-12-30 15:34:22 UTC] C seed 46 deja fait
+[2026-12-30 15:34:25 UTC] modele retenu : référence E1 dégelé (out/s9/campagne/reference)
+[2026-12-30 15:34:25 UTC] H5 code=0
+[2026-12-30 15:34:25 UTC] H2 code=0
+[2026-12-30 15:34:25 UTC] quantification code=0
+[2026-12-30 15:34:25 UTC] ARRET AVANT LE TEST : commiter decision.json, calibration_gelee.json, h2, quantification, puis lancer l'etape 6 :
+[2026-12-30 15:34:25 UTC]   ETAPE=test bash lancer_s8.sh
+[2026-12-30 15:36:24 UTC] test interne lu (descriptif) : ajouter la ligne au journal docs/journal_consultations_test.md
+[2026-12-30 15:36:24 UTC] fin

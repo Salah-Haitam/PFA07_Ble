@@ -1,0 +1,6 @@
+date_utc,modele,sha256_modele,splits,predictions
+2026-12-30T15:34:39+00:00,out/s9/campagne/reference/seed_42/degel/modele.keras,413d384b88e09847b3ac209484201bd1ae9e20eb521c082ae49e274c5a640fc7,out/long2023_composantes300,out/s9/campagne/reference/seed_42/degel/predictions_test.csv
+2026-12-30T15:34:51+00:00,out/s9/campagne/reference/seed_43/degel/modele.keras,567a02e368cba8c454f9b0bd4ae9ea2eed0cdb119da61a34e9f07f7c42e2ab7e,out/long2023_composantes300,out/s9/campagne/reference/seed_43/degel/predictions_test.csv
+2026-12-30T15:35:05+00:00,out/s9/campagne/reference/seed_44/degel/modele.keras,ded63301ed942513b4096663bc6430661799cf071228faf3acdd1a7cf0a9c7d3,out/long2023_composantes300,out/s9/campagne/reference/seed_44/degel/predictions_test.csv
+2026-12-30T15:35:17+00:00,out/s9/campagne/reference/seed_45/degel/modele.keras,511de86345909dcca3df5b11f577aafdee7ca906a9368a9ccdb4ecf247901feb,out/long2023_composantes300,out/s9/campagne/reference/seed_45/degel/predictions_test.csv
+2026-12-30T15:35:31+00:00,out/s9/campagne/reference/seed_46/degel/modele.keras,1fd9c0cd930e44df03153c69c2b373692a74840179cedaaf2d2fdd59ba514baf,out/long2023_composantes300,out/s9/campagne/reference/seed_46/degel/predictions_test.csv

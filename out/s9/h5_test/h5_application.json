@@ -1,0 +1,1247 @@
+{
+  "42": {
+    "fichier": "out/s9/campagne/reference/seed_42/degel/predictions_test.csv",
+    "temperature_gelee": 1.8209906528782798,
+    "avant_calibration": {
+      "n": 159,
+      "ece_15_tranches": 0.0701,
+      "brier": 0.3549,
+      "log_loss": 0.7363,
+      "exactitude": 0.7484,
+      "tranches": [
+        {
+          "tranche": "[0.0000 ; 0.0667[",
+          "n": 0,
+          "exactitude": null,
+          "confiance_moyenne": null
+        },
+        {
+          "tranche": "[0.0667 ; 0.1333[",
+          "n": 0,
+          "exactitude": null,
+          "confiance_moyenne": null
+        },
+        {
+          "tranche": "[0.1333 ; 0.2000[",
+          "n": 0,
+          "exactitude": null,
+          "confiance_moyenne": null
+        },
+        {
+          "tranche": "[0.2000 ; 0.2667[",
+          "n": 0,
+          "exactitude": null,
+          "confiance_moyenne": null
+        },
+        {
+          "tranche": "[0.2667 ; 0.3333[",
+          "n": 2,
+          "exactitude": 0.0,
+          "confiance_moyenne": 0.3223
+        },
+        {
+          "tranche": "[0.3333 ; 0.4000[",
+          "n": 5,
+          "exactitude": 0.4,
+          "confiance_moyenne": 0.3608
+        },
+        {
+          "tranche": "[0.4000 ; 0.4667[",
+          "n": 9,
+          "exactitude": 0.3333,
+          "confiance_moyenne": 0.4324
+        },
+        {
+          "tranche": "[0.4667 ; 0.5333[",
+          "n": 12,
+          "exactitude": 0.5833,
+          "confiance_moyenne": 0.5034
+        },
+        {
+          "tranche": "[0.5333 ; 0.6000[",
+          "n": 10,
+          "exactitude": 0.6,
+          "confiance_moyenne": 0.572
+        },
+        {
+          "tranche": "[0.6000 ; 0.6667[",
+          "n": 14,
+          "exactitude": 0.5714,
+          "confiance_moyenne": 0.6328
+        },
+        {
+          "tranche": "[0.6667 ; 0.7333[",
+          "n": 10,
+          "exactitude": 0.6,
+          "confiance_moyenne": 0.7147
+        },
+        {
+          "tranche": "[0.7333 ; 0.8000[",
+          "n": 11,
+          "exactitude": 0.9091,
+          "confiance_moyenne": 0.7701
+        },
+        {
+          "tranche": "[0.8000 ; 0.8667[",
+          "n": 13,
+          "exactitude": 0.9231,
+          "confiance_moyenne": 0.8413
+        },
+        {
+          "tranche": "[0.8667 ; 0.9333[",
+          "n": 29,
+          "exactitude": 0.8621,
+          "confiance_moyenne": 0.8959
+        },
+        {
+          "tranche": "[0.9333 ; 1.0000]",
+          "n": 44,
+          "exactitude": 0.9091,
+          "confiance_moyenne": 0.968
+        }
+      ]
+    },
+    "apres_calibration": {
+      "n": 159,
+      "ece_15_tranches": 0.1437,
+      "brier": 0.3916,
+      "log_loss": 0.7894,
+      "exactitude": 0.7484,
+      "tranches": [
+        {
+          "tranche": "[0.0000 ; 0.0667[",
+          "n": 0,
+          "exactitude": null,
+          "confiance_moyenne": null
+        },
+        {
+          "tranche": "[0.0667 ; 0.1333[",
+          "n": 0,
+          "exactitude": null,
+          "confiance_moyenne": null
+        },
+        {
+          "tranche": "[0.1333 ; 0.2000[",
+          "n": 0,
+          "exactitude": null,
+          "confiance_moyenne": null
+        },
+        {
+          "tranche": "[0.2000 ; 0.2667[",
+          "n": 0,
+          "exactitude": null,
+          "confiance_moyenne": null
+        },
+        {
+          "tranche": "[0.2667 ; 0.3333[",
+          "n": 11,
+          "exactitude": 0.3636,
+          "confiance_moyenne": 0.3012
+        },
+        {
+          "tranche": "[0.3333 ; 0.4000[",
+          "n": 17,
+          "exactitude": 0.4706,
+          "confiance_moyenne": 0.368
+        },
+        {
+          "tranche": "[0.4000 ; 0.4667[",
+          "n": 16,
+          "exactitude": 0.625,
+          "confiance_moyenne": 0.4448
+        },
+        {
+          "tranche": "[0.4667 ; 0.5333[",
+          "n": 21,
+          "exactitude": 0.619,
+          "confiance_moyenne": 0.5058
+        },
+        {
+          "tranche": "[0.5333 ; 0.6000[",
+          "n": 7,
+          "exactitude": 0.7143,
+          "confiance_moyenne": 0.5667
+        },
+        {
+          "tranche": "[0.6000 ; 0.6667[",
+          "n": 23,
+          "exactitude": 0.9565,
+          "confiance_moyenne": 0.6368
+        },
+        {
+          "tranche": "[0.6667 ; 0.7333[",
+          "n": 20,
+          "exactitude": 0.85,
+          "confiance_moyenne": 0.6968
+        },
+        {
+          "tranche": "[0.7333 ; 0.8000[",
+          "n": 16,
+          "exactitude": 0.8125,
+          "confiance_moyenne": 0.7627
+        },
+        {
+          "tranche": "[0.8000 ; 0.8667[",
+          "n": 17,
+          "exactitude": 0.9412,
+          "confiance_moyenne": 0.826
+        },
+        {
+          "tranche": "[0.8667 ; 0.9333[",
+          "n": 9,
+          "exactitude": 1.0,
+          "confiance_moyenne": 0.9004
+        },
+        {
+          "tranche": "[0.9333 ; 1.0000]",
+          "n": 2,
+          "exactitude": 1.0,
+          "confiance_moyenne": 0.9728
+        }
+      ],
+      "abstention": {
+        "seuil": 0.361696,
+        "acceptees": 142,
+        "couverture": 0.8931,
+        "couverture_ic95": [
+          0.8343,
+          0.9365
+        ],
+        "erreurs_acceptees": 28,
+        "risque": 0.1972,
+        "risque_ic95": [
+          0.1352,
+          0.2722
+        ],
+        "par_classe": {
+          "brown_rust": {
+            "n": 20,
+            "acceptees": 17,
+            "rappel_avec_rejets": 0.75,
+            "rappel_conditionnel": 0.8824
+          },
+          "healthy": {
+            "n": 19,
+            "acceptees": 16,
+            "rappel_avec_rejets": 0.2105,
+            "rappel_conditionnel": 0.25
+          },
+          "powdery_mildew": {
+            "n": 26,
+            "acceptees": 23,
+            "rappel_avec_rejets": 0.6154,
+            "rappel_conditionnel": 0.6957
+          },
+          "septoria": {
+            "n": 56,
+            "acceptees": 51,
+            "rappel_avec_rejets": 0.875,
+            "rappel_conditionnel": 0.9608
+          },
+          "yellow_rust": {
+            "n": 38,
+            "acceptees": 35,
+            "rappel_avec_rejets": 0.7895,
+            "rappel_conditionnel": 0.8571
+          }
+        }
+      }
+    }
+  },
+  "43": {
+    "fichier": "out/s9/campagne/reference/seed_43/degel/predictions_test.csv",
+    "temperature_gelee": 1.4646261384905068,
+    "avant_calibration": {
+      "n": 159,
+      "ece_15_tranches": 0.0801,
+      "brier": 0.4083,
+      "log_loss": 0.8035,
+      "exactitude": 0.7044,
+      "tranches": [
+        {
+          "tranche": "[0.0000 ; 0.0667[",
+          "n": 0,
+          "exactitude": null,
+          "confiance_moyenne": null
+        },
+        {
+          "tranche": "[0.0667 ; 0.1333[",
+          "n": 0,
+          "exactitude": null,
+          "confiance_moyenne": null
+        },
+        {
+          "tranche": "[0.1333 ; 0.2000[",
+          "n": 0,
+          "exactitude": null,
+          "confiance_moyenne": null
+        },
+        {
+          "tranche": "[0.2000 ; 0.2667[",
+          "n": 1,
+          "exactitude": 0.0,
+          "confiance_moyenne": 0.2571
+        },
+        {
+          "tranche": "[0.2667 ; 0.3333[",
+          "n": 3,
+          "exactitude": 0.0,
+          "confiance_moyenne": 0.3031
+        },
+        {
+          "tranche": "[0.3333 ; 0.4000[",
+          "n": 7,
+          "exactitude": 0.1429,
+          "confiance_moyenne": 0.3609
+        },
+        {
+          "tranche": "[0.4000 ; 0.4667[",
+          "n": 15,
+          "exactitude": 0.5333,
+          "confiance_moyenne": 0.4287
+        },
+        {
+          "tranche": "[0.4667 ; 0.5333[",
+          "n": 19,
+          "exactitude": 0.5263,
+          "confiance_moyenne": 0.491
+        },
+        {
+          "tranche": "[0.5333 ; 0.6000[",
+          "n": 18,
+          "exactitude": 0.7778,
+          "confiance_moyenne": 0.5712
+        },
+        {
+          "tranche": "[0.6000 ; 0.6667[",
+          "n": 14,
+          "exactitude": 0.6429,
+          "confiance_moyenne": 0.638
+        },
+        {
+          "tranche": "[0.6667 ; 0.7333[",
+          "n": 13,
+          "exactitude": 0.7692,
+          "confiance_moyenne": 0.713
+        },
+        {
+          "tranche": "[0.7333 ; 0.8000[",
+          "n": 14,
+          "exactitude": 0.8571,
+          "confiance_moyenne": 0.7611
+        },
+        {
+          "tranche": "[0.8000 ; 0.8667[",
+          "n": 12,
+          "exactitude": 0.8333,
+          "confiance_moyenne": 0.8251
+        },
+        {
+          "tranche": "[0.8667 ; 0.9333[",
+          "n": 25,
+          "exactitude": 0.84,
+          "confiance_moyenne": 0.8978
+        },
+        {
+          "tranche": "[0.9333 ; 1.0000]",
+          "n": 18,
+          "exactitude": 0.9444,
+          "confiance_moyenne": 0.9665
+        }
+      ]
+    },
+    "apres_calibration": {
+      "n": 159,
+      "ece_15_tranches": 0.1457,
+      "brier": 0.4354,
+      "log_loss": 0.8517,
+      "exactitude": 0.7044,
+      "tranches": [
+        {
+          "tranche": "[0.0000 ; 0.0667[",
+          "n": 0,
+          "exactitude": null,
+          "confiance_moyenne": null
+        },
+        {
+          "tranche": "[0.0667 ; 0.1333[",
+          "n": 0,
+          "exactitude": null,
+          "confiance_moyenne": null
+        },
+        {
+          "tranche": "[0.1333 ; 0.2000[",
+          "n": 0,
+          "exactitude": null,
+          "confiance_moyenne": null
+        },
+        {
+          "tranche": "[0.2000 ; 0.2667[",
+          "n": 2,
+          "exactitude": 0.0,
+          "confiance_moyenne": 0.2448
+        },
+        {
+          "tranche": "[0.2667 ; 0.3333[",
+          "n": 9,
+          "exactitude": 0.2222,
+          "confiance_moyenne": 0.3106
+        },
+        {
+          "tranche": "[0.3333 ; 0.4000[",
+          "n": 16,
+          "exactitude": 0.625,
+          "confiance_moyenne": 0.3716
+        },
+        {
+          "tranche": "[0.4000 ; 0.4667[",
+          "n": 24,
+          "exactitude": 0.5,
+          "confiance_moyenne": 0.4273
+        },
+        {
+          "tranche": "[0.4667 ; 0.5333[",
+          "n": 23,
+          "exactitude": 0.6957,
+          "confiance_moyenne": 0.4988
+        },
+        {
+          "tranche": "[0.5333 ; 0.6000[",
+          "n": 18,
+          "exactitude": 0.7778,
+          "confiance_moyenne": 0.5743
+        },
+        {
+          "tranche": "[0.6000 ; 0.6667[",
+          "n": 14,
+          "exactitude": 0.8571,
+          "confiance_moyenne": 0.6251
+        },
+        {
+          "tranche": "[0.6667 ; 0.7333[",
+          "n": 15,
+          "exactitude": 0.8667,
+          "confiance_moyenne": 0.6958
+        },
+        {
+          "tranche": "[0.7333 ; 0.8000[",
+          "n": 16,
+          "exactitude": 0.75,
+          "confiance_moyenne": 0.7655
+        },
+        {
+          "tranche": "[0.8000 ; 0.8667[",
+          "n": 9,
+          "exactitude": 0.8889,
+          "confiance_moyenne": 0.8237
+        },
+        {
+          "tranche": "[0.8667 ; 0.9333[",
+          "n": 12,
+          "exactitude": 1.0,
+          "confiance_moyenne": 0.9013
+        },
+        {
+          "tranche": "[0.9333 ; 1.0000]",
+          "n": 1,
+          "exactitude": 1.0,
+          "confiance_moyenne": 0.9435
+        }
+      ],
+      "abstention": {
+        "seuil": 0.346369,
+        "acceptees": 147,
+        "couverture": 0.9245,
+        "couverture_ic95": [
+          0.8719,
+          0.9604
+        ],
+        "erreurs_acceptees": 38,
+        "risque": 0.2585,
+        "risque_ic95": [
+          0.1899,
+          0.3371
+        ],
+        "par_classe": {
+          "brown_rust": {
+            "n": 20,
+            "acceptees": 18,
+            "rappel_avec_rejets": 0.65,
+            "rappel_conditionnel": 0.7222
+          },
+          "healthy": {
+            "n": 19,
+            "acceptees": 17,
+            "rappel_avec_rejets": 0.2105,
+            "rappel_conditionnel": 0.2353
+          },
+          "powdery_mildew": {
+            "n": 26,
+            "acceptees": 22,
+            "rappel_avec_rejets": 0.5769,
+            "rappel_conditionnel": 0.6818
+          },
+          "septoria": {
+            "n": 56,
+            "acceptees": 53,
+            "rappel_avec_rejets": 0.8393,
+            "rappel_conditionnel": 0.8868
+          },
+          "yellow_rust": {
+            "n": 38,
+            "acceptees": 37,
+            "rappel_avec_rejets": 0.7895,
+            "rappel_conditionnel": 0.8108
+          }
+        }
+      }
+    }
+  },
+  "44": {
+    "fichier": "out/s9/campagne/reference/seed_44/degel/predictions_test.csv",
+    "temperature_gelee": 1.8424936904177767,
+    "avant_calibration": {
+      "n": 159,
+      "ece_15_tranches": 0.1038,
+      "brier": 0.3981,
+      "log_loss": 0.8326,
+      "exactitude": 0.7296,
+      "tranches": [
+        {
+          "tranche": "[0.0000 ; 0.0667[",
+          "n": 0,
+          "exactitude": null,
+          "confiance_moyenne": null
+        },
+        {
+          "tranche": "[0.0667 ; 0.1333[",
+          "n": 0,
+          "exactitude": null,
+          "confiance_moyenne": null
+        },
+        {
+          "tranche": "[0.1333 ; 0.2000[",
+          "n": 0,
+          "exactitude": null,
+          "confiance_moyenne": null
+        },
+        {
+          "tranche": "[0.2000 ; 0.2667[",
+          "n": 0,
+          "exactitude": null,
+          "confiance_moyenne": null
+        },
+        {
+          "tranche": "[0.2667 ; 0.3333[",
+          "n": 0,
+          "exactitude": null,
+          "confiance_moyenne": null
+        },
+        {
+          "tranche": "[0.3333 ; 0.4000[",
+          "n": 4,
+          "exactitude": 0.75,
+          "confiance_moyenne": 0.3516
+        },
+        {
+          "tranche": "[0.4000 ; 0.4667[",
+          "n": 8,
+          "exactitude": 0.5,
+          "confiance_moyenne": 0.4327
+        },
+        {
+          "tranche": "[0.4667 ; 0.5333[",
+          "n": 15,
+          "exactitude": 0.4,
+          "confiance_moyenne": 0.4969
+        },
+        {
+          "tranche": "[0.5333 ; 0.6000[",
+          "n": 9,
+          "exactitude": 0.3333,
+          "confiance_moyenne": 0.5644
+        },
+        {
+          "tranche": "[0.6000 ; 0.6667[",
+          "n": 12,
+          "exactitude": 0.75,
+          "confiance_moyenne": 0.6279
+        },
+        {
+          "tranche": "[0.6667 ; 0.7333[",
+          "n": 12,
+          "exactitude": 0.5833,
+          "confiance_moyenne": 0.6942
+        },
+        {
+          "tranche": "[0.7333 ; 0.8000[",
+          "n": 12,
+          "exactitude": 0.5833,
+          "confiance_moyenne": 0.7615
+        },
+        {
+          "tranche": "[0.8000 ; 0.8667[",
+          "n": 22,
+          "exactitude": 0.9091,
+          "confiance_moyenne": 0.8327
+        },
+        {
+          "tranche": "[0.8667 ; 0.9333[",
+          "n": 26,
+          "exactitude": 0.8846,
+          "confiance_moyenne": 0.9001
+        },
+        {
+          "tranche": "[0.9333 ; 1.0000]",
+          "n": 39,
+          "exactitude": 0.8718,
+          "confiance_moyenne": 0.97
+        }
+      ]
+    },
+    "apres_calibration": {
+      "n": 159,
+      "ece_15_tranches": 0.1388,
+      "brier": 0.4275,
+      "log_loss": 0.8537,
+      "exactitude": 0.7296,
+      "tranches": [
+        {
+          "tranche": "[0.0000 ; 0.0667[",
+          "n": 0,
+          "exactitude": null,
+          "confiance_moyenne": null
+        },
+        {
+          "tranche": "[0.0667 ; 0.1333[",
+          "n": 0,
+          "exactitude": null,
+          "confiance_moyenne": null
+        },
+        {
+          "tranche": "[0.1333 ; 0.2000[",
+          "n": 0,
+          "exactitude": null,
+          "confiance_moyenne": null
+        },
+        {
+          "tranche": "[0.2000 ; 0.2667[",
+          "n": 0,
+          "exactitude": null,
+          "confiance_moyenne": null
+        },
+        {
+          "tranche": "[0.2667 ; 0.3333[",
+          "n": 8,
+          "exactitude": 0.625,
+          "confiance_moyenne": 0.303
+        },
+        {
+          "tranche": "[0.3333 ; 0.4000[",
+          "n": 13,
+          "exactitude": 0.3846,
+          "confiance_moyenne": 0.3629
+        },
+        {
+          "tranche": "[0.4000 ; 0.4667[",
+          "n": 25,
+          "exactitude": 0.6,
+          "confiance_moyenne": 0.4307
+        },
+        {
+          "tranche": "[0.4667 ; 0.5333[",
+          "n": 18,
+          "exactitude": 0.6111,
+          "confiance_moyenne": 0.498
+        },
+        {
+          "tranche": "[0.5333 ; 0.6000[",
+          "n": 13,
+          "exactitude": 0.6923,
+          "confiance_moyenne": 0.5609
+        },
+        {
+          "tranche": "[0.6000 ; 0.6667[",
+          "n": 27,
+          "exactitude": 0.7778,
+          "confiance_moyenne": 0.6287
+        },
+        {
+          "tranche": "[0.6667 ; 0.7333[",
+          "n": 15,
+          "exactitude": 1.0,
+          "confiance_moyenne": 0.6996
+        },
+        {
+          "tranche": "[0.7333 ; 0.8000[",
+          "n": 18,
+          "exactitude": 0.8333,
+          "confiance_moyenne": 0.7605
+        },
+        {
+          "tranche": "[0.8000 ; 0.8667[",
+          "n": 11,
+          "exactitude": 0.9091,
+          "confiance_moyenne": 0.8276
+        },
+        {
+          "tranche": "[0.8667 ; 0.9333[",
+          "n": 7,
+          "exactitude": 0.8571,
+          "confiance_moyenne": 0.8984
+        },
+        {
+          "tranche": "[0.9333 ; 1.0000]",
+          "n": 4,
+          "exactitude": 1.0,
+          "confiance_moyenne": 0.9481
+        }
+      ],
+      "abstention": {
+        "seuil": 0.353376,
+        "acceptees": 147,
+        "couverture": 0.9245,
+        "couverture_ic95": [
+          0.8719,
+          0.9604
+        ],
+        "erreurs_acceptees": 38,
+        "risque": 0.2585,
+        "risque_ic95": [
+          0.1899,
+          0.3371
+        ],
+        "par_classe": {
+          "brown_rust": {
+            "n": 20,
+            "acceptees": 19,
+            "rappel_avec_rejets": 0.65,
+            "rappel_conditionnel": 0.6842
+          },
+          "healthy": {
+            "n": 19,
+            "acceptees": 18,
+            "rappel_avec_rejets": 0.1053,
+            "rappel_conditionnel": 0.1111
+          },
+          "powdery_mildew": {
+            "n": 26,
+            "acceptees": 24,
+            "rappel_avec_rejets": 0.6923,
+            "rappel_conditionnel": 0.75
+          },
+          "septoria": {
+            "n": 56,
+            "acceptees": 50,
+            "rappel_avec_rejets": 0.8393,
+            "rappel_conditionnel": 0.94
+          },
+          "yellow_rust": {
+            "n": 38,
+            "acceptees": 36,
+            "rappel_avec_rejets": 0.7632,
+            "rappel_conditionnel": 0.8056
+          }
+        }
+      }
+    }
+  },
+  "45": {
+    "fichier": "out/s9/campagne/reference/seed_45/degel/predictions_test.csv",
+    "temperature_gelee": 1.6231651791795345,
+    "avant_calibration": {
+      "n": 159,
+      "ece_15_tranches": 0.0852,
+      "brier": 0.4191,
+      "log_loss": 0.8797,
+      "exactitude": 0.7044,
+      "tranches": [
+        {
+          "tranche": "[0.0000 ; 0.0667[",
+          "n": 0,
+          "exactitude": null,
+          "confiance_moyenne": null
+        },
+        {
+          "tranche": "[0.0667 ; 0.1333[",
+          "n": 0,
+          "exactitude": null,
+          "confiance_moyenne": null
+        },
+        {
+          "tranche": "[0.1333 ; 0.2000[",
+          "n": 0,
+          "exactitude": null,
+          "confiance_moyenne": null
+        },
+        {
+          "tranche": "[0.2000 ; 0.2667[",
+          "n": 1,
+          "exactitude": 0.0,
+          "confiance_moyenne": 0.2559
+        },
+        {
+          "tranche": "[0.2667 ; 0.3333[",
+          "n": 1,
+          "exactitude": 1.0,
+          "confiance_moyenne": 0.3174
+        },
+        {
+          "tranche": "[0.3333 ; 0.4000[",
+          "n": 5,
+          "exactitude": 0.2,
+          "confiance_moyenne": 0.3613
+        },
+        {
+          "tranche": "[0.4000 ; 0.4667[",
+          "n": 9,
+          "exactitude": 0.3333,
+          "confiance_moyenne": 0.4283
+        },
+        {
+          "tranche": "[0.4667 ; 0.5333[",
+          "n": 13,
+          "exactitude": 0.4615,
+          "confiance_moyenne": 0.4973
+        },
+        {
+          "tranche": "[0.5333 ; 0.6000[",
+          "n": 12,
+          "exactitude": 0.5,
+          "confiance_moyenne": 0.5651
+        },
+        {
+          "tranche": "[0.6000 ; 0.6667[",
+          "n": 19,
+          "exactitude": 0.6842,
+          "confiance_moyenne": 0.6334
+        },
+        {
+          "tranche": "[0.6667 ; 0.7333[",
+          "n": 6,
+          "exactitude": 0.5,
+          "confiance_moyenne": 0.7026
+        },
+        {
+          "tranche": "[0.7333 ; 0.8000[",
+          "n": 12,
+          "exactitude": 0.8333,
+          "confiance_moyenne": 0.7679
+        },
+        {
+          "tranche": "[0.8000 ; 0.8667[",
+          "n": 22,
+          "exactitude": 0.8636,
+          "confiance_moyenne": 0.837
+        },
+        {
+          "tranche": "[0.8667 ; 0.9333[",
+          "n": 23,
+          "exactitude": 0.913,
+          "confiance_moyenne": 0.9003
+        },
+        {
+          "tranche": "[0.9333 ; 1.0000]",
+          "n": 36,
+          "exactitude": 0.8056,
+          "confiance_moyenne": 0.9684
+        }
+      ]
+    },
+    "apres_calibration": {
+      "n": 159,
+      "ece_15_tranches": 0.1261,
+      "brier": 0.4374,
+      "log_loss": 0.8681,
+      "exactitude": 0.7044,
+      "tranches": [
+        {
+          "tranche": "[0.0000 ; 0.0667[",
+          "n": 0,
+          "exactitude": null,
+          "confiance_moyenne": null
+        },
+        {
+          "tranche": "[0.0667 ; 0.1333[",
+          "n": 0,
+          "exactitude": null,
+          "confiance_moyenne": null
+        },
+        {
+          "tranche": "[0.1333 ; 0.2000[",
+          "n": 0,
+          "exactitude": null,
+          "confiance_moyenne": null
+        },
+        {
+          "tranche": "[0.2000 ; 0.2667[",
+          "n": 1,
+          "exactitude": 0.0,
+          "confiance_moyenne": 0.2345
+        },
+        {
+          "tranche": "[0.2667 ; 0.3333[",
+          "n": 5,
+          "exactitude": 0.4,
+          "confiance_moyenne": 0.3045
+        },
+        {
+          "tranche": "[0.3333 ; 0.4000[",
+          "n": 16,
+          "exactitude": 0.375,
+          "confiance_moyenne": 0.3643
+        },
+        {
+          "tranche": "[0.4000 ; 0.4667[",
+          "n": 19,
+          "exactitude": 0.5789,
+          "confiance_moyenne": 0.4399
+        },
+        {
+          "tranche": "[0.4667 ; 0.5333[",
+          "n": 19,
+          "exactitude": 0.5789,
+          "confiance_moyenne": 0.4915
+        },
+        {
+          "tranche": "[0.5333 ; 0.6000[",
+          "n": 12,
+          "exactitude": 0.6667,
+          "confiance_moyenne": 0.5734
+        },
+        {
+          "tranche": "[0.6000 ; 0.6667[",
+          "n": 19,
+          "exactitude": 0.8947,
+          "confiance_moyenne": 0.6313
+        },
+        {
+          "tranche": "[0.6667 ; 0.7333[",
+          "n": 23,
+          "exactitude": 0.8696,
+          "confiance_moyenne": 0.6995
+        },
+        {
+          "tranche": "[0.7333 ; 0.8000[",
+          "n": 13,
+          "exactitude": 0.9231,
+          "confiance_moyenne": 0.7701
+        },
+        {
+          "tranche": "[0.8000 ; 0.8667[",
+          "n": 16,
+          "exactitude": 0.6875,
+          "confiance_moyenne": 0.8342
+        },
+        {
+          "tranche": "[0.8667 ; 0.9333[",
+          "n": 15,
+          "exactitude": 0.8667,
+          "confiance_moyenne": 0.8979
+        },
+        {
+          "tranche": "[0.9333 ; 1.0000]",
+          "n": 1,
+          "exactitude": 1.0,
+          "confiance_moyenne": 0.9781
+        }
+      ],
+      "abstention": {
+        "seuil": 0.36565,
+        "acceptees": 145,
+        "couverture": 0.9119,
+        "couverture_ic95": [
+          0.8567,
+          0.951
+        ],
+        "erreurs_acceptees": 37,
+        "risque": 0.2552,
+        "risque_ic95": [
+          0.1865,
+          0.3342
+        ],
+        "par_classe": {
+          "brown_rust": {
+            "n": 20,
+            "acceptees": 19,
+            "rappel_avec_rejets": 0.6,
+            "rappel_conditionnel": 0.6316
+          },
+          "healthy": {
+            "n": 19,
+            "acceptees": 16,
+            "rappel_avec_rejets": 0.1053,
+            "rappel_conditionnel": 0.125
+          },
+          "powdery_mildew": {
+            "n": 26,
+            "acceptees": 25,
+            "rappel_avec_rejets": 0.6154,
+            "rappel_conditionnel": 0.64
+          },
+          "septoria": {
+            "n": 56,
+            "acceptees": 50,
+            "rappel_avec_rejets": 0.8571,
+            "rappel_conditionnel": 0.96
+          },
+          "yellow_rust": {
+            "n": 38,
+            "acceptees": 35,
+            "rappel_avec_rejets": 0.7895,
+            "rappel_conditionnel": 0.8571
+          }
+        }
+      }
+    }
+  },
+  "46": {
+    "fichier": "out/s9/campagne/reference/seed_46/degel/predictions_test.csv",
+    "temperature_gelee": 1.8391116283387932,
+    "avant_calibration": {
+      "n": 159,
+      "ece_15_tranches": 0.0576,
+      "brier": 0.374,
+      "log_loss": 0.7906,
+      "exactitude": 0.7421,
+      "tranches": [
+        {
+          "tranche": "[0.0000 ; 0.0667[",
+          "n": 0,
+          "exactitude": null,
+          "confiance_moyenne": null
+        },
+        {
+          "tranche": "[0.0667 ; 0.1333[",
+          "n": 0,
+          "exactitude": null,
+          "confiance_moyenne": null
+        },
+        {
+          "tranche": "[0.1333 ; 0.2000[",
+          "n": 0,
+          "exactitude": null,
+          "confiance_moyenne": null
+        },
+        {
+          "tranche": "[0.2000 ; 0.2667[",
+          "n": 0,
+          "exactitude": null,
+          "confiance_moyenne": null
+        },
+        {
+          "tranche": "[0.2667 ; 0.3333[",
+          "n": 1,
+          "exactitude": 0.0,
+          "confiance_moyenne": 0.3173
+        },
+        {
+          "tranche": "[0.3333 ; 0.4000[",
+          "n": 2,
+          "exactitude": 0.5,
+          "confiance_moyenne": 0.3767
+        },
+        {
+          "tranche": "[0.4000 ; 0.4667[",
+          "n": 9,
+          "exactitude": 0.4444,
+          "confiance_moyenne": 0.4402
+        },
+        {
+          "tranche": "[0.4667 ; 0.5333[",
+          "n": 13,
+          "exactitude": 0.5385,
+          "confiance_moyenne": 0.5031
+        },
+        {
+          "tranche": "[0.5333 ; 0.6000[",
+          "n": 8,
+          "exactitude": 0.625,
+          "confiance_moyenne": 0.5611
+        },
+        {
+          "tranche": "[0.6000 ; 0.6667[",
+          "n": 12,
+          "exactitude": 0.5833,
+          "confiance_moyenne": 0.6433
+        },
+        {
+          "tranche": "[0.6667 ; 0.7333[",
+          "n": 17,
+          "exactitude": 0.5882,
+          "confiance_moyenne": 0.6972
+        },
+        {
+          "tranche": "[0.7333 ; 0.8000[",
+          "n": 6,
+          "exactitude": 0.6667,
+          "confiance_moyenne": 0.7683
+        },
+        {
+          "tranche": "[0.8000 ; 0.8667[",
+          "n": 18,
+          "exactitude": 0.8333,
+          "confiance_moyenne": 0.8299
+        },
+        {
+          "tranche": "[0.8667 ; 0.9333[",
+          "n": 25,
+          "exactitude": 0.88,
+          "confiance_moyenne": 0.9089
+        },
+        {
+          "tranche": "[0.9333 ; 1.0000]",
+          "n": 48,
+          "exactitude": 0.8958,
+          "confiance_moyenne": 0.9711
+        }
+      ]
+    },
+    "apres_calibration": {
+      "n": 159,
+      "ece_15_tranches": 0.1511,
+      "brier": 0.401,
+      "log_loss": 0.8049,
+      "exactitude": 0.7421,
+      "tranches": [
+        {
+          "tranche": "[0.0000 ; 0.0667[",
+          "n": 0,
+          "exactitude": null,
+          "confiance_moyenne": null
+        },
+        {
+          "tranche": "[0.0667 ; 0.1333[",
+          "n": 0,
+          "exactitude": null,
+          "confiance_moyenne": null
+        },
+        {
+          "tranche": "[0.1333 ; 0.2000[",
+          "n": 0,
+          "exactitude": null,
+          "confiance_moyenne": null
+        },
+        {
+          "tranche": "[0.2000 ; 0.2667[",
+          "n": 1,
+          "exactitude": 0.0,
+          "confiance_moyenne": 0.2628
+        },
+        {
+          "tranche": "[0.2667 ; 0.3333[",
+          "n": 5,
+          "exactitude": 0.6,
+          "confiance_moyenne": 0.3147
+        },
+        {
+          "tranche": "[0.3333 ; 0.4000[",
+          "n": 14,
+          "exactitude": 0.5,
+          "confiance_moyenne": 0.3686
+        },
+        {
+          "tranche": "[0.4000 ; 0.4667[",
+          "n": 16,
+          "exactitude": 0.5625,
+          "confiance_moyenne": 0.4351
+        },
+        {
+          "tranche": "[0.4667 ; 0.5333[",
+          "n": 27,
+          "exactitude": 0.6296,
+          "confiance_moyenne": 0.4916
+        },
+        {
+          "tranche": "[0.5333 ; 0.6000[",
+          "n": 14,
+          "exactitude": 0.7143,
+          "confiance_moyenne": 0.5731
+        },
+        {
+          "tranche": "[0.6000 ; 0.6667[",
+          "n": 10,
+          "exactitude": 0.7,
+          "confiance_moyenne": 0.6397
+        },
+        {
+          "tranche": "[0.6667 ; 0.7333[",
+          "n": 26,
+          "exactitude": 0.9231,
+          "confiance_moyenne": 0.7016
+        },
+        {
+          "tranche": "[0.7333 ; 0.8000[",
+          "n": 14,
+          "exactitude": 1.0,
+          "confiance_moyenne": 0.7647
+        },
+        {
+          "tranche": "[0.8000 ; 0.8667[",
+          "n": 19,
+          "exactitude": 0.7368,
+          "confiance_moyenne": 0.8335
+        },
+        {
+          "tranche": "[0.8667 ; 0.9333[",
+          "n": 10,
+          "exactitude": 1.0,
+          "confiance_moyenne": 0.8876
+        },
+        {
+          "tranche": "[0.9333 ; 1.0000]",
+          "n": 3,
+          "exactitude": 1.0,
+          "confiance_moyenne": 0.9535
+        }
+      ],
+      "abstention": {
+        "seuil": 0.346226,
+        "acceptees": 151,
+        "couverture": 0.9497,
+        "couverture_ic95": [
+          0.9033,
+          0.978
+        ],
+        "erreurs_acceptees": 37,
+        "risque": 0.245,
+        "risque_ic95": [
+          0.1788,
+          0.3216
+        ],
+        "par_classe": {
+          "brown_rust": {
+            "n": 20,
+            "acceptees": 18,
+            "rappel_avec_rejets": 0.75,
+            "rappel_conditionnel": 0.8333
+          },
+          "healthy": {
+            "n": 19,
+            "acceptees": 17,
+            "rappel_avec_rejets": 0.1053,
+            "rappel_conditionnel": 0.1176
+          },
+          "powdery_mildew": {
+            "n": 26,
+            "acceptees": 26,
+            "rappel_avec_rejets": 0.6538,
+            "rappel_conditionnel": 0.6538
+          },
+          "septoria": {
+            "n": 56,
+            "acceptees": 55,
+            "rappel_avec_rejets": 0.9107,
+            "rappel_conditionnel": 0.9273
+          },
+          "yellow_rust": {
+            "n": 38,
+            "acceptees": 35,
+            "rappel_avec_rejets": 0.7632,
+            "rappel_conditionnel": 0.8286
+          }
+        }
+      }
+    }
+  }
+}
