@@ -17,6 +17,7 @@ import ma.emsi.wheatscan.donnees.analysesDeLaSemaine
 import ma.emsi.wheatscan.ui.WheatScanViewModel
 import ma.emsi.wheatscan.ui.composants.animationsActives
 import ma.emsi.wheatscan.ui.screens.CameraScreen
+import ma.emsi.wheatscan.ui.screens.FichesScreen
 import ma.emsi.wheatscan.ui.screens.HomeScreen
 import ma.emsi.wheatscan.ui.screens.ResultScreen
 
@@ -24,6 +25,7 @@ object Routes {
     const val ACCUEIL = "accueil"
     const val CAMERA = "camera"
     const val RESULTAT = "resultat"
+    const val FICHES = "fiches"
 }
 
 @Composable
@@ -37,7 +39,15 @@ fun AppNavigation(vm: WheatScanViewModel = viewModel()) {
     // Une photo (appareil ou galerie) lance l'analyse et ouvre le resultat ; l'accueil reste en bas de la pile.
     val analyser: (Uri) -> Unit = { uri ->
         vm.analyser(uri)
-        nav.navigate(Routes.RESULTAT) { popUpTo(Routes.ACCUEIL) }
+        nav.navigate(Routes.RESULTAT) { popUpTo(Routes.ACCUEIL); launchSingleTop = true }
+    }
+
+    // Un double appui ne doit ni empiler deux fois un ecran, ni depiler l'accueil (ecran vide).
+    val ouvrir: (String) -> Unit = { route -> nav.navigate(route) { launchSingleTop = true } }
+    val revenir: () -> Unit = { if (nav.previousBackStackEntry != null) nav.popBackStack() }
+    val nouvellePhoto: () -> Unit = {
+        vm.reinitialiser()
+        nav.navigate(Routes.CAMERA) { popUpTo(Routes.ACCUEIL); launchSingleTop = true }
     }
 
     NavHost(
@@ -49,25 +59,32 @@ fun AppNavigation(vm: WheatScanViewModel = viewModel()) {
             HomeScreen(
                 analysesSemaine = fiches?.let { l -> analysesDeLaSemaine(l.map { it.dateMs }, System.currentTimeMillis()) },
                 modelePret = modelePret,
-                onPrendrePhoto = { nav.navigate(Routes.CAMERA) },
+                onPrendrePhoto = { ouvrir(Routes.CAMERA) },
                 onImageChoisie = analyser,
-                onFiches = { },
+                onFiches = { ouvrir(Routes.FICHES) },
             )
         }
         composable(Routes.CAMERA) {
-            CameraScreen(onPhoto = analyser, onRetour = { nav.popBackStack() })
+            CameraScreen(onPhoto = analyser, onRetour = revenir)
         }
         composable(Routes.RESULTAT) {
             ResultScreen(
                 etat = etat,
-                onNouvellePhoto = {
+                onNouvellePhoto = nouvellePhoto,
+                onRetour = {   // vers l'accueil apres une analyse, vers la liste depuis une fiche
                     vm.reinitialiser()
-                    nav.navigate(Routes.CAMERA) { popUpTo(Routes.ACCUEIL) }
+                    revenir()
                 },
-                onRetour = {
-                    vm.reinitialiser()
-                    nav.popBackStack()
-                },
+            )
+        }
+        composable(Routes.FICHES) {
+            FichesScreen(
+                fiches = fiches,
+                photo = vm::photo,
+                onOuvrir = { vm.ouvrir(it); ouvrir(Routes.RESULTAT) },
+                onSupprimer = vm::supprimer,
+                onPremierePhoto = nouvellePhoto,
+                onRetour = revenir,
             )
         }
     }
