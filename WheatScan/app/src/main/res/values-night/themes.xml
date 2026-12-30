@@ -5,5 +5,5 @@
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>
     </style>
-    <color name="fond">#14180F</color>
+    <color name="fond">#2D5A35</color>
 </resources>

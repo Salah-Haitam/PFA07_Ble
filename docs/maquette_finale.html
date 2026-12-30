@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maquette finale</title>
+<meta name="claude:search" content="Cinquième maquette de l'application mobile WheatScan (PFA 07 EMSI), mix de la direction agricole chaleureuse (maquette 1) et de la direction éditoriale premium avec feuille 3D (maquette 4). Trois écrans : accueil avec dégradé vert-or et feuille 3D, caméra avec cadre vert animé, résultat avec fiche maladie dépliable et bouton WhatsApp.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&display=swap">
+<style>
+/* Mix agricole chaleureux + éditorial premium avec feuille 3D */
+:root{
+  --bg:#f4ede1;
+  --surface:#fffbf1;
+  --paper:#f7eeda;
+  --ink:#241f17;
+  --ink-soft:#6f6552;
+  --line:#dfd4b8;
+  --accent:#6f8e3b;
+  --accent-deep:#4c6929;
+  --accent-dark:#2d5520;
+  --accent-soft:#e6ebd3;
+  --gold:#c49245;
+  --gold-light:#e6c766;
+  --gold-soft:#f3e2c3;
+  --phone-bg:#1c1812;
+  color-scheme:light;
+  font-family:"Inter",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#15130d;--surface:#231f17;--paper:#201d15;--ink:#efe5cd;--ink-soft:#a8a085;
+    --line:#38321f;--accent:#a2c475;--accent-deep:#c1dc98;--accent-dark:#4c6929;
+    --accent-soft:#2e3b1d;--gold:#e2b974;--gold-light:#f0d888;--gold-soft:#3a2d16;
+    --phone-bg:#0a0804;color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{--bg:#15130d;--surface:#231f17;--paper:#201d15;--ink:#efe5cd;--ink-soft:#a8a085;--line:#38321f;--accent:#a2c475;--accent-deep:#c1dc98;--accent-dark:#4c6929;--accent-soft:#2e3b1d;--gold:#e2b974;--gold-light:#f0d888;--gold-soft:#3a2d16;--phone-bg:#0a0804;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);line-height:1.5}
+.wrap{max-width:1320px;margin:0 auto;padding-block:40px;
+  padding-left:max(20px,env(safe-area-inset-left,0px));
+  padding-right:max(20px,env(safe-area-inset-right,0px))}
+
+h1{font-family:"Fraunces",serif;font-size:clamp(28px,4vw,42px);margin:0 0 6px;font-weight:500;letter-spacing:-.02em}
+h1 em{font-style:italic;color:var(--gold);font-weight:500}
+.sub{color:var(--ink-soft);font-size:16px;max-width:640px;margin-bottom:28px}
+.eyebrow{display:inline-block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-deep);background:var(--accent-soft);padding:4px 10px;border-radius:999px;font-weight:600;margin-bottom:12px}
+
+.intro{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px 26px;margin-bottom:34px;font-size:14.5px;line-height:1.6}
+.intro h3{font-family:"Fraunces",serif;font-size:19px;margin:0 0 10px;font-weight:600}
+.intro .cols{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:14px}
+@media (max-width:640px){.intro .cols{grid-template-columns:1fr}}
+.intro .col b{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:8px;font-weight:600}
+.intro .col ul{margin:0;padding-left:16px;font-size:14px;color:var(--ink)}
+.intro .col li{margin:4px 0}
+
+.phones{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;align-items:start}
+@media (max-width:980px){.phones{grid-template-columns:1fr;max-width:380px;margin:0 auto}}
+
+.screen-label{text-align:center;font-family:"Fraunces",serif;font-size:18px;color:var(--ink);margin-bottom:12px;font-weight:500}
+.screen-num{display:inline-block;width:22px;height:22px;background:var(--accent);color:#fff;border-radius:50%;font-size:12px;line-height:22px;margin-right:6px;font-family:"Inter",sans-serif;font-weight:600}
+
+.phone{background:var(--phone-bg);border-radius:42px;padding:12px;box-shadow:0 20px 60px rgba(0,0,0,.2),0 0 0 1.5px rgba(0,0,0,.08);aspect-ratio:9/19.5;max-width:340px;margin:0 auto;position:relative}
+.notch{position:absolute;top:18px;left:50%;transform:translateX(-50%);width:100px;height:22px;background:#000;border-radius:14px;z-index:5}
+.app{width:100%;height:100%;border-radius:32px;background:var(--surface);overflow:hidden;position:relative;display:flex;flex-direction:column}
+.status-bar{height:34px;flex:none;padding:12px 24px 0 24px;display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--ink);font-weight:500;position:relative;z-index:3}
+.status-right{display:flex;gap:4px;align-items:center}
+.status-right svg{width:14px;height:14px}
+
+/* ============================================= */
+/* ÉCRAN 1 : ACCUEIL — dégradé premium + feuille 3D + compteur agricole */
+/* ============================================= */
+.scr1 .app{background:linear-gradient(170deg,#1e3a1e 0%,#2d5a35 20%,#5d8c3b 48%,#9db558 70%,#d6b85a 90%,#e6c766 100%);position:relative;overflow:hidden}
+.scr1 .app::before{content:"";position:absolute;top:-15%;right:-20%;width:80%;height:70%;background:radial-gradient(circle,rgba(230,199,102,.5) 0%,transparent 60%);filter:blur(40px);pointer-events:none;z-index:1}
+.scr1 .app::after{content:"";position:absolute;bottom:-10%;left:-15%;width:70%;height:50%;background:radial-gradient(circle,rgba(46,90,53,.5) 0%,transparent 60%);filter:blur(30px);pointer-events:none;z-index:1}
+.scr1 .status-bar{color:#f5f3ee;position:relative;z-index:3}
+
+.scr1 .content{flex:1;display:flex;flex-direction:column;padding:28px 26px 0;position:relative;z-index:3}
+
+.scr1 .header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.scr1 .logo-row{display:flex;align-items:center;gap:10px}
+.scr1 .logo-badge{width:34px;height:34px;border-radius:11px;background:rgba(255,255,255,.14);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.2)}
+.scr1 .logo-badge svg{width:19px;height:19px;color:#f5f3ee}
+.scr1 .logo-txt{font-family:"Fraunces",serif;font-size:17px;font-weight:500;color:#f5f3ee;letter-spacing:-.01em}
+.scr1 .menu-btn{width:34px;height:34px;border-radius:11px;background:rgba(255,255,255,.1);backdrop-filter:blur(8px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:1px solid rgba(255,255,255,.14)}
+.scr1 .menu-btn i{display:block;width:14px;height:1.5px;background:#f5f3ee;border-radius:1px}
+
+/* Compteur façon maquette 1 mais stylisé premium */
+.scr1 .counter-card{background:rgba(255,255,255,.14);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.22);border-radius:16px;padding:12px 14px;display:flex;align-items:center;gap:12px;margin-bottom:12px;position:relative;color:#f5f3ee}
+.scr1 .counter-card .n{font-family:"Fraunces",serif;font-size:28px;font-weight:600;color:#ffe9a6;line-height:1;letter-spacing:-.02em}
+.scr1 .counter-card .l{font-size:11.5px;line-height:1.3;color:rgba(245,243,238,.82)}
+.scr1 .counter-card .l b{color:#f5f3ee;font-weight:600}
+.scr1 .counter-card .arrow{margin-left:auto;color:rgba(245,243,238,.6)}
+.scr1 .counter-card .arrow svg{width:16px;height:16px}
+
+/* Feuille 3D au centre */
+.scr1 .leaf-3d{width:100%;aspect-ratio:1/0.75;display:flex;align-items:center;justify-content:center;position:relative;margin:2px 0 6px;animation:float3d 6s ease-in-out infinite}
+@keyframes float3d{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-6px) rotate(2deg)}}
+@media (prefers-reduced-motion:reduce){.scr1 .leaf-3d{animation:none}}
+.scr1 .leaf-3d svg{width:62%;height:100%;filter:drop-shadow(0 18px 32px rgba(30,58,30,.5))}
+.scr1 .leaf-glow{position:absolute;inset:18%;background:radial-gradient(circle,rgba(230,199,102,.5) 0%,transparent 60%);filter:blur(20px);pointer-events:none}
+
+/* Tagline + titre */
+.scr1 .tagline{color:rgba(245,243,238,.78);font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.scr1 .tagline::before{content:"";width:18px;height:1px;background:rgba(245,243,238,.6)}
+.scr1 .big-title{font-family:"Fraunces",serif;font-size:28px;line-height:1.05;font-weight:500;color:#f5f3ee;margin:0 0 10px;letter-spacing:-.022em;text-shadow:0 2px 10px rgba(0,0,0,.2)}
+.scr1 .big-title em{font-style:italic;color:#ffe9a6;font-weight:500}
+.scr1 .body-text{font-size:12.5px;color:rgba(245,243,238,.78);line-height:1.5;margin:0 0 14px;max-width:270px}
+
+/* Chip Modèle prêt */
+.scr1 .chip{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:7px 13px;color:#f5f3ee;font-size:11px;margin-bottom:auto;width:fit-content;font-weight:500}
+.scr1 .chip .dot{width:7px;height:7px;background:#9bffb0;border-radius:50%;box-shadow:0 0 8px #9bffb0;animation:pulseDot 2s ease-in-out infinite}
+@keyframes pulseDot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.6;transform:scale(1.2)}}
+@media (prefers-reduced-motion:reduce){.scr1 .chip .dot{animation:none}}
+
+/* Boutons */
+.scr1 .cta{padding:14px 0 20px;display:flex;flex-direction:column;gap:9px}
+.scr1 .btn-main{background:#f5f3ee;color:#1e3a1e;border:none;border-radius:16px;padding:16px;font-family:"Inter",sans-serif;font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 8px 24px rgba(0,0,0,.22),0 2px 5px rgba(0,0,0,.1)}
+.scr1 .btn-main svg{width:18px;height:18px}
+.scr1 .btn-row{display:flex;gap:9px}
+.scr1 .btn-sec{flex:1;background:rgba(255,255,255,.12);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.22);color:#f5f3ee;border-radius:16px;padding:12px;font-size:13px;font-weight:500;display:flex;align-items:center;justify-content:center;gap:6px;font-family:inherit}
+.scr1 .btn-sec svg{width:14px;height:14px}
+
+/* ============================================= */
+/* ÉCRAN 2 : CAMÉRA — repris de la maquette 1   */
+/* ============================================= */
+.scr2 .app{background:#1a1a1a}
+.scr2 .status-bar{color:#fff}
+.scr2 .view{flex:1;position:relative;background:linear-gradient(140deg,#4a5d2e,#788f4f 40%,#8fa75f 70%,#4a5d2e)}
+.scr2 .view::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 30% 40%,rgba(255,255,255,.1),transparent 60%)}
+.scr2 .target{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:72%;aspect-ratio:1;border:2.5px solid var(--accent);border-radius:14px;pointer-events:none;animation:pulseFrame 2s ease-in-out infinite}
+.scr2 .target::before,.scr2 .target::after{content:"";position:absolute;width:24px;height:24px;border:3px solid #fff}
+.scr2 .target::before{top:-3px;left:-3px;border-right:none;border-bottom:none;border-radius:6px 0 0 0}
+.scr2 .target::after{bottom:-3px;right:-3px;border-left:none;border-top:none;border-radius:0 0 6px 0}
+.scr2 .ok{position:absolute;top:52%;left:50%;transform:translate(-50%,0);background:var(--accent);color:#fff;font-size:11px;padding:4px 10px;border-radius:999px;font-weight:600;display:flex;align-items:center;gap:4px}
+.scr2 .ok svg{width:11px;height:11px}
+@keyframes pulseFrame{0%,100%{box-shadow:0 0 0 0 rgba(111,142,59,.4)}50%{box-shadow:0 0 0 12px rgba(111,142,59,0)}}
+@media (prefers-reduced-motion:reduce){.scr2 .target{animation:none}}
+
+.scr2 .back-ctrl{position:absolute;top:50px;left:16px;display:flex;align-items:center;gap:6px;z-index:3;background:rgba(0,0,0,.35);backdrop-filter:blur(8px);border-radius:999px;padding:7px 12px 7px 8px;color:#fff;font-size:12px}
+.scr2 .back-ctrl svg{width:16px;height:16px}
+
+.scr2 .tip{position:absolute;top:110px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.55);backdrop-filter:blur(10px);color:#fff;padding:7px 14px;border-radius:999px;font-size:11.5px;display:flex;align-items:center;gap:5px;z-index:3;white-space:nowrap}
+.scr2 .tip svg{width:13px;height:13px;flex:none}
+
+.scr2 .level{position:absolute;bottom:160px;right:22px;width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,.4);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;z-index:3}
+.scr2 .level .b{width:8px;height:8px;background:var(--accent);border-radius:50%;box-shadow:0 0 0 2px #fff}
+
+.scr2 .bot{padding:24px 22px 30px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.7));color:#fff;display:flex;justify-content:space-around;align-items:center;flex:none}
+.scr2 .side{width:48px;height:48px;border-radius:14px;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center}
+.scr2 .side svg{width:22px;height:22px}
+.shutter{width:72px;height:72px;border-radius:50%;background:#fff;border:4px solid rgba(255,255,255,.3);background-clip:padding-box;position:relative}
+.shutter::after{content:"";position:absolute;inset:4px;border-radius:50%;background:#fff}
+
+/* ============================================= */
+/* ÉCRAN 3 : RÉSULTAT — avec touche premium     */
+/* ============================================= */
+.scr3 .photo{height:170px;flex:none;background:linear-gradient(135deg,#8b7030,#b89246 50%,#8b7030);position:relative;overflow:hidden}
+.scr3 .photo::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 55%,rgba(255,255,255,.15),transparent 60%)}
+.scr3 .badge-lat{position:absolute;top:14px;left:14px;background:rgba(0,0,0,.42);backdrop-filter:blur(8px);color:#fff;font-size:10.5px;padding:4px 9px;border-radius:999px;display:flex;align-items:center;gap:4px;font-weight:500;letter-spacing:.06em}
+.scr3 .badge-lat svg{width:11px;height:11px}
+.scr3 .back{position:absolute;top:14px;right:14px;width:30px;height:30px;border-radius:50%;background:rgba(0,0,0,.42);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;color:#fff}
+.scr3 .back svg{width:14px;height:14px}
+.scr3 .photo-grad{position:absolute;bottom:0;left:0;right:0;height:50%;background:linear-gradient(180deg,transparent,rgba(30,58,30,.5))}
+
+.scr3 .body{padding:18px 22px 0;flex:1;overflow-y:auto}
+.scr3 .diag-label{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft);font-weight:700;margin-bottom:6px}
+.scr3 .diag-name{font-family:"Fraunces",serif;font-size:28px;line-height:1.05;margin:0 0 4px;font-weight:600;color:var(--ink);letter-spacing:-.02em}
+.scr3 .diag-name em{font-style:italic;color:var(--accent-deep);font-weight:500}
+.scr3 .diag-latin{font-family:"Fraunces",serif;font-style:italic;font-size:13px;color:var(--ink-soft);margin-bottom:14px;font-weight:400}
+
+.scr3 .conf-row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+.scr3 .conf-row .l{font-size:12px;color:var(--ink-soft)}
+.scr3 .conf-row .n{font-family:"Fraunces",serif;font-size:22px;font-weight:600;color:var(--accent-deep);letter-spacing:-.01em}
+.scr3 .bar{height:10px;background:var(--line);border-radius:999px;overflow:hidden;margin-bottom:16px}
+.scr3 .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent-deep),var(--accent));border-radius:999px;animation:grow 1s ease-out .3s forwards}
+@keyframes grow{to{width:87%}}
+@media (prefers-reduced-motion:reduce){.scr3 .bar i{width:87%;animation:none}}
+
+.scr3 .card{background:var(--accent-soft);border:1px solid var(--accent);border-radius:16px;padding:14px 16px;margin-bottom:12px}
+.scr3 .card .ct{font-weight:600;font-size:13px;color:var(--accent-deep);display:flex;justify-content:space-between;align-items:center}
+.scr3 .card .ct .l{display:flex;align-items:center;gap:6px}
+.scr3 .card .ct svg{width:14px;height:14px}
+.scr3 .card .cb{font-size:12.5px;color:var(--ink);line-height:1.5;margin-top:10px}
+.scr3 .card .cb em{font-style:italic;color:var(--ink-soft)}
+.scr3 .card .meta{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.scr3 .card .meta span{font-size:10.5px;background:var(--surface);padding:3px 8px;border-radius:999px;color:var(--ink-soft);font-weight:500;letter-spacing:.04em}
+
+.scr3 .others{margin-bottom:12px}
+.scr3 .others h4{font-size:11px;text-transform:uppercase;letter-spacing:.14em;color:var(--ink-soft);margin:0 0 8px;font-weight:600;font-family:"Inter",sans-serif}
+.scr3 .other{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px}
+.scr3 .other:last-child{border-bottom:none}
+.scr3 .other .n{color:var(--ink-soft);font-variant-numeric:tabular-nums}
+
+.scr3 .actions{padding:12px 22px 20px;display:flex;gap:8px;flex:none;background:var(--paper)}
+.scr3 .actions button{flex:1;border-radius:14px;padding:12px;font-size:13px;font-weight:600;border:none;display:flex;align-items:center;justify-content:center;gap:6px;font-family:"Inter",sans-serif;box-shadow:0 2px 0 rgba(0,0,0,.08)}
+.scr3 .actions button svg{width:14px;height:14px}
+.scr3 .actions .pri{background:var(--accent-deep);color:#fff;box-shadow:0 2px 0 var(--accent-dark)}
+.scr3 .actions .sec{background:#25d366;color:#fff;box-shadow:0 2px 0 #1c9b4b}
+
+/* Annotations */
+.annot{margin-top:14px;padding:14px 16px;background:var(--surface);border:1px dashed var(--line);border-radius:12px;font-size:13px;color:var(--ink-soft);line-height:1.55}
+.annot b{color:var(--ink);font-weight:600}
+.annot ul{margin:6px 0 0;padding-left:16px}
+.annot li{margin:3px 0}
+
+.recap{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px 26px;margin-top:40px;font-size:14.5px;line-height:1.65}
+.recap h2{font-family:"Fraunces",serif;margin:0 0 10px;font-size:20px;font-weight:600}
+.recap p{margin:0 0 8px}
+.recap b{color:var(--ink);font-weight:600}
+
+footer{margin-top:40px;padding-top:24px;border-top:1px solid var(--line);color:var(--ink-soft);font-size:13px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<span class="eyebrow">Maquette · mix agricole + premium feuille 3D</span>
+<h1>WheatScan — mix <em>chaleureux</em> et premium</h1>
+<p class="sub">Combinaison des deux directions que tu as aimées : la structure moderne et chaleureuse de la maquette 1, enrichie de l'esthétique premium avec dégradé et feuille 3D de la maquette 4.</p>
+
+<div class="intro">
+  <h3>Ce qu'on garde de chaque maquette</h3>
+  <div class="cols">
+    <div class="col">
+      <b>De la maquette 1 (agricole)</b>
+      <ul>
+        <li>Carte compteur (23 feuilles analysées)</li>
+        <li>Cadre vert animé sur la caméra</li>
+        <li>Fiche maladie dépliable</li>
+        <li>Bouton WhatsApp sur le résultat</li>
+        <li>Barre de confiance pleine</li>
+      </ul>
+    </div>
+    <div class="col">
+      <b>De la maquette 4 (premium)</b>
+      <ul>
+        <li>Dégradé vert → or sur l'accueil</li>
+        <li>Feuille 3D au centre avec pustules</li>
+        <li>Badge glass « Modèle prêt »</li>
+        <li>Titre Fraunces avec italique sur le mot-clé</li>
+        <li>Halos lumineux et cartes translucides</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="phones">
+
+<!-- ====== ÉCRAN 1 : ACCUEIL ====== -->
+<div>
+  <div class="screen-label"><span class="screen-num">1</span>Accueil</div>
+  <div class="phone scr1">
+    <div class="notch"></div>
+    <div class="app">
+      <div class="status-bar"><span>09:24</span>
+        <div class="status-right">
+          <svg viewBox="0 0 16 16" fill="currentColor"><path d="M1 11l2 2 3-3 3 3 6-6"/></svg>
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="1" y="4" width="13" height="8" rx="1.5"/></svg>
+        </div>
+      </div>
+      <div class="content">
+        <div class="header">
+          <div class="logo-row">
+            <div class="logo-badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M12 2c-4 0-6 4-6 7 2 0 4 2 6 4M12 2c4 0 6 4 6 7-2 0-4 2-6 4"/></svg>
+            </div>
+            <span class="logo-txt">WheatScan</span>
+          </div>
+          <div class="menu-btn"><i></i><i></i></div>
+        </div>
+
+        <!-- Compteur façon maquette 1 mais vitré premium -->
+        <div class="counter-card">
+          <div class="n">23</div>
+          <div class="l"><b>feuilles analysées</b><br>cette semaine</div>
+          <div class="arrow">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>
+          </div>
+        </div>
+
+        <!-- Feuille 3D -->
+        <div class="leaf-3d">
+          <div class="leaf-glow"></div>
+          <svg viewBox="0 0 300 300">
+            <defs>
+              <linearGradient id="leafGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#9fcc66"/>
+                <stop offset="50%" stop-color="#5a8f32"/>
+                <stop offset="100%" stop-color="#2d5520"/>
+              </linearGradient>
+              <linearGradient id="leafShine" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#f0e8a0" stop-opacity="0.6"/>
+                <stop offset="100%" stop-color="#f0e8a0" stop-opacity="0"/>
+              </linearGradient>
+              <radialGradient id="leafHl" cx="35%" cy="30%" r="35%">
+                <stop offset="0%" stop-color="#e8f5c4" stop-opacity="0.5"/>
+                <stop offset="100%" stop-color="#e8f5c4" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <path d="M150 280 Q150 180 120 100 Q100 50 150 30 Q200 50 180 100 Q150 180 150 280 Z" fill="url(#leafGrad)" stroke="#1e3a1e" stroke-width="1.5"/>
+            <path d="M150 280 Q150 180 120 100 Q100 50 150 30 Q200 50 180 100 Q150 180 150 280 Z" fill="url(#leafHl)"/>
+            <path d="M150 280 Q150 180 120 100 Q100 50 150 30 Q200 50 180 100 Q150 180 150 280 Z" fill="url(#leafShine)" opacity="0.4"/>
+            <path d="M150 280 L150 32" stroke="#1e3a1e" stroke-width="1.8" fill="none" opacity="0.6"/>
+            <path d="M150 240 Q135 225 128 220 M150 240 Q165 225 172 220 M150 200 Q130 185 122 180 M150 200 Q170 185 178 180 M150 160 Q128 145 118 140 M150 160 Q172 145 182 140 M150 120 Q130 108 123 102 M150 120 Q170 108 177 102 M150 80 Q137 72 132 68 M150 80 Q163 72 168 68" stroke="#1e3a1e" stroke-width="1" fill="none" opacity="0.5"/>
+            <ellipse cx="165" cy="180" rx="4" ry="3" fill="#b58340" opacity="0.7"/>
+            <ellipse cx="138" cy="165" rx="3" ry="2.5" fill="#b58340" opacity="0.6"/>
+            <ellipse cx="160" cy="210" rx="3" ry="2" fill="#b58340" opacity="0.65"/>
+          </svg>
+        </div>
+
+        <h2 class="big-title">Diagnostiquer les maladies du <em>blé</em>, en une photo.</h2>
+        <p class="body-text">Cinq maladies reconnues en 48 ms, directement sur votre téléphone.</p>
+
+        <div class="chip">
+          <span class="dot"></span>
+          <span>Modèle prêt — 999 images</span>
+        </div>
+
+        <div class="cta">
+          <button class="btn-main">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            Diagnostiquer
+          </button>
+          <div class="btn-row">
+            <button class="btn-sec">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+              Galerie
+            </button>
+            <button class="btn-sec">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>
+              Mes fiches
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="annot">
+    <b>Comment c'est mixé</b>
+    <ul>
+      <li>Fond dégradé premium + feuille 3D (de la maquette 4)</li>
+      <li>Compteur « 23 feuilles » et 3 boutons (de la maquette 1), mais en version vitrée translucide</li>
+      <li>Titre Fraunces avec italique sur <i>blé</i> (de la maquette 4)</li>
+      <li>Logo + menu en haut comme la maquette 1</li>
+      <li>Badge glass « Modèle prêt » comme preuve technique</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ====== ÉCRAN 2 : CAMÉRA (maquette 1) ====== -->
+<div>
+  <div class="screen-label"><span class="screen-num">2</span>Prise de photo</div>
+  <div class="phone scr2">
+    <div class="notch"></div>
+    <div class="app">
+      <div class="status-bar"><span>09:25</span>
+        <div class="status-right">
+          <svg viewBox="0 0 16 16" fill="currentColor"><path d="M1 11l2 2 3-3 3 3 6-6"/></svg>
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="1" y="4" width="13" height="8" rx="1.5"/></svg>
+        </div>
+      </div>
+      <div class="view">
+        <div class="back-ctrl">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          <span>Retour</span>
+        </div>
+        <div class="tip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+          Centrez la feuille dans le cadre
+        </div>
+        <div class="target"></div>
+        <div class="ok">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+          Bon cadrage
+        </div>
+        <div class="level"><div class="b"></div></div>
+      </div>
+      <div class="bot">
+        <div class="side">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+        </div>
+        <div class="shutter"></div>
+        <div class="side">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 3h-6a2 2 0 0 0-2 2v6M22 3l-9 9M8 21l-5-5M3 16v5h5M14 21h4a2 2 0 0 0 2-2v-4"/></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="annot">
+    <b>Comment c'est mixé</b>
+    <ul>
+      <li>Structure complète de la maquette 1 : cadre vert animé, tip, niveau d'inclinaison, badge bon cadrage</li>
+      <li>Rien de la maquette 4 ici : la caméra doit rester efficace et claire</li>
+      <li>L'identité premium se retrouve au résultat</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ====== ÉCRAN 3 : RÉSULTAT ====== -->
+<div>
+  <div class="screen-label"><span class="screen-num">3</span>Résultat</div>
+  <div class="phone scr3">
+    <div class="notch"></div>
+    <div class="app">
+      <div class="status-bar"><span>09:25</span>
+        <div class="status-right">
+          <svg viewBox="0 0 16 16" fill="currentColor"><path d="M1 11l2 2 3-3 3 3 6-6"/></svg>
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="1" y="4" width="13" height="8" rx="1.5"/></svg>
+        </div>
+      </div>
+      <div class="photo">
+        <div class="photo-grad"></div>
+        <div class="badge-lat">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          48 MS
+        </div>
+        <div class="back">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </div>
+      </div>
+      <div class="body">
+        <div class="diag-label">Diagnostic</div>
+        <h2 class="diag-name">Une <em>rouille brune</em></h2>
+        <p class="diag-latin">Puccinia triticina</p>
+
+        <div class="conf-row">
+          <span class="l">Confiance</span>
+          <span class="n">87 %</span>
+        </div>
+        <div class="bar"><i></i></div>
+
+        <div class="card">
+          <div class="ct">
+            <div class="l">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+              À propos de cette maladie
+            </div>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+          </div>
+          <div class="cb">
+            Pustules brun-orangé sur la face supérieure des feuilles. <em>Puccinia triticina</em> prospère par temps humide à 20–25 °C. Pertes de rendement jusqu'à 40 %.
+          </div>
+          <div class="meta">
+            <span>GRAVITÉ · ÉLEVÉE</span>
+            <span>20–25 °C</span>
+          </div>
+        </div>
+
+        <div class="others">
+          <h4>Autres possibilités</h4>
+          <div class="other"><span>Rouille jaune</span><span class="n">8 %</span></div>
+          <div class="other"><span>Septoriose</span><span class="n">3 %</span></div>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="pri">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+          Nouvelle
+        </button>
+        <button class="sec">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.4-.1-.6.1-.2.3-.7.9-.8 1-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.6-1.5-.8-2-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.3.3-1 1-1 2.4 0 1.4 1 2.8 1.2 3 .1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.3 15.5L2 22l4.6-1.4A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.3-1.3l-.3-.2-3 .8.9-2.7-.2-.3A8 8 0 1 1 12 20z"/></svg>
+          Partager
+        </button>
+      </div>
+    </div>
+  </div>
+  <div class="annot">
+    <b>Comment c'est mixé</b>
+    <ul>
+      <li>Structure et fonctionnalités de la maquette 1 : fiche dépliable, barre pleine, bouton WhatsApp</li>
+      <li>Touche premium de la maquette 4 : nom de la maladie en Fraunces avec « rouille brune » en italique vert, nom latin ensuite</li>
+      <li>Badge latence 48 MS en glass effect sur la photo</li>
+      <li>Barre de confiance en dégradé (vert foncé → vert clair) au lieu de plat</li>
+    </ul>
+  </div>
+</div>
+
+</div>
+
+<div class="recap">
+  <h2>Le résultat</h2>
+  <p><b>Écran 1</b> fait l'effet « waouh » avec le dégradé premium et la feuille 3D qui flotte. L'utilisateur voit tout de suite que ce n'est pas une app lambda.</p>
+  <p><b>Écrans 2 et 3</b> restent utilisables et clairs. L'identité premium se glisse dans les détails (typographie, badges glass, dégradé de la barre).</p>
+  <p>Cohérence avec le projet : feuille avec <b>pustules</b> qui évoquent la rouille, compteur <b>« 999 images »</b> qui rappelle Long et al., latence <b>« 48 ms »</b> mesurée sur ton A52, mention <b>« hors ligne »</b> pour R10.</p>
+  <p>Si cette direction te plaît, dis « mix 2 » et je prépare le prompt Claude Code adapté.</p>
+</div>
+
+<footer>Maquette n° 5 · mix agricole + premium feuille 3D · PFA 07 · EMSI</footer>
+</div>
+</body>
+</html>

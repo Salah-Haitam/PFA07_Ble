@@ -53,7 +53,6 @@ import androidx.compose.ui.unit.dp
 import ma.emsi.wheatscan.ml.Diagnostic
 import ma.emsi.wheatscan.ml.Prediction
 import ma.emsi.wheatscan.ui.EtatAnalyse
-import ma.emsi.wheatscan.ui.theme.ConfianceBasse
 import java.util.Locale
 
 private fun pourcent(p: Float) = String.format(Locale.FRANCE, "%.1f %%", p * 100)
@@ -109,16 +108,16 @@ private fun Resultat(etat: EtatAnalyse.Termine, onNouvellePhoto: () -> Unit) {
             Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 if (alerte != null) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Icon(Icons.Outlined.WarningAmber, contentDescription = null, tint = ConfianceBasse, modifier = Modifier.size(28.dp))
+                        Icon(Icons.Outlined.WarningAmber, contentDescription = null, tint = MaterialTheme.colorScheme.error, modifier = Modifier.size(28.dp))
                         Spacer(Modifier.width(10.dp))
-                        Text("Photo inutilisable", style = MaterialTheme.typography.headlineSmall, color = ConfianceBasse)
+                        Text("Photo inutilisable", style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.error)
                     }
                     Text(alerte, style = MaterialTheme.typography.bodyLarge, color = c.onSurfaceVariant)
                 } else if (sansDiagnostic) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Icon(Icons.Outlined.WarningAmber, contentDescription = null, tint = ConfianceBasse, modifier = Modifier.size(28.dp))
+                        Icon(Icons.Outlined.WarningAmber, contentDescription = null, tint = MaterialTheme.colorScheme.error, modifier = Modifier.size(28.dp))
                         Spacer(Modifier.width(10.dp))
-                        Text("Diagnostic incertain", style = MaterialTheme.typography.headlineSmall, color = ConfianceBasse)
+                        Text("Diagnostic incertain", style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.error)
                     }
                     Text(
                         "Le modèle n'est pas assez sûr pour répondre. Essayez une autre photo, plus nette ou mieux éclairée.",
@@ -243,7 +242,7 @@ private fun Ligne(nom: String, valeur: String) {
 @Composable
 private fun Message(texte: String, onNouvellePhoto: () -> Unit) {
     Column(Modifier.fillMaxSize().padding(24.dp), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
-        Icon(Icons.Outlined.WarningAmber, contentDescription = null, tint = ConfianceBasse, modifier = Modifier.size(48.dp))
+        Icon(Icons.Outlined.WarningAmber, contentDescription = null, tint = MaterialTheme.colorScheme.error, modifier = Modifier.size(48.dp))
         Spacer(Modifier.height(12.dp))
         Text(texte, style = MaterialTheme.typography.bodyLarge)
         Spacer(Modifier.height(20.dp))
