@@ -1,7 +1,15 @@
 # PFA 07 : Reconnaissance des maladies foliaires du blé (version propre du projet)
 
 **Équipe G1–MLY :** IKTACHE Chouaib, ZAKI Rim, HAITAM Salah-Eddine. **Encadrant :** Pr. Mohammed MESTARI (EMSI).
-**État :** fin S3–S4, avec les corrections demandées par l'expertise du 15 novembre 2026. Prochain jalon : S5–S6 (E1, E2).
+**État (31/12/2026) :** campagne finale, test externe et application Android terminés.
+
+| Résultat final (E1 MobileNetV3 dégelé, partition D22, 5 graines) | Valeur |
+|---|---|
+| Macro-F1 validation / test interne | 0,632 ± 0,023 / 0,643 ± 0,022 |
+| Test externe Getachew : exactitude / macro-F1 (3 classes) | 0,343 ± 0,078 / 0,374 ± 0,048 |
+| Modèle embarqué | FP16, 6,05 Mo ; 50/50 classes identiques au PC sur Galaxy A35 |
+
+**Le modèle ne se transfère pas à un autre corpus : WheatScan est une démonstration technique, pas un outil de diagnostic.**
 
 Classification de photos de feuilles de blé en **5 classes** (saine, rouille brune, oïdium, septoriose, rouille jaune), puis export **LiteRT** pour un smartphone Android.
 
@@ -42,6 +50,8 @@ projet/
 ├── mesures_telephone.py          Galaxy A52 : lot de parité, FP16/INT8, références PC, comparaisons (moteur et application)
 ├── lancer_telephone.sh           Galaxy A52 : envoi, 3 sessions séparées de 5 min, récupération des sorties
 ├── preparer_parite_app.py        copie les 50 PNG du lot de parité dans le test instrumenté de WheatScan
+├── evaluer_getachew.py           S10 : évaluation externe unique sur Getachew (déjà faite, ne pas relancer)
+├── filtre/                       D27 : filtre « est-ce du blé ? » (téléchargement, extraction, entraînement)
 ├── WheatScan/                    application Android native (Kotlin, Compose, CameraX, LiteRT), inférence locale
 ├── reproduire.py                 R2 : rejoue toute la chaîne et écrit un journal vérifiable
 ├── Dockerfile                    environnement Linux figé (Python 3.11.9 + requirements.txt)
@@ -51,7 +61,7 @@ projet/
 ├── out/
 │   ├── long2023/                 audit + partition E0 (split_*.csv, SHA256SUMS de référence)
 │   ├── long2023_seances60/       R4 : partition alternative regroupée par séance photo (D14)
-│   ├── long2023_composantes300/  D22 : partition par composantes (300 s), proposée
+│   ├── long2023_composantes300/  D22 : partition par composantes (300 s), utilisée pour la campagne finale
 │   ├── getachew/                 audit externe + manifeste final
 │   ├── r4/                       R4 : analyse des séances (json, csv)
 │   ├── r5/                       R5 : planches d'inspection (png)
@@ -62,6 +72,9 @@ projet/
 │   ├── e0_publie_2026-11-14/     E0 tel que publié dans le livrable S3–S4 (référence historique)
 │   ├── s9/telephone/             mesures exploratoires sur le Galaxy A52 : moteur (resultat.md) et application (resultat_app.md)
 │   ├── s9/telephone_a35/         mêmes mesures sur le Galaxy A35 (D24, changement de téléphone)
+│   ├── s9/telephone_final_a35/   mesures du modèle final sur le Galaxy A35 (D26)
+│   ├── s10/                      évaluation externe Getachew
+│   ├── filtre_d27/               résultats du filtre « est-ce du blé ? » (D27)
 │   └── journal_execution.txt     dernier journal de reproduire.py
 └── docs/
     ├── avenant_R1_changement_culture.md   R1 (à signer)
@@ -72,9 +85,11 @@ projet/
     ├── protocole_S8_v2.md                 protocole S8 révisé après l'expertise S8 (la version 1 est conservée)
     ├── protocole_S8_v3.md                 protocole S8 révisé après l'expertise S9 (partition D22 ; v1 et v2 conservées)
     ├── decision_D22_partition_composantes.md   écart à D14 : partition par composantes (proposée)
-    ├── registre_decisions_suite.md        décisions postérieures au registre gelé du 06/12 (D21 à D24)
+    ├── registre_decisions_suite.md        décisions postérieures au registre gelé du 06/12 (D21 à D27)
     ├── avenant_S8_v3_telephone.md         mesures exploratoires sur le Galaxy A52 et application WheatScan (D23)
     ├── avenant_D24_telephone_A35.md       mêmes mesures sur le Galaxy A35 (D24)
+    ├── avenant_D26_modele_final_telephone.md   modèle final sur le téléphone (D26)
+    ├── avenant_D27_filtre_hors_sujet.md   filtre des photos sans blé (D27)
     ├── methode_R3_inspection.md           inspection des paires limites (R3, D17 à D20)
     ├── methode_R3_revue_humaine.md        revue humaine des 60 paires R3 (D21)
     ├── registre_decisions.md              décisions D01–D20 et règles de modification du protocole
@@ -155,8 +170,9 @@ python benchmark_pc.py --model out/e0/cnn_e0_float32.tflite --threads 4
 ## Points encore ouverts
 
 - **TensorFlow est bloqué sous Windows** par Smart App Control sur le PC de l'équipe : les entraînements passent par Docker (`Dockerfile`).
-- Signatures de R1 et R5 ; validation de la décision R4 par l'encadrant. E0 a déjà été réentraîné sur `out/long2023_seances60` ; si R4 est validée, E1 et E2 utiliseront cette partition.
-- Téléphone : les mesures publiées ci-dessous portent sur le modèle E1 précédent (partition D14, graine 42). Elles sont à refaire avec le modèle retenu par la campagne S8 (`docs/avenant_D26_modele_final_telephone.md`).
+- Signatures de R1 et R5 ; validation de la décision R4 par l'encadrant. La partition par séance (D14) a servi à S5–S6, puis a été remplacée par la partition D22 pour la campagne finale.
+- Le modèle ne se transfère pas à Getachew et reconnaît mal les feuilles saines : il faut des photos plus variées, puis un nouveau corpus externe pour confirmer tout progrès.
+- Le filtre « est-ce du blé ? » refuse à tort environ 1 gros plan de feuille malade sur 7.
 
 ## Données et licences
 
@@ -215,8 +231,12 @@ L'application est décrite dans `WheatScan/README.md`.
 | Application : tenseur, classes, écart des probabilités | 0 niveau, 50/50, 2,0e-6 | 0 niveau, 50/50, 1,4e-6 |
 | Application : chaîne complète (médiane), dont inférence | 48 ms, dont 20 ms | 60 ms, dont 24 ms |
 
+**Modèle final (30/12, D26).** Mesures refaites sur le Galaxy A35 avec le modèle retenu : 50/50 classes identiques au PC en FP32 et FP16 (écart des probabilités ≤ 2,7e-6), INT8 non conforme (48/50), chaîne complète de l'application 60 ms environ. Détails : `out/s9/telephone_final_a35/`.
+
 ## Application Android
 
 Le dossier `WheatScan/` contient l'application de démonstration **WheatScan** (Kotlin, Jetpack Compose, CameraX, LiteRT). Elle photographie ou importe une feuille et la classe **sur le téléphone, sans réseau** (seule permission : la caméra), avec le modèle retenu par la campagne S8 (E1 dégelé, D22, FP16, graine 42 : `app/src/main/assets/modele_e1_d22_fp16.tflite`). Elle applique la température et le seuil d'abstention gelés : si le modèle n'est pas assez sûr, elle n'affiche aucune maladie.
+
+**Filtre « est-ce du blé ? » (version 1.4, D27).** Avant le diagnostic, un second modèle refuse les photos sans blé : 98,3 % de 2 548 photos COCO et 92,7 % de 220 feuilles d'autres plantes refusées, 94,5 % de 289 photos de blé d'une autre source acceptées. Méthode et limites : `docs/avenant_D27_filtre_hors_sujet.md`, `out/filtre_d27/resultat.md`.
 
 Tout est dans **[`WheatScan/README.md`](WheatScan/README.md)** : écrans, modèle et prétraitement identique à l'entraînement, performances mesurées, compilation et installation, tests (sur PC et sur le téléphone), structure du code, choix techniques et limites.
