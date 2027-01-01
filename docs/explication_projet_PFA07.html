@@ -1,0 +1,1570 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PFA 07 · Maladies du blé</title>
+<meta name="description" content="Explication illustrée du projet PFA 07 : des images de feuilles de blé jusqu'au modèle TFLite pour Android.">
+<style>
+:root{
+  color-scheme: light;
+  --bg:#f9f9f7; --surface:#fcfcfb; --surface2:#f0efec; --ink:#0b0b0b; --ink2:#52514e; --muted:#898781;
+  --grid:#e1e0d9; --axis:#c3c2b7; --border:rgba(11,11,11,.10);
+  --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --s4:#eda100; --s5:#e87ba4;
+  --good:#0ca30c; --good-text:#006300; --crit:#d03b3b; --warn:#fab219;
+  --accent:#2a78d6; --accent-soft:rgba(42,120,214,.10); --shadow:0 1px 2px rgba(0,0,0,.04),0 6px 24px rgba(0,0,0,.05);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+    --bg:#0d0d0d; --surface:#1a1a19; --surface2:#262624; --ink:#f0efec; --ink2:#c3c2b7; --muted:#898781;
+    --grid:#2c2c2a; --axis:#383835; --border:rgba(255,255,255,.10);
+    --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#c98500; --s5:#d55181;
+    --good:#0ca30c; --good-text:#0ca30c; --crit:#e66767;
+    --accent:#3987e5; --accent-soft:rgba(57,135,229,.16); --shadow:none;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --bg:#0d0d0d; --surface:#1a1a19; --surface2:#262624; --ink:#f0efec; --ink2:#c3c2b7; --muted:#898781;
+  --grid:#2c2c2a; --axis:#383835; --border:rgba(255,255,255,.10);
+  --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#c98500; --s5:#d55181;
+  --good:#0ca30c; --good-text:#0ca30c; --crit:#e66767;
+  --accent:#3987e5; --accent-soft:rgba(57,135,229,.16); --shadow:none;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+code,pre{font-family:ui-monospace,"Cascadia Code",Consolas,monospace;font-size:.88em}
+code{background:var(--surface2);padding:.1em .35em;border-radius:4px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+
+/* nav */
+nav.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+nav.top .wrap{display:flex;align-items:center;gap:16px;height:52px}
+nav.top .brand{font-weight:650;white-space:nowrap}
+nav.top .links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
+nav.top .links::-webkit-scrollbar{display:none}
+nav.top .links a{color:var(--ink2);text-decoration:none;font-size:14px;padding:6px 10px;border-radius:8px;white-space:nowrap}
+nav.top .links a:hover,nav.top .links a.on{background:var(--accent-soft);color:var(--ink)}
+button{font:inherit;color:inherit;cursor:pointer}
+.theme-btn{border:1px solid var(--border);background:var(--surface);border-radius:8px;padding:5px 10px;font-size:14px}
+
+/* hero */
+header.hero{padding:56px 0 24px}
+.eyebrow{color:var(--accent);font-weight:600;font-size:14px;letter-spacing:.04em;text-transform:uppercase}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.15;margin:8px 0 12px;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(22px,3.4vw,30px);line-height:1.2;margin:0 0 8px;letter-spacing:-.01em}
+h3{font-size:18px;margin:0 0 6px}
+.lead{font-size:18px;color:var(--ink2);max-width:720px}
+section{padding:56px 0;border-top:1px solid var(--border)}
+.sec-num{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font-size:14px;font-weight:700;margin-right:10px;vertical-align:4px}
+.intro{color:var(--ink2);max-width:760px;margin:0 0 24px}
+
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px;box-shadow:var(--shadow)}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr))}
+.g5{grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr))}
+.muted{color:var(--muted)} .ink2{color:var(--ink2)} .small{font-size:14px}
+
+/* stat tiles */
+.stat .lbl{font-size:13px;color:var(--ink2)}
+.stat .val{font-size:32px;font-weight:650;letter-spacing:-.02em;line-height:1.15;font-variant-numeric:tabular-nums}
+.stat .sub{font-size:13px;color:var(--muted)}
+
+/* pipeline */
+.pipe{display:flex;align-items:stretch;gap:0;margin:28px 0 8px;flex-wrap:nowrap}
+.pnode{flex:1;min-width:0;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px 10px;text-align:center;position:relative;animation:pulse 6s infinite;box-shadow:var(--shadow)}
+.pnode .ic{font-size:22px;line-height:1}
+.pnode b{display:block;font-size:14px;margin-top:6px}
+.pnode span{display:block;font-size:12px;color:var(--muted)}
+.parrow{flex:0 0 34px;position:relative;align-self:center;height:2px;background:var(--axis)}
+.parrow::after{content:"";position:absolute;right:-1px;top:-4px;border:5px solid transparent;border-left:7px solid var(--axis);border-right:0}
+.parrow i{position:absolute;top:-3px;left:0;width:8px;height:8px;border-radius:50%;background:var(--accent);animation:travel 1.2s linear infinite}
+@keyframes travel{from{left:0;opacity:0}20%{opacity:1}80%{opacity:1}to{left:calc(100% - 8px);opacity:0}}
+@keyframes pulse{0%,100%{border-color:var(--border)}8%{border-color:var(--accent);transform:translateY(-2px)}16%{border-color:var(--border);transform:none}}
+.pnode:nth-of-type(1){animation-delay:0s}
+@media (max-width:720px){
+  .pipe{flex-direction:column}
+  .parrow{flex:0 0 22px;width:2px;height:22px;align-self:center}
+  .parrow::after{right:-4px;top:auto;bottom:-1px;border:5px solid transparent;border-top:7px solid var(--axis);border-bottom:0}
+  .parrow i{left:-3px;animation:travelY 1.2s linear infinite}
+  @keyframes travelY{from{top:0;opacity:0}20%{opacity:1}80%{opacity:1}to{top:calc(100% - 8px);opacity:0}}
+}
+
+/* class cards */
+.cls{display:flex;gap:12px;align-items:flex-start}
+.swatch{flex:0 0 12px;height:12px;border-radius:3px;margin-top:6px}
+.leaf{width:100%;height:84px;border-radius:10px;margin-bottom:12px;position:relative;overflow:hidden;background:linear-gradient(160deg,#5f9a3a,#3f7a26)}
+.leaf::before{content:"";position:absolute;left:50%;top:-10%;width:2px;height:120%;background:rgba(255,255,255,.35);transform:rotate(8deg)}
+
+/* charts */
+.chart{width:100%;height:auto;display:block;overflow:visible}
+.chart text{fill:var(--muted);font-size:12px;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.chart .lbl-ink{fill:var(--ink);font-weight:600}
+.chart .lbl-ink2{fill:var(--ink2)}
+.gridline{stroke:var(--grid);stroke-width:1}
+.baseline{stroke:var(--axis);stroke-width:1}
+.series{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.draw{transition:stroke-dashoffset 1.6s cubic-bezier(.3,.7,.2,1)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--ink2);margin:0 0 10px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.legend i.ln{height:2px;width:16px;border-radius:2px}
+.chart-title{font-weight:600;margin:0 0 2px}
+.chart-sub{font-size:13px;color:var(--muted);margin:0 0 12px}
+details.tbl{margin-top:12px;font-size:14px}
+details.tbl summary{cursor:pointer;color:var(--ink2)}
+details.tbl table{border-collapse:collapse;margin-top:8px;width:100%;font-variant-numeric:tabular-nums}
+details.tbl th,details.tbl td{border-bottom:1px solid var(--border);padding:4px 8px;text-align:right}
+details.tbl th:first-child,details.tbl td:first-child{text-align:left}
+.tbl-wrap{overflow-x:auto}
+
+/* horizontal bars (HTML) */
+.hrow{display:grid;grid-template-columns:130px 1fr 54px;align-items:center;gap:10px;margin:8px 0;font-size:14px}
+.hrow .name{color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hrow .track{display:flex;gap:2px;height:18px}
+.hrow .seg{height:100%;width:0;transition:width 1.1s cubic-bezier(.3,.7,.2,1)}
+.hrow .seg:last-child{border-radius:0 4px 4px 0}
+.hrow .num{font-variant-numeric:tabular-nums;color:var(--ink);font-weight:600;text-align:right}
+.hrow.pair .track{flex-direction:column;height:auto;gap:3px}
+.hrow.pair .seg{height:10px;border-radius:0 4px 4px 0}
+@media (max-width:520px){.hrow{grid-template-columns:96px 1fr 46px}}
+
+/* mapping */
+.mapsvg .lnk{fill:none;stroke:var(--accent);stroke-width:2;stroke-dasharray:6 6;animation:dash 1.4s linear infinite}
+.mapsvg .lnk.off{stroke:var(--axis);stroke-dasharray:3 5;animation:none}
+@keyframes dash{to{stroke-dashoffset:-24}}
+.mapsvg rect{fill:var(--surface2);stroke:var(--border)}
+.mapsvg rect.hl{fill:var(--accent-soft);stroke:var(--accent)}
+
+/* steps */
+.steps{counter-reset:st;display:grid;gap:12px}
+.step{display:flex;gap:14px;align-items:flex-start}
+.step .dot{flex:0 0 30px;height:30px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
+
+/* dhash demo */
+.dh{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;align-items:start}
+.pix{display:grid;grid-template-columns:repeat(9,1fr);gap:1px;border-radius:6px;overflow:hidden;max-width:220px}
+.pix div{aspect-ratio:1;transition:background .4s}
+.bits{display:grid;grid-template-columns:repeat(8,1fr);gap:2px;max-width:220px;font:12px ui-monospace,Consolas,monospace}
+.bits div{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:3px;background:var(--surface2);color:var(--ink2);transition:background .3s,color .3s}
+.bits div.one{background:var(--ink);color:var(--surface)}
+.bits div.diff{outline:2px solid var(--crit);outline-offset:-2px}
+.verdict{font-weight:650;padding:10px 14px;border-radius:10px;margin-top:10px;display:inline-flex;gap:8px;align-items:center}
+.verdict.ok{background:color-mix(in srgb,var(--good) 14%,transparent);color:var(--good-text)}
+.verdict.no{background:var(--surface2);color:var(--ink2)}
+.btn{border:1px solid var(--border);background:var(--surface);padding:7px 14px;border-radius:9px;font-size:14px}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.seg-ctl{display:inline-flex;border:1px solid var(--border);border-radius:9px;overflow:hidden;background:var(--surface)}
+.seg-ctl button{border:0;background:none;padding:6px 14px;font-size:14px;color:var(--ink2)}
+.seg-ctl button.on{background:var(--accent);color:#fff}
+
+/* split animation */
+.split{position:relative;height:300px;border-radius:12px;background:var(--surface2);overflow:hidden}
+.split .bin{position:absolute;bottom:10px;height:150px;border:2px dashed var(--axis);border-radius:10px;display:flex;align-items:flex-start;justify-content:center;padding-top:6px;font-size:13px;color:var(--ink2);font-weight:600}
+.split .pt{position:absolute;width:10px;height:10px;border-radius:50%;background:var(--muted);transition:transform 1.2s cubic-bezier(.4,.1,.2,1),background .6s}
+.split .pt.pair{box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--ink)}
+.split .pool{position:absolute;top:10px;left:50%;transform:translateX(-50%);font-size:13px;color:var(--ink2);font-weight:600}
+
+/* cnn diagram */
+.cnn{overflow-x:auto}
+.cnn svg{min-width:720px}
+.cnn .blk{animation:blk 4.2s infinite}
+@keyframes blk{0%,100%{opacity:.55}10%{opacity:1}22%{opacity:.55}}
+.convdemo{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.cgrid{display:grid;gap:2px;position:relative}
+.cgrid div{width:22px;height:22px;border-radius:3px;background:var(--surface2);transition:background .25s}
+.cgrid div.win{background:color-mix(in srgb,var(--s1) 45%,var(--surface2))}
+.cgrid div.done{background:var(--s1)}
+.cgrid div.cur{background:var(--s2)}
+
+/* heatmap */
+.hm{display:grid;grid-template-columns:110px repeat(5,minmax(44px,1fr));gap:2px;font-size:13px;font-variant-numeric:tabular-nums}
+.hm .h{color:var(--muted);display:flex;align-items:flex-end;justify-content:center;text-align:center;padding:2px;font-size:12px;line-height:1.2}
+.hm .r{color:var(--ink2);display:flex;align-items:center;padding-right:6px;font-size:12px}
+.hm .c{aspect-ratio:1.5;display:flex;align-items:center;justify-content:center;border-radius:4px;font-weight:600;transition:background .5s,color .5s,transform .15s}
+.hm .c:hover{transform:scale(1.06)}
+.hm .c.diag{box-shadow:inset 0 0 0 2px var(--ink)}
+.hm .c.top{box-shadow:inset 0 0 0 2px var(--crit)}
+@media (max-width:520px){.hm{grid-template-columns:78px repeat(5,minmax(34px,1fr))}.hm .h{font-size:10px}}
+
+/* story */
+.bug{border-left:4px solid var(--crit);padding-left:14px}
+.bug.fix{border-color:var(--good)}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;margin-right:6px}
+.tag.bad{background:color-mix(in srgb,var(--crit) 14%,transparent);color:var(--crit)}
+.tag.good{background:color-mix(in srgb,var(--good) 14%,transparent);color:var(--good-text)}
+.batches{display:flex;gap:6px;align-items:flex-end;height:150px}
+.batch{flex:1;display:flex;flex-direction:column-reverse;gap:1px;height:100%}
+.batch div{transition:flex-grow 1s}
+.batch div:last-child{border-radius:4px 4px 0 0}
+
+/* phone */
+.phone-flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.pf{background:var(--surface2);border-radius:12px;padding:12px;text-align:center;font-size:13px;color:var(--ink2);border:2px solid transparent;animation:pf 7s infinite}
+.pf b{display:block;color:var(--ink);font-size:14px;margin:4px 0 2px}
+.pf .ic{font-size:22px}
+@keyframes pf{0%,100%{border-color:transparent}4%,14%{border-color:var(--accent);background:var(--accent-soft)}18%{border-color:transparent}}
+.softmax .hrow{grid-template-columns:110px 1fr 48px}
+
+pre.json{background:var(--surface2);border-radius:10px;padding:14px;overflow-x:auto;font-size:13px;line-height:1.5;margin:0}
+.callout{background:var(--accent-soft);border-radius:12px;padding:14px 16px;color:var(--ink)}
+.callout b{color:var(--ink)}
+.enclair{border:1px dashed var(--accent);background:var(--surface);border-radius:12px;padding:14px 16px;margin:16px 0 0}
+.enclair .t{font-weight:700;color:var(--accent);margin-bottom:4px}
+.enclair p{margin:6px 0;color:var(--ink2)}
+.enclair ul{margin:6px 0;padding-left:18px;color:var(--ink2)} .enclair li{margin:3px 0}
+.analogy{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:10px;margin-top:10px}
+.analogy div{background:var(--surface2);border-radius:10px;padding:10px 12px;font-size:14px;color:var(--ink2)}
+.analogy b{display:block;color:var(--ink);margin-bottom:2px}
+.gloss{columns:2 320px;column-gap:28px}
+.gloss details{break-inside:avoid;border-bottom:1px solid var(--border);padding:10px 0}
+.gloss summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:10px}
+.gloss summary::-webkit-details-marker{display:none}
+.gloss summary::after{content:"+";color:var(--accent);font-weight:700}
+.gloss details[open] summary::after{content:"−"}
+.gloss p{margin:6px 0 0;color:var(--ink2);font-size:15px}
+.kv{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+.kv th{text-align:left;color:var(--muted);font-weight:600;padding:6px 8px;border-bottom:1px solid var(--axis)}
+.kv td{padding:7px 8px;border-bottom:1px solid var(--border);vertical-align:top;color:var(--ink2)}
+.kv td:first-child{font-weight:600;color:var(--ink);white-space:nowrap}
+.calc{font-variant-numeric:tabular-nums;background:var(--surface2);border-radius:10px;padding:12px 14px;margin:8px 0;font-size:14px;color:var(--ink2)}
+.calc b{color:var(--ink)}
+.faq details{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin:0 0 10px}
+.faq summary{cursor:pointer;font-weight:600}
+.faq p,.faq ul{color:var(--ink2);margin:8px 0 0}
+ul.clean{padding-left:18px;margin:8px 0} ul.clean li{margin:4px 0}
+footer{padding:32px 0 48px;color:var(--muted);font-size:13px;border-top:1px solid var(--border)}
+
+/* vue d'ensemble */
+.chaine{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media (max-width:860px){.chaine{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.chaine{grid-template-columns:minmax(0,1fr)}}
+.etape{position:relative;background:var(--surface);border:1px solid var(--border);border-top:4px solid var(--c,var(--accent));border-radius:14px;padding:14px 16px;box-shadow:var(--shadow);animation:pulse 9s infinite}
+.etape .num{font-size:12px;font-weight:700;color:var(--c,var(--accent));letter-spacing:.06em;text-transform:uppercase}
+.etape h3{margin:4px 0 6px;font-size:17px}
+.etape ul{margin:0;padding-left:16px;font-size:13.5px;color:var(--ink2);line-height:1.45}
+.etape .outil{margin-top:8px;font-size:12px;color:var(--muted)}
+.etape.avenir{border-style:dashed;border-top-style:solid;background:var(--surface2)}
+.bande{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;background:var(--surface2);border-radius:12px;padding:12px}
+.bande b{font-size:13px;margin-right:4px}
+.bande span{font-size:13px;background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:4px 12px}
+.leg-phase{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--ink2);margin:0 0 12px}
+.leg-phase i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:6px}
+
+/* schema transfert */
+.tschema{display:flex;align-items:stretch;gap:0;margin:8px 0 6px;flex-wrap:nowrap}
+.tbloc{flex:1;min-width:0;border-radius:12px;padding:12px;text-align:center;border:2px solid var(--border);background:var(--surface);transition:background .4s,border-color .4s}
+.tbloc b{display:block;font-size:14px}
+.tbloc span{display:block;font-size:12px;color:var(--ink2);margin-top:4px}
+.tbloc .ic{font-size:22px}
+.tbloc.gele{background:color-mix(in srgb,var(--s1) 12%,var(--surface));border-color:var(--s1)}
+.tbloc.chaud{background:color-mix(in srgb,var(--s2) 14%,var(--surface));border-color:var(--s2)}
+.tbloc.neuf{background:color-mix(in srgb,var(--s3) 14%,var(--surface));border-color:var(--s3)}
+@media (max-width:720px){.tschema{flex-direction:column}}
+
+/* pile docker */
+.pile{display:flex;flex-direction:column;gap:6px}
+.couche{display:flex;align-items:center;gap:12px;border-radius:10px;padding:10px 14px;border:1px solid var(--border);background:var(--surface);font-size:14px}
+.couche .ic{font-size:20px;flex:none;width:26px;text-align:center}
+.couche b{display:block}
+.couche small{color:var(--ink2);font-size:12.5px}
+.couche.c1{background:color-mix(in srgb,var(--s1) 10%,var(--surface))}
+.couche.c3{background:color-mix(in srgb,var(--s3) 12%,var(--surface))}
+.couche.c4{background:color-mix(in srgb,var(--s4) 14%,var(--surface))}
+.couche.bloque{border:2px dashed var(--crit);background:color-mix(in srgb,var(--crit) 7%,var(--surface))}
+.fleche-v{text-align:center;color:var(--muted);font-size:13px;line-height:1}
+.tech{display:flex;flex-direction:column;gap:6px}
+.tech .tete{display:flex;align-items:center;gap:10px}
+.tech .tete .ic{font-size:24px}
+.tech .tete b{font-size:15px}
+.tech .tete small{color:var(--muted);font-size:12px;display:block}
+.tech p{margin:0;font-size:13.5px;color:var(--ink2)}
+.tech .role{color:var(--ink)}
+
+/* tooltip */
+#tip{position:fixed;z-index:50;pointer-events:none;background:var(--surface);color:var(--ink);border:1px solid var(--border);border-radius:10px;padding:8px 10px;font-size:13px;line-height:1.45;box-shadow:0 8px 28px rgba(0,0,0,.18);opacity:0;transition:opacity .12s;max-width:260px}
+#tip.on{opacity:1}
+#tip .k{color:var(--ink2)}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div id="tip" role="tooltip"></div>
+
+<nav class="top"><div class="wrap">
+  <span class="brand">🌾 PFA 07</span>
+  <div class="links">
+    <a href="#vue">Vue d'ensemble</a><a href="#probleme">Problème</a><a href="#donnees">Données</a><a href="#audit">Audit</a><a href="#partition">Partition</a>
+    <a href="#modele">Modèle</a><a href="#entrainement">Entraînement</a><a href="#resultats">Résultats</a><a href="#mobile">Mobile</a><a href="#bilan">Bilan</a><a href="#maj">Mise à jour</a><a href="#transfert">Transfert</a><a href="#final"><b>Résultats finaux</b></a><a href="#techno">Technologies</a><a href="#faq">FAQ</a><a href="#glossaire">Glossaire</a>
+  </div>
+  <button class="theme-btn" id="themeBtn" aria-label="Changer de thème">◐</button>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div class="eyebrow">Projet de fin d'année · PFA 07</div>
+  <h1>Reconnaître les maladies du blé à partir d'une photo de feuille</h1>
+  <p class="lead">Le projet part d'images de feuilles de blé et va jusqu'à une application Android, WheatScan. Cette page reprend chaque étape avec des schémas et les vrais chiffres du projet. Les sections 1 à 11 racontent le chemin parcouru ; la <a href="#final">section 12</a> donne les résultats finaux.</p>
+
+  <div class="pipe" aria-label="Chaîne de traitement du projet">
+    <div class="pnode" style="animation-delay:0s"><div class="ic">🖼️</div><b>Images</b><span>999 + 405</span></div><div class="parrow"><i></i></div>
+    <div class="pnode" style="animation-delay:1s"><div class="ic">🔍</div><b>Audit</b><span>doublons, fuites</span></div><div class="parrow"><i></i></div>
+    <div class="pnode" style="animation-delay:2s"><div class="ic">✂️</div><b>Partition D22</b><span>679 / 161 / 159</span></div><div class="parrow"><i></i></div>
+    <div class="pnode" style="animation-delay:3s"><div class="ic">🧠</div><b>Entraînement</b><span>E0 · E1 · E2</span></div><div class="parrow"><i></i></div>
+    <div class="pnode" style="animation-delay:4s"><div class="ic">📦</div><b>Export</b><span>LiteRT FP16, 6 Mo</span></div><div class="parrow"><i></i></div>
+    <div class="pnode" style="animation-delay:5s"><div class="ic">📱</div><b>WheatScan</b><span>≈ 60 ms par photo</span></div>
+  </div>
+
+  <div class="grid g4" style="margin-top:28px">
+    <div class="card stat reveal"><div class="lbl">Images d'entraînement (Long 2023)</div><div class="val" data-count="999">999</div><div class="sub">5 classes, 0 exclusion</div></div>
+    <div class="card stat reveal"><div class="lbl">Macro-F1 sur le test interne</div><div class="val">0,64</div><div class="sub">modèle final E1, partition prudente D22, 5 graines</div></div>
+    <div class="card stat reveal"><div class="lbl">Exactitude sur Getachew</div><div class="val">0,34</div><div class="sub">autre pays, autre appareil : le modèle ne se transfère pas</div></div>
+    <div class="card stat reveal"><div class="lbl">Application sur Galaxy A35</div><div class="val">50 / 50</div><div class="sub">réponses identiques au PC, en 60 ms environ</div></div>
+  </div>
+  <div class="enclair reveal">
+    <div class="t">💡 Le projet en 30 secondes</div>
+    <p>Ce projet revient à <b>apprendre à un élève</b>, ici un réseau de neurones, à reconnaître 5 états d'une feuille de blé. Il se déroule en quatre temps :</p>
+    <ul>
+      <li><b>On rassemble et on vérifie les photos</b> : pas de doublons, pas de triche possible entre les exercices et l'examen.</li>
+      <li><b>On fait travailler l'élève</b> sur les photos d'entraînement, en lui disant à chaque fois s'il a juste ou faux.</li>
+      <li><b>On le note</b> sur des photos qu'il n'a jamais vues.</li>
+      <li><b>On le range dans un petit fichier</b> de 6 Mo que l'application Android peut utiliser.</li>
+    </ul>
+    <div class="analogy">
+      <div><b>📘 Entraînement (679 images)</b>Les exercices corrigés. L'élève les revoit plusieurs fois.</div>
+      <div><b>📝 Validation (161 images)</b>Les examens blancs. Ils servent à savoir quand arrêter de réviser.</div>
+      <div><b>🎓 Test (159 images)</b>L'examen final, passé une seule fois à la fin.</div>
+      <div><b>🌍 Getachew (405 images)</b>Un examen préparé par un autre professeur, pour vérifier que l'élève n'a pas seulement appris les habitudes du premier.</div>
+    </div>
+  </div>
+</div></header>
+
+<main>
+<!-- 0 VUE D'ENSEMBLE -->
+<section id="vue"><div class="wrap">
+  <h2><span class="sec-num">0</span>Vue d'ensemble : la chaîne complète du projet</h2>
+  <p class="intro">Le projet est une <b>chaîne</b> : chaque étape produit des fichiers que l'étape suivante utilise. Le schéma suit une photo, du téléchargement jusqu'au téléphone. Les couleurs indiquent les trois familles d'étapes. Toutes les étapes sont faites.</p>
+  <div class="leg-phase"><span><i style="background:var(--s1)"></i>Données</span><span><i style="background:var(--s3)"></i>Modèles</span><span><i style="background:var(--s2)"></i>Mise sur téléphone</span></div>
+  <div class="chaine">
+    <div class="etape reveal" style="--c:var(--s1);animation-delay:0s"><div class="num">Étape 1 · Données</div><h3>📥 Collecte</h3><ul><li>Long 2023 : 999 photos, 5 classes</li><li>Getachew : 407 photos, 3 classes (mis de côté)</li></ul><div class="outil">data/long2023 · data/getachew</div></div>
+    <div class="etape reveal" style="--c:var(--s1);animation-delay:1s"><div class="num">Étape 2 · Données</div><h3>🔍 Audit</h3><ul><li>Doublons exacts (SHA-256) et quasi-doublons (dHash)</li><li>Séances photo lues dans les métadonnées XMP</li></ul><div class="outil">audit_split.py · analyse_independance.py</div></div>
+    <div class="etape reveal" style="--c:var(--s1);animation-delay:2s"><div class="num">Étape 3 · Données</div><h3>✂️ Partitions</h3><ul><li>Train / validation / test, 70 / 15 / 15</li><li>Final (D22) : tout ce qui pourrait être la même plante reste ensemble, 679 / 161 / 159</li></ul><div class="outil">graphe_fuites.py · out/long2023_composantes300</div></div>
+    <div class="etape reveal" style="--c:var(--s3);animation-delay:3s"><div class="num">Étape 4 · Modèles</div><h3>🧠 Entraînement</h3><ul><li>E0 : CNN créé de zéro</li><li>E1 MobileNetV3 et E2 EfficientNet-B0, pré-entraînés</li><li>5 graines chacun, puis campagne finale S8</li></ul><div class="outil">train_cnn_e0.py · train_transfert.py</div></div>
+    <div class="etape reveal" style="--c:var(--s3);animation-delay:4s"><div class="num">Étape 5 · Modèles</div><h3>📊 Comparaison</h3><ul><li>Macro-F1 moyen ± écart-type</li><li>Intervalles de confiance (bootstrap)</li><li>Scores par appareil photo</li></ul><div class="outil">comparer_modeles.py · analyse_par_appareil.py</div></div>
+    <div class="etape reveal" style="--c:var(--s2);animation-delay:5s"><div class="num">Étape 6 · Téléphone</div><h3>📦 Export LiteRT</h3><ul><li>Conversion en fichier .tflite</li><li>Parité Keras / LiteRT et contrat Android</li><li>Benchmark de latence sur PC</li></ul><div class="outil">export_tflite.py · benchmark_pc.py</div></div>
+    <div class="etape reveal" style="--c:var(--s2);animation-delay:6s"><div class="num">Étape 7 · Téléphone</div><h3>📱 WheatScan</h3><ul><li>Modèle final FP16 sur le Galaxy A35</li><li>Mêmes réponses que le PC : 50 / 50</li><li>Refuse les photos sans blé</li></ul><div class="outil">WheatScan/ · filtre/</div></div>
+    <div class="etape reveal" style="--c:var(--s1);animation-delay:7s"><div class="num">Étape 8 · Test externe</div><h3>🌍 Getachew</h3><ul><li>Évalué une seule fois, modèle gelé</li><li>Exactitude 0,34 : pas de transfert</li></ul><div class="outil">evaluer_getachew.py · out/s10</div></div>
+  </div>
+  <div class="bande reveal"><b>Sous toute la chaîne :</b><span>🗂️ Git : historique daté</span><span>🐳 Docker : même environnement partout</span><span>⚡ GPU RTX 4070</span><span>🔁 reproduire.py : rejoue tout</span><span>🧾 journal SHA-256 des fichiers produits</span></div>
+  <div class="enclair reveal">
+    <div class="t">💡 En clair</div>
+    <p>Les étapes 1 à 3 préparent les « exercices » et les « examens » sans possibilité de triche. Les étapes 4 et 5 entraînent plusieurs « élèves » (E0, E1, E2) et les comparent honnêtement. Les étapes 6 à 8 mettent le meilleur élève dans le téléphone et le testent sur des photos totalement nouvelles. La bande du bas garantit que n'importe qui peut <b>refaire exactement</b> le même travail.</p>
+  </div>
+</div></section>
+
+<!-- 1 PROBLEME -->
+<section id="probleme"><div class="wrap">
+  <h2><span class="sec-num">1</span>Le problème</h2>
+  <p class="intro">On donne une photo de feuille au modèle, et il répond par l'une de ces <b>5 classes</b>. C'est une <b>classification d'images</b> : une seule étiquette par image.</p>
+  <div class="grid g5">
+    <div class="card reveal"><div class="leaf" style="background:radial-gradient(circle at 30% 40%,#a8541c 0 4px,transparent 5px),radial-gradient(circle at 60% 25%,#a8541c 0 3px,transparent 4px),radial-gradient(circle at 70% 70%,#a8541c 0 4px,transparent 5px),radial-gradient(circle at 40% 75%,#a8541c 0 3px,transparent 4px),radial-gradient(circle at 20% 15%,#a8541c 0 3px,transparent 4px),linear-gradient(160deg,#5f9a3a,#3f7a26)"></div>
+      <div class="cls"><span class="swatch" style="background:var(--s1)"></span><div><h3>Rouille brune</h3><div class="small muted"><code>brown_rust</code></div><p class="small ink2">Petites pustules orange-brun dispersées sur la feuille.</p></div></div></div>
+    <div class="card reveal"><div class="leaf"></div>
+      <div class="cls"><span class="swatch" style="background:var(--s2)"></span><div><h3>Feuille saine</h3><div class="small muted"><code>healthy</code></div><p class="small ink2">Aucun symptôme. C'est la classe de référence.</p></div></div></div>
+    <div class="card reveal"><div class="leaf" style="background:radial-gradient(ellipse at 35% 40%,rgba(255,255,255,.85) 0 10px,transparent 16px),radial-gradient(ellipse at 65% 65%,rgba(255,255,255,.75) 0 12px,transparent 18px),radial-gradient(ellipse at 70% 25%,rgba(255,255,255,.6) 0 6px,transparent 11px),linear-gradient(160deg,#5f9a3a,#3f7a26)"></div>
+      <div class="cls"><span class="swatch" style="background:var(--s3)"></span><div><h3>Oïdium</h3><div class="small muted"><code>powdery_mildew</code></div><p class="small ink2">Feutrage blanc, comme de la poudre.</p></div></div></div>
+    <div class="card reveal"><div class="leaf" style="background:radial-gradient(ellipse 22px 9px at 35% 40%,#6b4a2a 0 80%,transparent 100%),radial-gradient(ellipse 26px 10px at 65% 70%,#6b4a2a 0 80%,transparent 100%),linear-gradient(160deg,#5f9a3a,#3f7a26)"></div>
+      <div class="cls"><span class="swatch" style="background:var(--s4)"></span><div><h3>Septoriose</h3><div class="small muted"><code>septoria</code></div><p class="small ink2">Taches brunes allongées avec de petits points noirs.</p></div></div></div>
+    <div class="card reveal"><div class="leaf" style="background:repeating-linear-gradient(98deg,transparent 0 14px,rgba(240,200,40,.9) 14px 18px,transparent 18px 30px),linear-gradient(160deg,#5f9a3a,#3f7a26)"></div>
+      <div class="cls"><span class="swatch" style="background:var(--s5)"></span><div><h3>Rouille jaune</h3><div class="small muted"><code>yellow_rust</code></div><p class="small ink2">Pustules jaunes alignées en stries le long des nervures.</p></div></div></div>
+  </div>
+  <p class="small muted" style="margin-top:10px">Les vignettes sont des dessins simplifiés, pas des photos du jeu de données. La pastille de couleur identifie chaque classe dans tous les graphiques de la page.</p>
+  <div class="grid g2" style="margin-top:6px">
+    <div class="enclair reveal">
+      <div class="t">💡 Pourquoi c'est utile</div>
+      <p>Ces maladies se repèrent à l'œil, mais il faut savoir les distinguer, et elles ne se traitent pas toutes de la même façon. Une application qui propose un diagnostic à partir d'une simple photo aide à <b>réagir plus tôt</b> et à <b>choisir le bon traitement</b>, sans attendre la visite d'un spécialiste.</p>
+    </div>
+    <div class="enclair reveal">
+      <div class="t">⚠️ Ce que le modèle ne fait pas</div>
+      <ul>
+        <li>Il ne <b>localise</b> pas la maladie sur la feuille : il donne une seule réponse pour toute l'image.</li>
+        <li>Il ne gère pas une feuille atteinte de <b>deux maladies</b> à la fois.</li>
+        <li>Il ne mesure pas la <b>gravité</b> de l'attaque.</li>
+        <li>Il ne connaît que ces 5 classes. Face à une autre maladie, il choisira quand même l'une des 5. L'application filtre les photos sans blé, mais pas les autres maladies du blé.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<!-- 2 DONNEES -->
+<section id="donnees"><div class="wrap">
+  <h2><span class="sec-num">2</span>Deux jeux d'images, deux rôles</h2>
+  <p class="intro"><b>Long 2023</b> sert à apprendre et à évaluer le modèle. <b>Getachew</b> vient d'une autre source et sert de <b>test externe</b> : il permet de vérifier si le modèle fonctionne encore sur des photos qu'il n'a jamais vues, prises ailleurs.</p>
+  <div class="grid g2">
+    <div class="card reveal" data-anim="dataBars">
+      <p class="chart-title">Long 2023 : 999 images réparties en 3 partitions</p>
+      <p class="chart-sub">Nombre d'images par classe. Survolez une barre pour voir le détail.</p>
+      <div class="legend"><span><i style="background:var(--s1)"></i>Entraînement</span><span><i style="background:var(--s2)"></i>Validation</span><span><i style="background:var(--s3)"></i>Test</span></div>
+      <div id="dataBars"></div>
+      <p class="small ink2" style="margin-top:12px">⚖️ <b>Les classes sont déséquilibrées</b> : il y a 349 images de septoriose contre 122 de feuilles saines, soit 2,9 fois plus. On verra plus loin que le modèle a tendance à trop répondre « septoriose ».</p>
+      <details class="tbl"><summary>Voir le tableau</summary><div class="tbl-wrap"><table>
+        <tr><th>Classe</th><th>Total</th><th>Train</th><th>Val</th><th>Test</th></tr>
+        <tr><td>brown_rust</td><td>128</td><td>88</td><td>20</td><td>20</td></tr>
+        <tr><td>healthy</td><td>122</td><td>84</td><td>19</td><td>19</td></tr>
+        <tr><td>powdery_mildew</td><td>161</td><td>111</td><td>25</td><td>25</td></tr>
+        <tr><td>septoria</td><td>349</td><td>243</td><td>53</td><td>53</td></tr>
+        <tr><td>yellow_rust</td><td>239</td><td>167</td><td>36</td><td>36</td></tr>
+        <tr><td><b>Total</b></td><td><b>999</b></td><td><b>693</b></td><td><b>153</b></td><td><b>153</b></td></tr>
+      </table></div></details>
+    </div>
+    <div class="card reveal">
+      <p class="chart-title">Getachew : 405 images, seulement 3 classes</p>
+      <p class="chart-sub">Les noms de dossiers sont harmonisés avec ceux de Long (<code>manifest_externe.py</code>).</p>
+      <svg class="chart mapsvg" viewBox="0 0 420 270" role="img" aria-label="Correspondance des classes Getachew vers Long 2023">
+        <text x="70" y="16" text-anchor="middle" class="lbl-ink">Getachew</text>
+        <text x="345" y="16" text-anchor="middle" class="lbl-ink">Long 2023</text>
+        <rect x="10" y="40" width="120" height="34" rx="8" class="hl"/><text x="70" y="62" text-anchor="middle" class="lbl-ink2">Healthy · 101</text>
+        <rect x="10" y="100" width="120" height="34" rx="8" class="hl"/><text x="70" y="122" text-anchor="middle" class="lbl-ink2">septoria · 97</text>
+        <rect x="10" y="160" width="120" height="34" rx="8" class="hl"/><text x="70" y="182" text-anchor="middle" class="lbl-ink2">stripe_rust · 207</text>
+        <rect x="280" y="30" width="130" height="30" rx="8"/><text x="345" y="50" text-anchor="middle">brown_rust</text>
+        <rect x="280" y="72" width="130" height="30" rx="8" class="hl"/><text x="345" y="92" text-anchor="middle" class="lbl-ink2">healthy</text>
+        <rect x="280" y="114" width="130" height="30" rx="8"/><text x="345" y="134" text-anchor="middle">powdery_mildew</text>
+        <rect x="280" y="156" width="130" height="30" rx="8" class="hl"/><text x="345" y="176" text-anchor="middle" class="lbl-ink2">septoria</text>
+        <rect x="280" y="198" width="130" height="30" rx="8" class="hl"/><text x="345" y="218" text-anchor="middle" class="lbl-ink2">yellow_rust</text>
+        <path class="lnk" d="M130 57 C 205 57, 205 87, 280 87"/>
+        <path class="lnk" d="M130 117 C 205 117, 205 171, 280 171"/>
+        <path class="lnk" d="M130 177 C 205 177, 205 213, 280 213"/>
+        <text x="210" y="258" text-anchor="middle">stripe_rust est un autre nom de la rouille jaune</text>
+      </svg>
+      <div class="callout small" style="margin-top:8px"><b>Règle R6 :</b> Getachew ne contient que <b>3 des 5 classes</b> (healthy, septoria, yellow_rust). On évalue donc le modèle sur ces 3 classes communes en lui laissant ses 5 sorties. Si une feuille saine est prédite « rouille brune », c'est compté comme une erreur.</div>
+      <p class="small muted" style="margin-top:10px">407 images au départ. 2 ont été retirées : 1 doublon exact et 1 quasi-doublon.</p>
+    </div>
+  </div>
+  <div class="grid g2">
+    <div class="enclair reveal">
+      <div class="t">💡 Pourquoi un deuxième jeu d'images ?</div>
+      <p>Les photos d'un même jeu de données se ressemblent souvent : même appareil, même lumière, même champ, même fond. Un modèle peut donc apprendre ces <b>détails sans rapport avec la maladie</b>, par exemple « fond clair = septoriose ».</p>
+      <p>Getachew a été photographié ailleurs, dans d'autres conditions. Si le modèle y reste bon, c'est qu'il a vraiment appris les symptômes. Cette vérification s'appelle la <b>généralisation</b>.</p>
+    </div>
+    <div class="enclair reveal">
+      <div class="t">💡 Pourquoi le déséquilibre est un problème</div>
+      <p>Il y a 243 images de septoriose dans l'entraînement, contre 84 de feuilles saines. Quand il hésite, le modèle a donc intérêt à répondre « septoriose », la réponse qui « rapporte » le plus souvent.</p>
+      <p>Pour contrer cet effet, on peut <b>donner plus de poids</b> aux erreurs sur les classes rares, ou <b>créer plus d'exemples</b> de ces classes (augmentation de données). Les deux ont été essayés dans la campagne finale : aucun n'a assez amélioré le modèle (section 12).</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- 3 AUDIT -->
+<section id="audit"><div class="wrap">
+  <h2><span class="sec-num">3</span>L'audit : nettoyer avant d'apprendre</h2>
+  <p class="intro">Le script <code>audit_split.py</code> passe chaque image au crible. Le danger principal est la <b>fuite de données</b> : si la même photo, ou presque la même, se trouve à la fois dans l'entraînement et dans le test, le modèle « reconnaît » l'image au lieu de comprendre la maladie, et les scores sont artificiellement gonflés.</p>
+  <div class="grid g2">
+    <div class="steps reveal">
+      <div class="step"><div class="dot">1</div><div><b>Lecture et contrôle</b><div class="small ink2">Chaque image est ouverte. Une image corrompue, ou dont un côté fait moins de 64 px, est exclue.</div></div></div>
+      <div class="step"><div class="dot">2</div><div><b>Doublons exacts (SHA-256)</b><div class="small ink2">On calcule une empreinte unique du fichier : deux fichiers identiques ont la même empreinte.</div></div></div>
+      <div class="step"><div class="dot">3</div><div><b>Quasi-doublons (dHash)</b><div class="small ink2">Une « signature visuelle » de 64 bits. Si deux signatures diffèrent de 4 bits au plus, les deux images sont considérées comme la même photo retouchée (démo à droite).</div></div></div>
+      <div class="step"><div class="dot">4</div><div><b>Regroupement (union-find)</b><div class="small ink2">Les images liées forment un <b>groupe</b>, et un groupe ne peut jamais être coupé entre deux partitions.</div></div></div>
+      <div class="step"><div class="dot">5</div><div><b>Conflits d'étiquette</b><div class="small ink2">Si un même groupe apparaît dans deux classes différentes, ses images sont exclues.</div></div></div>
+    </div>
+    <div class="card reveal">
+      <p class="chart-title">Démo : comment le dHash repère une copie retouchée</p>
+      <p class="chart-sub">L'image est réduite à 9×8 pixels en gris. Chaque bit vaut 1 si un pixel est plus clair que son voisin de droite.</p>
+      <div class="dh">
+        <div><div class="small ink2" style="margin-bottom:4px">Image A</div><div class="pix" id="pixA"></div><div class="small ink2" style="margin:8px 0 4px">Signature A</div><div class="bits" id="bitsA"></div></div>
+        <div><div class="small ink2" style="margin-bottom:4px">Image B</div><div class="pix" id="pixB"></div><div class="small ink2" style="margin:8px 0 4px">Signature B <span class="muted">(bits différents encadrés en rouge)</span></div><div class="bits" id="bitsB"></div></div>
+      </div>
+      <div id="verdict" class="verdict no">…</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+        <button class="btn primary" id="dhRetouch">B = A légèrement retouchée</button>
+        <button class="btn" id="dhOther">B = une autre photo</button>
+      </div>
+    </div>
+  </div>
+  <div class="grid g3" style="margin-top:16px">
+    <div class="card stat reveal"><div class="lbl">Long 2023</div><div class="val">999 / 999</div><div class="sub">images retenues · 0 doublon exact · 998 groupes (1 paire de quasi-doublons regroupée)</div></div>
+    <div class="card stat reveal"><div class="lbl">Getachew</div><div class="val">405 / 407</div><div class="sub">1 doublon exact + 1 quasi-doublon retirés</div></div>
+    <div class="card stat reveal"><div class="lbl">Contrôle de fuite (rapport_fuites.txt)</div><div class="val" style="color:var(--good-text)">✓ 0 fuite</div><div class="sub">0 groupe partagé · 0 empreinte identique entre partitions</div></div>
+  </div>
+  <div class="grid g3">
+    <div class="enclair reveal">
+      <div class="t">🔐 SHA-256 = l'empreinte digitale du fichier</div>
+      <p>À partir de tous les octets du fichier, on calcule un code de 64 caractères. Deux fichiers identiques donnent le même code. Mais il suffit de <b>changer un seul pixel</b> pour obtenir un code complètement différent.</p>
+      <p>Le SHA-256 trouve donc les copies parfaites, mais pas les copies retouchées.</p>
+    </div>
+    <div class="enclair reveal">
+      <div class="t">👁️ dHash = l'empreinte de ce qu'on voit</div>
+      <p>On réduit l'image à 9×8 pixels gris, puis on note seulement si chaque pixel est plus clair ou plus sombre que son voisin. Une photo recompressée, légèrement éclaircie ou redimensionnée garde presque la même signature.</p>
+      <p>Le nombre de bits différents s'appelle la <b>distance de Hamming</b>. À partir de 4 bits différents ou moins sur 64, on considère que c'est la même photo.</p>
+    </div>
+    <div class="enclair reveal">
+      <div class="t">🧩 Union-find = former des familles</div>
+      <p>Si A ressemble à B, et que B ressemble à C, alors A, B et C forment une seule <b>famille</b>, même si A et C sont un peu différentes. L'algorithme union-find regroupe ainsi les images liées.</p>
+      <p>Ensuite, on répartit des <b>familles entières</b>, jamais des images isolées. Dans Long 2023, une seule famille contient 2 images, toutes les autres sont des images seules.</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- 4 PARTITION -->
+<section id="partition"><div class="wrap">
+  <h2><span class="sec-num">4</span>La partition : trois piles qui ne se mélangent pas</h2>
+  <p class="intro">Les images sont réparties en <b>70 % entraînement</b> (le modèle apprend), <b>15 % validation</b> (on choisit le meilleur moment pour s'arrêter) et <b>15 % test</b> (examen final, consulté une seule fois). Le tirage se fait <b>classe par classe</b> et <b>groupe par groupe</b>, avec une graine fixée à 42, si bien que le même tirage se reproduit à chaque fois.</p>
+  <div class="callout small" style="margin-bottom:16px">🕰️ <b>Étape historique.</b> Cette première partition (693 / 153 / 153) a été remplacée deux fois : par séance photo (section 10), puis par la partition prudente D22 (section 12).</div>
+  <div class="card reveal" data-anim="split">
+    <div class="legend"><span><i style="background:var(--s1)"></i>Entraînement · 693</span><span><i style="background:var(--s2)"></i>Validation · 153</span><span><i style="background:var(--s3)"></i>Test · 153</span><span><i style="background:var(--muted);border-radius:50%;box-shadow:0 0 0 2px var(--surface),0 0 0 3px var(--ink)"></i>Paire de quasi-doublons (même groupe)</span></div>
+    <div class="split" id="split"><div class="pool">≈ 100 points, chacun représente environ 10 images</div></div>
+    <div style="display:flex;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap">
+      <button class="btn primary" id="splitBtn">▶ Rejouer la répartition</button>
+      <span class="small ink2">Les deux points cerclés forment un même groupe : ils partent <b>ensemble</b> dans la même pile.</span>
+    </div>
+  </div>
+  <div class="card reveal" style="margin-top:16px">
+    <h3>🔁 Reproductibilité : <code>reproduire.py</code></h3>
+    <p class="small ink2">Le script rejoue tout l'audit depuis un environnement Python vierge, puis enregistre les versions et les empreintes de chaque fichier produit. N'importe qui peut ainsi vérifier qu'il obtient exactement les mêmes fichiers.</p>
+    <div class="phone-flow" style="margin-top:8px">
+      <div class="pf" style="animation-delay:0s"><div class="ic">🧪</div><b>.venv_repro</b>environnement neuf</div>
+      <div class="pf" style="animation-delay:1.2s"><div class="ic">📥</div><b>pip install</b>pillow, numpy</div>
+      <div class="pf" style="animation-delay:2.4s"><div class="ic">🔍</div><b>audit Long</b>avec partition</div>
+      <div class="pf" style="animation-delay:3.6s"><div class="ic">🔍</div><b>audit Getachew</b>externe</div>
+      <div class="pf" style="animation-delay:4.8s"><div class="ic">📋</div><b>manifeste</b>405 images</div>
+      <div class="pf" style="animation-delay:6s"><div class="ic">🧾</div><b>journal</b>empreintes SHA-256</div>
+    </div>
+  </div>
+  <div class="grid g3">
+    <div class="enclair reveal">
+      <div class="t">💡 Pourquoi tirer « classe par classe » ?</div>
+      <p>On tire 15 % de chaque maladie pour la validation et 15 % pour le test. Les trois piles gardent ainsi les <b>mêmes proportions</b> : la septoriose représente environ 35 % de chaque pile. Sans cette précaution, le hasard pourrait vider une pile d'une classe rare. On appelle cela un tirage <b>stratifié</b>.</p>
+    </div>
+    <div class="enclair reveal">
+      <div class="t">🎲 Pourquoi une graine (seed = 42) ?</div>
+      <p>L'ordinateur tire au hasard à partir d'un nombre de départ appelé la « graine ». Avec la même graine, il refait <b>exactement le même tirage</b>. Le chiffre 42 n'a rien de spécial ; ce qui compte, c'est de toujours garder le même.</p>
+    </div>
+    <div class="enclair reveal">
+      <div class="t">⚖️ Validation ≠ test</div>
+      <p>La <b>validation</b> sert pendant l'entraînement, à choisir quand s'arrêter. Le modèle n'apprend pas dessus, mais elle influence nos choix. Le <b>test</b> n'est regardé qu'une fois à la fin : c'est la seule note vraiment « neutre ».</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- 5 MODELE -->
+<section id="modele"><div class="wrap">
+  <h2><span class="sec-num">5</span>Le modèle : un petit réseau convolutif (CNN E0)</h2>
+  <p class="intro">Un CNN regarde l'image à travers de petites fenêtres de 3×3 pixels appelées <b>filtres</b>. Les premières couches détectent des bords et des couleurs. Les couches profondes combinent ces éléments en motifs plus complexes, comme des pustules, des stries ou des taches. À chaque étape, l'image rétrécit et le nombre de « cartes de motifs » augmente.</p>
+  <div class="callout small" style="margin-bottom:16px">🕰️ <b>Étape historique.</b> E0 est notre premier modèle, gardé comme référence. Le modèle final est E1, MobileNetV3 (sections 11 et 12).</div>
+  <div class="grid g2" style="margin-bottom:16px">
+    <div class="card reveal">
+      <p class="chart-title">Une convolution, pas à pas</p>
+      <p class="chart-sub">Le filtre 3×3 (en bleu clair) glisse sur l'image et produit à chaque position une valeur de sortie (en orange).</p>
+      <div class="convdemo">
+        <div><div class="small muted" style="margin-bottom:4px">Entrée 7×7</div><div class="cgrid" id="cin" style="grid-template-columns:repeat(7,22px)"></div></div>
+        <div style="font-size:22px;color:var(--muted)">→</div>
+        <div><div class="small muted" style="margin-bottom:4px">Sortie 5×5</div><div class="cgrid" id="cout" style="grid-template-columns:repeat(5,22px)"></div></div>
+      </div>
+      <p class="small ink2" style="margin-top:12px">Le modèle réel fait la même chose avec <b>padding="same"</b> pour garder la taille. Ensuite, le <b>MaxPool</b> divise la largeur et la hauteur par 2 en ne gardant que la valeur la plus forte de chaque carré 2×2.</p>
+    </div>
+    <div class="card reveal">
+      <p class="chart-title">Les briques de chaque bloc</p>
+      <ul class="clean small ink2">
+        <li><b>Conv2D</b> : applique des filtres 3×3 (32, puis 64, puis 128).</li>
+        <li><b>BatchNormalization</b> : remet les valeurs à une échelle stable, ce qui accélère l'apprentissage. C'est elle qui a posé problème, voir la section 6.</li>
+        <li><b>MaxPool</b> : divise la taille par 2.</li>
+        <li><b>GlobalAveragePooling</b> : résume chaque carte de motifs en un seul nombre (128 nombres au total).</li>
+        <li><b>Dropout 0,3</b> : éteint au hasard 30 % des neurones pendant l'entraînement pour éviter le « par cœur ».</li>
+        <li><b>Dense 5</b> : donne 5 scores bruts appelés <b>logits</b>, un par classe. Le plus grand l'emporte.</li>
+      </ul>
+      <div class="callout small"><b>259 397 paramètres</b> seulement, soit environ 1 Mo. C'est minuscule face à un modèle comme ResNet-50 et ses 25 millions de paramètres. Ce modèle est conçu comme une <b>référence</b> simple à battre.</div>
+    </div>
+  </div>
+  <div class="card reveal cnn">
+    <p class="chart-title">Architecture du CNN E0</p>
+    <p class="chart-sub">Hauteur des blocs proportionnelle à la taille de l'image, épaisseur proportionnelle au nombre de filtres. La lumière qui parcourt le schéma suit le trajet d'une image.</p>
+    <svg class="chart" viewBox="0 0 980 250" id="cnnSvg" role="img" aria-label="Architecture du CNN : 224x224x3 vers 5 logits"></svg>
+  </div>
+  <div class="card reveal" style="margin-top:16px">
+    <p class="chart-title">Le trajet d'une image, étape par étape</p>
+    <p class="chart-sub">Ce que contient l'image à chaque étape, et le nombre de paramètres que le modèle a dû apprendre pour cette étape.</p>
+    <div class="tbl-wrap"><table class="kv">
+      <tr><th>Étape</th><th>Taille des données</th><th>Ce qui se passe, en clair</th><th style="text-align:right">Paramètres</th></tr>
+      <tr><td>Entrée</td><td>224 × 224 × 3</td><td>La photo : 224 × 224 pixels, chacun avec 3 couleurs (rouge, vert, bleu), soit 150 528 nombres entre 0 et 1.</td><td style="text-align:right">0</td></tr>
+      <tr><td>Bloc 1</td><td>112 × 112 × 32</td><td>32 filtres cherchent des éléments simples : bords, changements de couleur, petits points.</td><td style="text-align:right">1 024</td></tr>
+      <tr><td>Bloc 2</td><td>56 × 56 × 64</td><td>64 filtres combinent ces éléments : petites taches, lignes, textures.</td><td style="text-align:right">18 752</td></tr>
+      <tr><td>Bloc 3</td><td>28 × 28 × 128</td><td>128 filtres reconnaissent des motifs plus grands : pustules alignées, zones poudreuses.</td><td style="text-align:right">74 368</td></tr>
+      <tr><td>Bloc 4 + GAP</td><td>128</td><td>128 filtres de plus, puis on fait la moyenne de chaque carte : il reste 128 nombres qui « résument » l'image.</td><td style="text-align:right">148 096</td></tr>
+      <tr><td>Dense 128</td><td>128</td><td>Une couche qui mélange ces 128 indices. Le dropout éteint au hasard 30 % des neurones pendant l'entraînement.</td><td style="text-align:right">16 512</td></tr>
+      <tr><td>Sortie</td><td>5</td><td>Un score par maladie (les logits). Le plus grand donne la réponse.</td><td style="text-align:right">645</td></tr>
+      <tr><td>Total</td><td></td><td></td><td style="text-align:right"><b>259 397</b></td></tr>
+    </table></div>
+    <div class="enclair">
+      <div class="t">💡 Qu'est-ce qu'un « paramètre » ?</div>
+      <p>C'est un nombre réglable du réseau, comme un bouton de volume. Au début, tous les boutons sont réglés au hasard. Pendant l'entraînement, chaque erreur indique dans quel sens tourner chaque bouton pour se tromper un peu moins la fois suivante. Ce réglage automatique s'appelle la <b>descente de gradient</b>, et l'optimiseur <b>Adam</b> en est une version améliorée.</p>
+      <p>Plus de la moitié des paramètres (148 096) se trouvent dans le bloc 4, car il relie 128 cartes d'entrée à 128 filtres : 3 × 3 × 128 × 128 poids.</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- 6 ENTRAINEMENT -->
+<section id="entrainement"><div class="wrap">
+  <h2><span class="sec-num">6</span>L'entraînement : trois problèmes trouvés et corrigés</h2>
+  <p class="intro">Les premiers essais courts donnaient un modèle qui répondait <b>toujours la même classe</b>. L'enquête a fait apparaître deux vrais problèmes et une amélioration.</p>
+
+  <div class="grid g2">
+    <div class="card reveal" data-anim="batches">
+      <div class="bug"><span class="tag bad">Problème 1</span><b>Les images n'étaient jamais mélangées</b>
+        <p class="small ink2"><code>split_train.csv</code> est trié par classe. Sans mélange, chaque lot de 32 images ne contenait qu'une seule maladie : le modèle voyait 3 lots de rouille brune, puis 3 de feuilles saines, et ainsi de suite.</p></div>
+      <div class="seg-ctl" role="tablist" style="margin:6px 0 12px"><button id="bBefore" class="on">Avant</button><button id="bAfter">Après le mélange</button></div>
+      <div class="legend"><span><i style="background:var(--s1)"></i>brown_rust</span><span><i style="background:var(--s2)"></i>healthy</span><span><i style="background:var(--s3)"></i>powdery</span><span><i style="background:var(--s4)"></i>septoria</span><span><i style="background:var(--s5)"></i>yellow_rust</span></div>
+      <div class="batches" id="batches"></div>
+      <div style="display:flex;justify-content:space-between" class="small muted"><span>lot 1</span><span>Composition des 6 premiers lots de 32 images</span><span>lot 6</span></div>
+      <div class="bug fix" style="margin-top:12px"><span class="tag good">Correction</span><code>ds.shuffle(len(xs), seed=42)</code>, appliqué au train seulement.</div>
+    </div>
+
+    <div class="card reveal" data-anim="bn">
+      <div class="bug"><span class="tag bad">Problème 2</span><b>La BatchNorm « en retard »</b>
+        <p class="small ink2">Pendant l'entraînement, la BatchNorm calcule une moyenne glissante qu'elle réutilise ensuite en évaluation. Avec <code>momentum=0.99</code>, cette moyenne ne se met à jour que de 1 % à chaque pas. Avec 22 pas par époque, elle restait loin des vraies valeurs, et en mode évaluation le modèle classait <b>toutes</b> les images en <code>yellow_rust</code>.</p></div>
+      <p class="chart-title">Part des vraies statistiques prise en compte</p>
+      <div class="legend"><span><i class="ln" style="background:var(--s1)"></i>momentum 0,9 (corrigé)</span><span><i class="ln" style="background:var(--s2)"></i>momentum 0,99 (d'origine)</span></div>
+      <div id="bnChart"></div>
+      <div class="bug fix" style="margin-top:8px"><span class="tag good">Correction</span><code>BatchNormalization(momentum=0.9)</code> sur les 4 couches. <b>Cause prouvée le 22/11</b> par une expérience de contrôle (section 10).</div>
+    </div>
+  </div>
+
+  <div class="card reveal" style="margin-top:16px">
+    <span class="tag good">Amélioration</span><b>Lecture des images</b>
+    <span class="small ink2">: 974 images sont des PNG et 25 des JPEG. <code>decode_jpeg</code> a été remplacé par <code>decode_image(..., expand_animations=False)</code>, qui lit les deux formats proprement.</span>
+  </div>
+
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card reveal">
+      <p class="chart-title">Les réglages de l'entraînement</p>
+      <table class="kv">
+        <tr><td>Taille d'image</td><td>224 × 224 pixels</td></tr>
+        <tr><td>Lot (batch)</td><td>32 images à la fois, soit 22 lots par époque (693 ÷ 32)</td></tr>
+        <tr><td>Époques max</td><td>30 passages complets sur les 693 images</td></tr>
+        <tr><td>Arrêt anticipé</td><td>arrêt après 6 époques sans progrès de la perte de validation, puis retour aux meilleurs poids</td></tr>
+        <tr><td>Optimiseur</td><td>Adam, avec un pas d'apprentissage de 0,001</td></tr>
+        <tr><td>Augmentation</td><td>retournement gauche-droite aléatoire, sur l'entraînement seulement</td></tr>
+        <tr><td>Régularisation</td><td>Dropout 0,3 (deux fois), BatchNorm avec momentum 0,9</td></tr>
+        <tr><td>Graine</td><td>42 (tirages reproductibles)</td></tr>
+        <tr><td>Machine</td><td>CPU seulement, environ 20 s par époque</td></tr>
+      </table>
+    </div>
+    <div class="card reveal">
+      <p class="chart-title">Trois mots à connaître</p>
+      <div class="enclair" style="margin-top:8px"><div class="t">🔁 Époque</div><p>Un passage complet sur toutes les images d'entraînement. Après 11 époques, le modèle a vu chaque image 11 fois.</p></div>
+      <div class="enclair"><div class="t">📦 Lot (batch)</div><p>Le modèle ne regarde pas les 693 images d'un coup : il les prend par paquets de 32. Après chaque paquet, il corrige un peu ses paramètres. D'où l'importance de paquets <b>mélangés</b>.</p></div>
+      <div class="enclair"><div class="t">📉 Perte (loss)</div><p>La note d'erreur : plus elle est basse, mieux c'est. Elle punit surtout les réponses <b>fausses mais très sûres d'elles</b>. Elle est plus fine que l'accuracy, qui compte seulement juste ou faux.</p></div>
+    </div>
+  </div>
+
+  <div class="card reveal" style="margin-top:16px" data-anim="curves">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
+      <div><p class="chart-title">Courbes d'apprentissage de l'entraînement final (seed 42)</p>
+      <p class="chart-sub">L'entraînement s'arrête automatiquement à l'époque 11, car la perte de validation ne s'est pas améliorée pendant 6 époques. On garde les poids de l'époque 5.</p></div>
+      <div class="seg-ctl"><button id="cLoss" class="on">Perte</button><button id="cAcc">Accuracy</button></div>
+    </div>
+    <div class="legend"><span><i class="ln" style="background:var(--s1)"></i>Entraînement</span><span><i class="ln" style="background:var(--s2)"></i>Validation</span></div>
+    <div id="curves"></div>
+    <details class="tbl"><summary>Voir le tableau</summary><div class="tbl-wrap"><table id="histTbl"></table></div></details>
+    <div class="enclair">
+      <div class="t">💡 Comment lire ces courbes</div>
+      <ul>
+        <li><b>La courbe bleue (entraînement) descend régulièrement</b>, de 1,37 à 0,95 : le modèle progresse sur les exercices.</li>
+        <li><b>La courbe orange (validation) fait des zigzags</b>. Avec seulement 153 images, quelques réponses qui basculent suffisent à la faire monter ou descendre.</li>
+        <li><b>Le meilleur point est à l'époque 5</b> (1,259). Les 6 époques suivantes ne font pas mieux, donc l'entraînement s'arrête et revient aux poids de l'époque 5.</li>
+        <li><b>Pas encore de « par cœur »</b> (surapprentissage) : même sur ses propres exercices, le modèle n'a que 63 % de bonnes réponses. Il manque surtout de capacité ou d'informations : un modèle pré-entraîné aiderait.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<!-- 7 RESULTATS -->
+<section id="resultats"><div class="wrap">
+  <h2><span class="sec-num">7</span>Les résultats</h2>
+  <div class="callout reveal" style="margin-bottom:16px"><b>Comment lire le macro-F1 ?</b> Pour chaque maladie, le F1 combine deux questions : « le modèle trouve-t-il les cas ? » (le <i>rappel</i>) et « quand il annonce X, a-t-il raison ? » (la <i>précision</i>). Le <b>macro</b>-F1 fait la moyenne simple des 5 classes, si bien qu'une classe rare compte autant qu'une classe fréquente. 1 = parfait. Un modèle qui répond au hasard obtiendrait environ 0,2.</div>
+  <div class="grid g4">
+    <div class="card stat reveal"><div class="lbl">Macro-F1 validation</div><div class="val">0,389</div><div class="sub">accuracy 0,464</div></div>
+    <div class="card stat reveal"><div class="lbl">Macro-F1 test interne</div><div class="val">0,482</div><div class="sub">accuracy 0,562</div></div>
+    <div class="card stat reveal"><div class="lbl">Macro-F1 test, 3 classes communes (R6)</div><div class="val">0,601</div><div class="sub">108 images · accuracy 0,639</div></div>
+    <div class="card stat reveal"><div class="lbl">Pourquoi le test dépasse la validation ?</div><div class="val" style="font-size:20px;line-height:1.3;margin-top:4px">Le hasard des petits jeux</div><div class="sub">153 images par jeu : quelques images changent le score de plusieurs points</div></div>
+  </div>
+
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card reveal" data-anim="heat">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap">
+        <div><p class="chart-title">Matrice de confusion</p><p class="chart-sub">Lignes = vraie classe, colonnes = classe prédite. La diagonale correspond aux bonnes réponses.</p></div>
+        <div class="seg-ctl"><button id="hTest" class="on">Test</button><button id="hVal">Validation</button></div>
+      </div>
+      <div class="hm" id="heat"></div>
+      <p class="small ink2" style="margin-top:12px">Les cases <span style="box-shadow:inset 0 0 0 2px var(--crit);padding:0 4px;border-radius:3px">encadrées en rouge</span> correspondent à la confusion la plus fréquente.</p>
+    </div>
+    <div class="card reveal" data-anim="f1">
+      <p class="chart-title">F1 par classe</p>
+      <p class="chart-sub">Échelle de 0 à 1. Plus la barre est longue, mieux la classe est reconnue.</p>
+      <div class="legend"><span><i style="background:var(--s1)"></i>Validation</span><span><i style="background:var(--s2)"></i>Test</span></div>
+      <div id="f1Bars"></div>
+      <h3 style="margin-top:16px">Les confusions principales</h3>
+      <ul class="clean small ink2">
+        <li><b>Oïdium ↔ septoriose</b> : 14 erreurs en validation comme en test. En test, 10 des 25 images d'oïdium sont prédites septoriose.</li>
+        <li><b>Rouille jaune → septoriose</b> : 10 erreurs en validation et 8 en test.</li>
+        <li><b>Sain → oïdium</b> : 9 des 19 feuilles saines du test sont prédites oïdium.</li>
+        <li><b>La septoriose « aspire » les prédictions</b> : c'est la classe la plus nombreuse, et son rappel atteint 0,89 en test.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card reveal" style="margin-top:16px">
+    <p class="chart-title">Calcul pas à pas, sur la matrice de test</p>
+    <p class="chart-sub">Comment la précision, le rappel et le F1 sortent directement de la matrice ci-dessus.</p>
+    <div class="grid g2">
+      <div>
+        <h3>Septoriose <span class="muted small">(la classe « aspirateur »)</span></h3>
+        <div class="calc"><b>Rappel</b> = bonnes détections ÷ vraies septorioses = 47 ÷ 53 = <b>0,89</b><br><span class="muted">→ sur 53 vraies septorioses, le modèle en trouve 47.</span></div>
+        <div class="calc"><b>Précision</b> = bonnes détections ÷ fois où il a dit « septoriose » = 47 ÷ (4 + 2 + 10 + 47 + 8) = 47 ÷ 71 = <b>0,66</b><br><span class="muted">→ quand il dit « septoriose », il se trompe 1 fois sur 3.</span></div>
+        <div class="calc"><b>F1</b> = 2 × P × R ÷ (P + R) = 2 × 0,66 × 0,89 ÷ 1,55 ≈ <b>0,76</b></div>
+      </div>
+      <div>
+        <h3>Feuille saine <span class="muted small">(la classe la plus faible)</span></h3>
+        <div class="calc"><b>Rappel</b> = 4 ÷ 19 = <b>0,21</b><br><span class="muted">→ seulement 4 feuilles saines sur 19 sont reconnues.</span></div>
+        <div class="calc"><b>Précision</b> = 4 ÷ (0 + 4 + 2 + 0 + 0) = 4 ÷ 6 = <b>0,67</b><br><span class="muted">→ il dit rarement « sain », mais quand il le dit, il a souvent raison.</span></div>
+        <div class="calc"><b>F1</b> = 2 × 0,67 × 0,21 ÷ 0,88 ≈ <b>0,32</b></div>
+      </div>
+    </div>
+    <div class="calc" style="margin-top:4px"><b>Macro-F1</b> = moyenne des 5 F1 = (0,47 + 0,32 + 0,34 + 0,76 + 0,52) ÷ 5 ≈ <b>0,48</b></div>
+  </div>
+
+  <div class="grid g2">
+    <div class="enclair reveal">
+      <div class="t">🤔 0,48, c'est bien ou pas ?</div>
+      <p>Il faut comparer à des repères :</p>
+      <ul>
+        <li>Un modèle qui répond <b>toujours « septoriose »</b> obtient un macro-F1 d'environ <b>0,10</b>. C'est exactement ce qu'on a mesuré avant les corrections.</li>
+        <li>Un modèle qui répond <b>au hasard</b> obtient environ <b>0,2</b>.</li>
+        <li>Le modèle E0 obtient <b>0,48</b> : il a clairement appris quelque chose, mais il se trompe encore sur près d'une image sur deux. Ce n'est pas encore utilisable sur le terrain. C'est un <b>point de départ</b> que les modèles suivants devront battre.</li>
+      </ul>
+    </div>
+    <div class="enclair reveal">
+      <div class="t">🤔 Pourquoi oïdium et septoriose se confondent ?</div>
+      <p>Ce sont des <b>hypothèses</b>, à vérifier en regardant les images mal classées :</p>
+      <ul>
+        <li>En <b>224 × 224</b>, les petits détails disparaissent, comme les points noirs de la septoriose ou le feutrage de l'oïdium. Il reste des « taches claires sur fond vert » dans les deux cas.</li>
+        <li>Le <b>déséquilibre</b> pousse le modèle vers la septoriose dès qu'il hésite.</li>
+        <li>Le modèle est <b>petit</b> et part de zéro : il n'a jamais vu d'autres images avant celles-ci.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<!-- 8 MOBILE -->
+<section id="mobile"><div class="wrap">
+  <h2><span class="sec-num">8</span>Sur le téléphone : export TFLite</h2>
+  <p class="intro"><code>export_tflite.py</code> convertit le modèle Keras au format <b>TFLite</b>, conçu pour les téléphones. Il vérifie ensuite que les deux versions donnent les mêmes réponses et écrit le « contrat » que l'application Android doit respecter.</p>
+
+  <div class="callout small" style="margin-bottom:16px">🕰️ <b>Étape historique.</b> Cette section montre le premier export, avec E0. L'application finale utilise E1 en FP16, qui reçoit les pixels bruts de 0 à 255 (section 12).</div>
+  <div class="callout small" style="margin-bottom:16px">🕰️ <b>Étape historique.</b> Ces scores sont ceux du premier modèle, E0, sur la première partition. Les résultats finaux sont en section 12.</div>
+  <div class="card reveal">
+    <p class="chart-title">Ce que fait l'application pour une photo</p>
+    <div class="phone-flow" style="margin-top:10px">
+      <div class="pf" style="animation-delay:0s"><div class="ic">📷</div><b>Photo</b>de la feuille</div>
+      <div class="pf" style="animation-delay:1.2s"><div class="ic">↘️</div><b>224 × 224</b>bilinéaire, image entière, sans recadrage</div>
+      <div class="pf" style="animation-delay:2.4s"><div class="ic">➗</div><b>÷ 255</b>pixels RGB entre 0 et 1</div>
+      <div class="pf" style="animation-delay:3.6s"><div class="ic">🧠</div><b>TFLite</b>cnn_e0_float32</div>
+      <div class="pf" style="animation-delay:4.8s"><div class="ic">🔢</div><b>5 logits</b>scores bruts</div>
+      <div class="pf" style="animation-delay:6s"><div class="ic">📊</div><b>softmax</b>→ pourcentages</div>
+    </div>
+    <div class="grid g2" style="margin-top:16px">
+      <div class="softmax" data-anim="softmax">
+        <p class="small ink2" style="margin:0 0 6px"><b>Exemple illustratif</b>, avec des valeurs inventées, de la transformation des logits en pourcentages par le softmax :</p>
+        <div id="softmax"></div>
+        <button class="btn" id="smBtn" style="margin-top:8px">🎲 Autre exemple</button>
+      </div>
+      <div>
+        <p class="small ink2" style="margin:0 0 6px"><code>android_contrat.json</code></p>
+<pre class="json">{
+  "taille_entree": [224, 224, 3],
+  "dtype": "float32",
+  "ordre_canaux": "RGB",
+  "normalisation": "pixels / 255.0, puis NHWC",
+  "classes_ordre_fixe": ["brown_rust", "healthy",
+     "powdery_mildew", "septoria", "yellow_rust"],
+  "sortie_type": "logits (pas softmax) ...",
+  "redimensionnement": "bilineaire sans antialias ..."
+}</pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid g3" style="margin-top:16px">
+    <div class="card stat reveal"><div class="lbl">Accord Keras / TFLite</div><div class="val" style="color:var(--good-text)">153 / 153</div><div class="sub">toute la validation, les 5 classes (vérifié le 22/11 ; le livrable ne couvrait que 50 images et 3 classes)</div></div>
+    <div class="card stat reveal"><div class="lbl">Écart maximal des logits</div><div class="val">≤ 1×10⁻⁵</div><div class="sub">simple arrondi de calcul en float32</div></div>
+    <div class="card stat reveal"><div class="lbl">Taille du fichier</div><div class="val">1,042 Mo</div><div class="sub">1 041 888 octets, en float32 sans compression</div></div>
+  </div>
+
+  <div class="card reveal" style="margin-top:16px" data-anim="lat">
+    <p class="chart-title">Temps de calcul par image sur PC (CPU, 100 mesures)</p>
+    <p class="chart-sub">La médiane donne le temps habituel. Le P95 donne le cas lent : 95 % des images passent en moins de ce temps.</p>
+    <div class="legend"><span><i style="background:var(--s1)"></i>Médiane</span><span><i style="background:var(--s2)"></i>P95</span></div>
+    <div id="latBars"></div>
+    <p class="small ink2" style="margin-top:10px">Avec 4 threads, le calcul va environ <b>5 fois plus vite</b>. Ce gain est plus grand que le nombre de threads, et la mesure à 1 thread est très dispersée (de 8,9 à 38,1 ms), ce qui laisse penser que le PC était chargé pendant le test. Les mesures sur un vrai téléphone sont en section 12.</p>
+    <details class="tbl"><summary>Voir le tableau</summary><div class="tbl-wrap"><table>
+      <tr><th>Threads</th><th>Médiane</th><th>Moyenne</th><th>P95</th><th>Min</th><th>Max</th></tr>
+      <tr><td>1</td><td>14,1 ms</td><td>16,0 ms</td><td>27,7 ms</td><td>8,9 ms</td><td>38,1 ms</td></tr>
+      <tr><td>4</td><td>2,9 ms</td><td>3,2 ms</td><td>5,2 ms</td><td>2,4 ms</td><td>6,0 ms</td></tr>
+    </table></div></details>
+  </div>
+
+  <div class="grid g2">
+    <div class="enclair reveal">
+      <div class="t">💡 Les mots de cette section</div>
+      <ul>
+        <li><b>TFLite</b> (désormais appelé LiteRT) : format de modèle allégé pour téléphones et petits appareils.</li>
+        <li><b>float32</b> : chaque paramètre est stocké sur 32 bits, soit 4 octets. 259 397 × 4 ≈ 1,04 Mo, d'où la taille du fichier.</li>
+        <li><b>Parité</b> : on donne les mêmes images aux deux versions, Keras sur PC et TFLite, et on compare leurs scores. Sur les 153 images de validation, ils diffèrent de moins de 0,00001 et donnent toujours la même classe : la conversion n'a rien cassé.</li>
+        <li><b>Thread</b> : un « fil » de calcul. Avec 4 threads, le processeur traite 4 morceaux du calcul en parallèle.</li>
+        <li><b>Médiane et P95</b> : la médiane, c'est le temps habituel ; le P95, ce sont les 5 % de cas les plus lents. Pour une application, c'est souvent le P95 qui compte, car c'est lui que l'utilisateur ressent quand « ça rame ».</li>
+      </ul>
+    </div>
+    <div class="enclair reveal">
+      <div class="t">⚠️ Le « contrat » : pourquoi il est si important</div>
+      <p>Le modèle a appris sur des images préparées d'une façon précise. Si l'application Android les prépare autrement, le modèle reçoit des images « différentes » et se trompe plus, sans qu'aucune erreur ne s'affiche. Par exemple :</p>
+      <ul>
+        <li>elle <b>recadre</b> au lieu de redimensionner l'image entière ;</li>
+        <li>elle oublie de <b>diviser par 255</b> ;</li>
+        <li>elle envoie les couleurs en <b>BGR</b> au lieu de RGB ;</li>
+        <li>elle se trompe dans <b>l'ordre des classes</b>.</li>
+      </ul>
+      <p><code>android_contrat.json</code> écrit noir sur blanc chacune de ces règles. Le modèle sort des <b>logits</b> : pour afficher un pourcentage, l'application doit appliquer le softmax elle-même.</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- 9 BILAN -->
+<section id="bilan"><div class="wrap">
+  <h2><span class="sec-num">9</span>Ce qu'il faut retenir</h2>
+  <div class="grid g3" style="margin-top:20px">
+    <div class="card reveal"><h3>✅ Ce qui est solide</h3><ul class="clean ink2">
+      <li>Des partitions contrôlées, avec un regroupement prudent des photos qui pourraient montrer la même plante.</li>
+      <li>Des règles écrites avant les mesures, et des tests lus une seule fois pour le modèle final.</li>
+      <li>Une application qui calcule comme le PC : 50 réponses identiques sur 50.</li></ul></div>
+    <div class="card reveal"><h3>⚠️ Ce qui reste faible</h3><ul class="clean ink2">
+      <li>Le macro-F1 n'est que de 0,64 sur le test interne.</li>
+      <li>Sur Getachew, l'exactitude tombe à 0,34 : le modèle n'est pas utilisable au champ.</li>
+      <li>La feuille saine est très mal reconnue (rappel de 0,16, puis 0,13).</li>
+      <li>L'abstention ne protège pas : 64 % des réponses acceptées sur Getachew sont fausses.</li></ul></div>
+    <div class="card reveal"><h3>🚀 Pour aller plus loin</h3><ul class="clean ink2">
+      <li>Photographier du blé au Maroc, avec plusieurs appareils et l'avis d'un spécialiste.</li>
+      <li>Comprendre l'échec externe : cadrage, fond, cartes Grad-CAM.</li>
+      <li>Confirmer tout progrès sur un nouveau corpus externe, car Getachew a déjà été lu.</li>
+      <li>Faire un essai au champ.</li></ul></div>
+  </div>
+</div></section>
+<!-- 10 MISE A JOUR -->
+<section id="maj"><div class="wrap">
+  <h2><span class="sec-num">10</span>Mise à jour du 22 novembre : corrections et nouveaux résultats</h2>
+  <p class="intro">Suite au rapport d'expertise du 15 novembre, le projet a été repris dans un dossier propre, <code>projet/</code>, avec Git. Cette section résume ce que les vérifications ont <b>prouvé</b>, ce qu'elles ont <b>révélé</b>, et ce qui a été <b>corrigé</b>.</p>
+
+  <div class="grid g2">
+    <div class="card reveal" data-anim="bnctl">
+      <span class="tag good">Prouvé</span><b>La BatchNorm était bien la cause du blocage</b>
+      <p class="small ink2">Expérience de contrôle : même mélange, même graine, mêmes données. <b>Seul le momentum change.</b></p>
+      <div class="legend"><span><i style="background:var(--s1)"></i>momentum 0,9</span><span><i style="background:var(--s2)"></i>momentum 0,99</span></div>
+      <div id="bnCtl"></div>
+      <p class="small ink2" style="margin-top:10px">Avec 0,99, le modèle répond <b>yellow_rust pour les 153 images</b> de validation (macro-F1 0,076). Avec 0,9, il prédit les 5 classes (macro-F1 0,449). Les courbes d'<i>entraînement</i> sont identiques au chiffre près dans les deux cas : seule l'évaluation diffère.</p>
+    </div>
+    <div class="card reveal">
+      <span class="tag good">Prouvé</span><b>L'entraînement est répétable à l'identique</b>
+      <p class="small ink2">Deux entraînements avec la graine 42 donnent des <b>poids identiques bit à bit</b> (28 tenseurs) et des prédictions identiques octet pour octet. Il a fallu corriger la graine du mélange (écrite en dur), <code>PYTHONHASHSEED</code> (fixé trop tard) et activer les opérations déterministes de TensorFlow.</p>
+      <div class="calc" style="margin-top:10px"><b>Docker.</b> Depuis le 22/11, Smart App Control (Windows 11) bloque TensorFlow sur le PC de l'équipe. Tous les entraînements tournent donc dans un conteneur Linux construit à partir des versions figées (<code>Dockerfile</code>, <code>requirements.txt</code>). L'audit donne les <b>mêmes octets sous Windows et sous Linux</b>.</div>
+      <table class="kv" style="margin-top:8px">
+        <tr><th>E0</th><th>Macro-F1 val</th><th>Macro-F1 test</th></tr>
+        <tr><td>Publié (14/11, Windows)</td><td>0,389</td><td>0,482</td></tr>
+        <tr><td>Reproductible (22/11, Docker)</td><td>0,449</td><td>0,484</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card reveal">
+      <span class="tag bad">Révélé</span><b>Des séances photo coupées entre les partitions (R4)</b>
+      <p class="small ink2">Les noms de fichiers ne contiennent aucun identifiant de plante. En revanche, les <b>métadonnées</b> donnent l'appareil et l'heure de prise de vue à la fraction de seconde. En regroupant les photos prises par le même appareil à moins de 60 s d'intervalle :</p>
+      <div class="grid g2" style="gap:10px;margin:8px 0">
+        <div class="stat"><div class="lbl">Images val + test ayant une « sœur » dans le train</div><div class="val">46 %</div><div class="sub">141 sur 306</div></div>
+        <div class="stat"><div class="lbl">Séances coupées entre partitions</div><div class="val">109</div><div class="sub">sur 655 séances</div></div>
+      </div>
+      <p class="small ink2">Une <b>partition regroupée par séance</b> a été créée (aucune séance coupée, 999 images conservées). E0 réentraîné dessus obtient un macro-F1 de <b>0,567 en test</b>, contre 0,484. <b>Le score ne diminue pas</b> dans cette expérience ; comme les images de test ont changé en même temps, cela ne prouve pas l'absence d'effet de la fuite. La partition par séance reste recommandée par prudence pour E1 et E2.</p>
+    </div>
+    <div class="card reveal" data-anim="cam">
+      <span class="tag bad">Révélé</span><b>Les performances dépendent fortement de l'appareil photo</b>
+      <p class="small ink2">Exactitude sur les images de validation et de test, pour une même maladie, selon l'appareil (E0, partition E0).</p>
+      <div class="legend"><span><i style="background:var(--s1)"></i>Nikon D3200</span><span><i style="background:var(--s2)"></i>iPhone 7</span></div>
+      <div id="camBars"></div>
+      <p class="small ink2" style="margin-top:10px">Le Nikon n'apparaît que dans deux classes, et 70 % de ses images sont des septorioses. <b>26 % des rouilles jaunes prises au Nikon sont prédites septoriose</b>, contre 2 % pour les autres appareils (test exact de Fisher, p = 0,004). C'est compatible avec un raccourci « Nikon → septoriose », mais <b>ce n'est pas une preuve</b> : l'appareil est confondu avec le lieu, la date, le cadrage et la qualité de l'image.</p>
+    </div>
+  </div>
+
+  <div class="grid g3" style="margin-top:16px">
+    <div class="enclair reveal"><div class="t">👁️ R5 : inspection visuelle</div><p>Les étiquettes des classes communes Long / Getachew paraissent cohérentes. Mais Getachew montre <b>une seule feuille en gros plan</b>, souvent sur un jean ou un sol rouge, alors que Long montre tout le couvert végétal. Le test externe mesure donc aussi ce changement de prise de vue.</p></div>
+    <div class="enclair reveal"><div class="t">📱 R10 : export et benchmark</div><p>La parité est vérifiée sur <b>les 153 images de validation (5 classes)</b>. Le contrat Android est déduit du modèle. Le benchmark fonctionne aussi en INT8 et enregistre ses traces brutes : 9,8 ms avec 1 thread, 3,2 ms avec 4 threads sur PC. <b>Le téléphone a été testé ensuite (section 12).</b></p></div>
+    <div class="enclair reveal"><div class="t">📝 Documents</div><p>Avenant R1, décision R4, fiche R5 et méthodes E0, dans <code>docs/</code>.</p></div>
+  </div>
+</div></section>
+
+<!-- 11 TRANSFERT -->
+<section id="transfert"><div class="wrap">
+  <h2><span class="sec-num">11</span>S5–S6 : le transfert d'apprentissage (E1, E2)</h2>
+  <p class="intro">Au lieu d'apprendre à « voir » à partir de nos seules 999 photos, on part d'un réseau qui a déjà appris sur <b>ImageNet</b> (plus d'un million de photos de toutes sortes). Il sait déjà reconnaître des bords, des textures et des taches : il ne reste qu'à lui apprendre nos 5 classes.</p>
+
+  <div class="card reveal">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
+      <div><p class="chart-title">Comment on adapte un modèle pré-entraîné : deux phases</p><p class="chart-sub">Cliquez pour voir ce qui est figé (bleu) et ce qui apprend (orange).</p></div>
+      <div class="seg-ctl"><button id="phGel" class="on">Phase 1 : gel</button><button id="phDegel">Phase 2 : dégel</button></div>
+    </div>
+    <div class="tschema">
+      <div class="tbloc"><div class="ic">🌍</div><b>Photo de feuille</b><span>224 × 224, pixels bruts 0–255</span></div><div class="parrow"><i></i></div>
+      <div class="tbloc gele" id="tBackbone"><div class="ic" id="tIcone">❄️</div><b>Backbone ImageNet</b><span id="tBackTxt">MobileNetV3 ou EfficientNet-B0 · <b style="display:inline">figé</b></span></div><div class="parrow"><i></i></div>
+      <div class="tbloc chaud"><div class="ic">🔥</div><b>Nouvelle tête</b><span>moyenne globale → dropout 0,3 → 5 sorties</span></div><div class="parrow"><i></i></div>
+      <div class="tbloc neuf"><div class="ic">🏷️</div><b>5 classes</b><span>saine, rouilles, septoriose, oïdium</span></div>
+    </div>
+    <p class="small ink2" id="tExplication" style="margin:10px 0 0"><b>Phase 1 (gel)</b> : seul le dernier étage, la « tête », apprend (Adam 1e-3, au plus 30 époques). Le backbone garde exactement ce qu'il a appris sur ImageNet.</p>
+  </div>
+
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card reveal" data-anim="s5">
+      <p class="chart-title">Macro-F1 : moyenne de 5 entraînements (graines 42 à 46)</p>
+      <p class="chart-sub">Même partition par séance, mêmes règles pour tous. Survolez une barre pour voir l'écart-type.</p>
+      <div class="legend"><span><i style="background:var(--s1)"></i>Validation</span><span><i style="background:var(--s2)"></i>Test</span></div>
+      <div id="s5Bars"></div>
+      <details class="tbl"><summary>Voir le tableau</summary><div class="tbl-wrap"><table>
+        <tr><th>Variante</th><th>Macro-F1 val</th><th>Macro-F1 test</th><th>Écart test avec E0 (IC 95 %)</th></tr>
+        <tr><td>E0</td><td>0,577 ± 0,076</td><td>0,629 ± 0,056</td><td>—</td></tr>
+        <tr><td>E1 gel</td><td>0,812 ± 0,019</td><td>0,804 ± 0,018</td><td>+0,175 [0,109 ; 0,242]</td></tr>
+        <tr><td>E1 dégel</td><td>0,867 ± 0,012</td><td>0,835 ± 0,023</td><td>+0,206 [0,145 ; 0,270]</td></tr>
+        <tr><td>E2 gel</td><td>0,782 ± 0,007</td><td>0,767 ± 0,013</td><td>+0,138 [0,067 ; 0,211]</td></tr>
+        <tr><td>E2 dégel</td><td>0,835 ± 0,014</td><td>0,858 ± 0,006</td><td>+0,229 [0,166 ; 0,297]</td></tr>
+      </table></div></details>
+    </div>
+    <div class="card reveal">
+      <h3>Ce qu'il faut retenir</h3>
+      <ul class="clean small ink2">
+        <li><b>Le transfert gagne nettement</b> : +0,14 à +0,23 de macro-F1 par rapport à E0, et aucun intervalle de confiance à 95 % ne contient 0. Ce n'est pas un hasard.</li>
+        <li><b>Plus stable</b> : l'écart-type sur le test va de 0,006 à 0,023, contre 0,056 pour E0, qui dépend beaucoup de sa graine.</li>
+        <li><b>Le dégel aide</b> les deux architectures.</li>
+        <li><b>Modèle retenu : E1 MobileNetV3 dégelé</b>, le meilleur sur la <i>validation</i> (0,867), selon la règle écrite avant les résultats. E2 fait un peu mieux sur le test (0,858 contre 0,835), mais un écart de 2 à 3 points ne départage pas les deux modèles.</li>
+        <li><b>Classe saine</b> : F1 de 0,49 avec E0, 0,87 avec E1 et 0,93 avec E2.</li>
+        <li><b>Encore à surveiller</b> : environ 24 % des rouilles jaunes photographiées au Nikon restent prédites septoriose, pour tous les modèles.</li>
+      </ul>
+      <div class="enclair"><div class="t">💡 Pourquoi 5 graines ?</div><p>Avec la même recette, E0 obtient entre 0,55 et 0,69 selon la graine (le hasard du départ). Un seul essai aurait pu tromper. On fait donc 5 essais et on rapporte la moyenne, l'écart-type et un intervalle de confiance.</p></div>
+    </div>
+  </div>
+
+  <div class="card reveal" style="margin-top:16px">
+    <p class="chart-title">Le coût de chaque modèle (fichier .tflite float32, PC, 4 threads)</p>
+    <div class="tbl-wrap"><table class="kv">
+      <tr><th>Modèle</th><th>Paramètres</th><th>Taille du fichier</th><th>Latence médiane</th><th>P95</th><th>Parité Keras / LiteRT</th></tr>
+      <tr><td>E0 · CNN</td><td>0,26 M</td><td>1,0 Mo</td><td>2,7 ms</td><td>3,1 ms</td><td>161 / 161</td></tr>
+      <tr><td>E1 · MobileNetV3</td><td>3,0 M</td><td>11,9 Mo</td><td><b>1,4 ms</b></td><td>1,9 ms</td><td>161 / 161</td></tr>
+      <tr><td>E2 · EfficientNet-B0</td><td>4,1 M</td><td>16,1 Mo</td><td>4,1 ms</td><td>9,5 ms</td><td>161 / 161</td></tr>
+    </table></div>
+    <p class="small ink2" style="margin-top:8px">E1 est plus lourd qu'E0 mais <b>plus rapide</b> : la taille compte les poids, pas les calculs. MobileNetV3 utilise des convolutions séparables, très optimisées sur mobile. Les mesures sur téléphone sont en section 12.</p>
+  </div>
+</div></section>
+
+<!-- 12 RESULTATS FINAUX -->
+<section id="final"><div class="wrap">
+  <h2><span class="sec-num">12</span>Les résultats finaux (décembre 2026)</h2>
+  <p class="intro">Après S5–S6, nous avons refait la partition, rejoué la campagne avec des règles écrites à l'avance, testé le modèle une seule fois sur un corpus étranger, puis mis le modèle final dans une application.</p>
+
+  <div class="grid g2">
+    <div class="card reveal"><h3>1. Une partition plus prudente : D22</h3>
+      <p class="ink2">Deux photos prises à quelques minutes d'écart peuvent montrer la même plante. On relie donc deux images dès que c'est possible : même séance, doublon, ou même appareil, même jour et moins de 5 minutes d'écart. Chaque groupe relié va tout entier dans un seul jeu.</p>
+      <ul class="clean ink2"><li><b>295 images sur 318</b> de l'ancienne validation et de l'ancien test étaient reliées à une autre partition.</li><li>D22 : <b>169 groupes, aucun coupé</b>, 679 / 161 / 159 images.</li></ul></div>
+    <div class="card reveal"><h3>2. Le score baisse</h3>
+      <p class="chart-sub">Macro-F1 sur le test interne, même modèle E1 dégelé, 5 graines</p>
+      <div class="hrow" style="grid-template-columns:150px 1fr 54px"><div class="name">Partition par séance</div><div class="track" style="background:var(--surface2);border-radius:0 4px 4px 0"><div class="seg" style="width:84%;background:var(--s1)"></div></div><div class="num">0,84</div></div><div class="hrow" style="grid-template-columns:150px 1fr 54px"><div class="name">Partition D22</div><div class="track" style="background:var(--surface2);border-radius:0 4px 4px 0"><div class="seg" style="width:64%;background:var(--s2)"></div></div><div class="num">0,64</div></div>
+      <p class="small ink2">Les deux tests ne contiennent pas les mêmes images : ce n'est pas une mesure exacte de la fuite. Mais l'ancien score était probablement trop optimiste.</p></div>
+  </div>
+
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card reveal"><h3>3. La campagne finale (S8)</h3>
+      <p class="ink2">Règle écrite avant : une variante n'est adoptée que si elle dépasse <b>0,655</b> en validation.</p>
+      <div class="tbl-wrap"><table class="kv"><tr><th>Modèle</th><th>Macro-F1 validation</th><th>Décision</th></tr>
+        <tr><td>E1 dégelé (référence)</td><td>0,632 ± 0,023</td><td><b>retenu</b></td></tr>
+        <tr><td>A : poids par classe</td><td>0,620 ± 0,050</td><td>non adoptée</td></tr>
+        <tr><td>B : augmentation</td><td>0,611 ± 0,025</td><td>non adoptée</td></tr>
+        <tr><td>C : sans ImageNet</td><td>0,098</td><td>échec, une seule classe prédite</td></tr></table></div>
+      <p class="small ink2">Test interne, lu une fois pour ce modèle : <b>0,643 ± 0,022</b>.</p></div>
+    <div class="card reveal"><h3>Reconnaissance de chaque classe</h3>
+      <p class="chart-sub">Rappel : part des images de la classe bien reconnues</p><div class="legend"><span><i style="background:var(--s1)"></i>Validation</span><span><i style="background:var(--s2)"></i>Test interne</span></div>
+      <div class="hrow pair" style="grid-template-columns:110px 1fr 90px"><div class="name">Rouille brune</div><div class="track"><div class="seg" style="width:71%;background:var(--s1)"></div><div class="seg" style="width:71%;background:var(--s2)"></div></div><div class="num">0,71 · 0,71</div></div><div class="hrow pair" style="grid-template-columns:110px 1fr 90px"><div class="name">Saine</div><div class="track"><div class="seg" style="width:87%;background:var(--s1)"></div><div class="seg" style="width:16%;background:var(--s2)"></div></div><div class="num">0,87 · 0,16</div></div><div class="hrow pair" style="grid-template-columns:110px 1fr 90px"><div class="name">Oïdium</div><div class="track"><div class="seg" style="width:52%;background:var(--s1)"></div><div class="seg" style="width:65%;background:var(--s2)"></div></div><div class="num">0,52 · 0,65</div></div><div class="hrow pair" style="grid-template-columns:110px 1fr 90px"><div class="name">Septoriose</div><div class="track"><div class="seg" style="width:82%;background:var(--s1)"></div><div class="seg" style="width:91%;background:var(--s2)"></div></div><div class="num">0,82 · 0,91</div></div><div class="hrow pair" style="grid-template-columns:110px 1fr 90px"><div class="name">Rouille jaune</div><div class="track"><div class="seg" style="width:24%;background:var(--s1)"></div><div class="seg" style="width:81%;background:var(--s2)"></div></div><div class="num">0,24 · 0,81</div></div>
+      <p class="small ink2">Le profil s'inverse d'un jeu à l'autre. Sur le test, 65 feuilles saines sur 95 (5 graines réunies) sont prises pour de l'oïdium.</p></div>
+  </div>
+
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card reveal"><h3>4. Le test externe : Getachew</h3>
+      <p class="chart-sub">Évalué une seule fois, modèle et réglages gelés, 405 photos</p><div class="legend"><span><i style="background:var(--s1)"></i>Test interne</span><span><i style="background:var(--s2)"></i>Getachew</span></div>
+      <div class="hrow pair" style="grid-template-columns:110px 1fr 90px"><div class="name">Exactitude</div><div class="track"><div class="seg" style="width:73%;background:var(--s1)"></div><div class="seg" style="width:34%;background:var(--s2)"></div></div><div class="num">0,73 · 0,34</div></div><div class="hrow pair" style="grid-template-columns:110px 1fr 90px"><div class="name">Saine</div><div class="track"><div class="seg" style="width:16%;background:var(--s1)"></div><div class="seg" style="width:13%;background:var(--s2)"></div></div><div class="num">0,16 · 0,13</div></div><div class="hrow pair" style="grid-template-columns:110px 1fr 90px"><div class="name">Septoriose</div><div class="track"><div class="seg" style="width:91%;background:var(--s1)"></div><div class="seg" style="width:54%;background:var(--s2)"></div></div><div class="num">0,91 · 0,54</div></div><div class="hrow pair" style="grid-template-columns:110px 1fr 90px"><div class="name">Rouille jaune</div><div class="track"><div class="seg" style="width:81%;background:var(--s1)"></div><div class="seg" style="width:36%;background:var(--s2)"></div></div><div class="num">0,81 · 0,36</div></div>
+      <p class="small ink2">Exactitude <b>0,343 ± 0,078</b>, macro-F1 <b>0,374 ± 0,048</b> sur 3 classes. Répondre toujours « rouille jaune » donnerait 0,51.</p></div>
+    <div class="enclair reveal" style="margin:0"><div class="t">💡 En clair</div>
+      <p>L'élève a de bons réflexes sur les exercices de son professeur, mais il échoue à l'examen d'un autre. La rouille jaune est surtout prise pour de la rouille brune.</p>
+      <p>Tout change à la fois : pays, appareil, cadrage, fond et stade de la maladie. Nous ne pouvons donc pas dire quelle est la cause principale.</p>
+      <p>Répondre « incertain » n'aide presque pas : le modèle accepte 86 % des photos et se trompe sur <b>64 %</b> d'entre elles.</p></div>
+  </div>
+
+  <div class="grid g3" style="margin-top:16px">
+    <div class="card reveal"><h3>5. Robustesse</h3><p class="ink2">Sur le test interne, 9 dégradations sur 14 sont tolérées : lumière, cadrage, rotation. Les points faibles sont le <b>flou</b> et la <b>compression JPEG</b>.</p></div>
+    <div class="card reveal"><h3>6. Calibration</h3><p class="ink2">On règle la confiance du modèle (température T) et un seuil : sous <b>36 %</b>, l'application répond « Diagnostic incertain ». Ce réglage ne se transfère pas bien à d'autres photos.</p></div>
+    <div class="card reveal"><h3>7. Compression</h3><p class="ink2"><b>FP16 retenu</b> : 6 Mo au lieu de 12, avec presque les mêmes réponses. <b>INT8 rejeté</b> : le macro-F1 tombe entre 0,21 et 0,24.</p></div>
+  </div>
+
+  <h3 style="margin-top:32px">8. L'application WheatScan</h3>
+  <div class="phone-flow" style="margin:12px 0 16px">
+    <div class="pf"><div class="ic">📷</div><b>Photo</b>appareil ou galerie</div>
+    <div class="pf" style="animation-delay:1.4s"><div class="ic">🔆</div><b>Qualité</b>trop sombre, trop claire : refusée</div>
+    <div class="pf" style="animation-delay:2.8s"><div class="ic">🌾</div><b>Est-ce du blé ?</b>voiture, rue : refusée</div>
+    <div class="pf" style="animation-delay:4.2s"><div class="ic">🧠</div><b>Modèle E1</b>FP16, dans le téléphone</div>
+    <div class="pf" style="animation-delay:5.6s"><div class="ic">🏷️</div><b>Résultat</b>maladie et score, ou « incertain »</div>
+  </div>
+  <div class="grid g2">
+    <div class="card reveal"><h3>Le téléphone calcule comme le PC</h3><ul class="clean ink2">
+      <li>Galaxy A35, 50 images : <b>50 réponses identiques sur 50</b>.</li><li>Image préparée identique au bit près à celle de TensorFlow.</li><li>Environ 60 ms par photo, plus 28 ms environ pour le filtre.</li><li>Aucune connexion Internet ; seule la caméra est demandée.</li></ul>
+      <p class="small ink2">Cela prouve que le calcul est correct, pas que le diagnostic est juste.</p></div>
+    <div class="card reveal"><h3>Le filtre « est-ce du blé ? »</h3>
+      <p class="ink2">Le modèle ne connaît que 5 classes : il donnait « oïdium, 91 % » à une photo de rue. Un deuxième petit réseau vérifie donc d'abord qu'il s'agit de blé.</p><ul class="clean ink2">
+      <li>Photos sans rapport refusées : <b>98,3 %</b> de 2 548.</li><li>Feuilles d'autres plantes refusées : 92,7 % de 220.</li><li>Blé d'une autre origine accepté : <b>94,5 %</b> de 289.</li><li>Limite : 1 gros plan de feuille malade sur 7 est refusé à tort.</li></ul></div>
+  </div>
+
+  <div class="card reveal" style="margin-top:16px"><h3>Nos trois hypothèses</h3><div class="tbl-wrap"><table class="kv"><tr><th>Hypothèse</th><th>Réponse</th><th>Pourquoi</th></tr>
+    <tr><td>H1</td><td>non confirmée</td><td>Ni les poids par classe ni l'augmentation ne dépassent le seuil fixé avant.</td></tr>
+    <tr><td>H2</td><td>en partie ; réfutée sur Getachew</td><td>Le modèle résiste à la lumière et au cadrage, pas au flou, et ne se transfère pas.</td></tr>
+    <tr><td>H3</td><td>oui en FP16, non en INT8</td><td>FP16 garde presque les mêmes réponses pour deux fois moins de place.</td></tr></table></div></div>
+</div></section>
+
+<!-- 12 TECHNOLOGIES -->
+<section id="techno"><div class="wrap">
+  <h2><span class="sec-num">13</span>Les technologies et l'environnement (Docker, GPU)</h2>
+  <p class="intro">Chaque outil a un rôle précis dans la chaîne. Tous sont gratuits et figés à une version exacte (<code>requirements.txt</code>), si bien que le projet donne les mêmes résultats sur n'importe quelle machine.</p>
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))">
+    <div class="card tech reveal"><div class="tete"><span class="ic">🐍</span><div><b>Python 3.11.9</b><small>langage</small></div></div><p class="role">Écrit tous les scripts : audit, entraînement, export, analyses.</p><p>Le langage le plus utilisé en apprentissage automatique.</p></div>
+    <div class="card tech reveal"><div class="tete"><span class="ic">🧠</span><div><b>TensorFlow 2.21 + Keras 3.15</b><small>apprentissage profond</small></div></div><p class="role">Construit et entraîne E0, E1 et E2. Keras Applications fournit MobileNetV3 et EfficientNet-B0 avec leurs poids ImageNet.</p><p>Keras décrit le réseau couche par couche ; TensorFlow fait les calculs.</p></div>
+    <div class="card tech reveal"><div class="tete"><span class="ic">📱</span><div><b>LiteRT (ex-TensorFlow Lite)</b><small>format mobile</small></div></div><p class="role">Convertit le modèle en fichier <code>.tflite</code>, vérifie la parité et mesure la latence.</p><p>Un moteur allégé, fait pour exécuter un modèle sur téléphone.</p></div>
+    <div class="card tech reveal"><div class="tete"><span class="ic">📐</span><div><b>scikit-learn 1.9 · SciPy · NumPy</b><small>calcul et statistiques</small></div></div><p class="role">Macro-F1, matrices de confusion, test exact de Fisher, bootstrap.</p><p>Les outils qui « notent » les modèles et mesurent l'incertitude.</p></div>
+    <div class="card tech reveal"><div class="tete"><span class="ic">🖼️</span><div><b>Pillow · Matplotlib</b><small>images et graphiques</small></div></div><p class="role">Lit les photos et leurs métadonnées (dHash, XMP), trace les courbes, les matrices et les planches R5.</p><p>Pillow ouvre les images ; Matplotlib dessine les figures.</p></div>
+    <div class="card tech reveal"><div class="tete"><span class="ic">🗂️</span><div><b>Git</b><small>historique</small></div></div><p class="role">Chaque étape est un commit daté ; le protocole a été commité avant les résultats.</p><p>Comme un « enregistrer sous » horodaté qu'on ne peut pas réécrire en douce.</p></div>
+    <div class="card tech reveal"><div class="tete"><span class="ic">🐳</span><div><b>Docker</b><small>environnement isolé</small></div></div><p class="role">Exécute tout dans un mini-système Linux identique pour tout le monde (images CPU et GPU).</p><p>Une « boîte » qui contient Python et toutes les bibliothèques aux bonnes versions.</p></div>
+    <div class="card tech reveal"><div class="tete"><span class="ic">⚡</span><div><b>NVIDIA CUDA + cuDNN</b><small>calcul sur carte graphique</small></div></div><p class="role">Permet à TensorFlow d'entraîner sur la RTX 4070 ; installés par pip dans l'image GPU.</p><p>Une carte graphique fait des milliers de calculs à la fois, idéal pour les réseaux de neurones.</p></div>
+    <div class="card tech reveal"><div class="tete"><span class="ic">🤖</span><div><b>Android · adb</b><small>cible finale</small></div></div><p class="role">WheatScan est écrite en Kotlin et testée sur un Samsung Galaxy A35 ; adb sert à l'installer et à lancer les mesures.</p><p>adb est le câble de commande entre le PC et le téléphone.</p></div>
+  </div>
+
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card reveal">
+      <p class="chart-title">Comment le GPU est utilisé depuis Windows</p>
+      <p class="chart-sub">De bas en haut : du matériel jusqu'à nos scripts.</p>
+      <div class="pile">
+        <div class="couche c3"><span class="ic">🧪</span><div><b>Nos scripts</b><small>train_transfert.py, lancer_s5s6.sh… : le dossier <code>projet/</code> est « monté » dans le conteneur, en <code>/work</code></small></div></div>
+        <div class="fleche-v">▲</div>
+        <div class="couche c1"><span class="ic">🐳</span><div><b>Conteneur <code>pfa07-gpu</code></b><small>Python 3.11.9 + TensorFlow 2.21 + CUDA et cuDNN installés par pip (<code>Dockerfile.gpu</code>)</small></div></div>
+        <div class="fleche-v">▲ <code>--gpus all</code> : le conteneur reçoit l'accès à la carte</div>
+        <div class="couche c4"><span class="ic">🐧</span><div><b>Docker Desktop sur WSL2</b><small>une machine virtuelle Linux légère, fournie par Windows</small></div></div>
+        <div class="fleche-v">▲</div>
+        <div class="couche"><span class="ic">💻</span><div><b>PC Windows 11 + pilote NVIDIA 566</b><small>carte graphique RTX 4070 Laptop, 8 Go</small></div></div>
+        <div class="couche bloque" style="margin-top:8px"><span class="ic">⛔</span><div><b>Sans Docker : bloqué</b><small>sous Windows, Smart App Control refuse les bibliothèques de TensorFlow depuis le 22/11. Le conteneur Linux contourne ce problème sans désactiver la sécurité du PC.</small></div></div>
+      </div>
+    </div>
+    <div class="card reveal" data-anim="gpu">
+      <p class="chart-title">Pourquoi le GPU : durée d'une époque</p>
+      <p class="chart-sub">Mêmes données et mêmes réglages, mesurés sur ce PC.</p>
+      <div class="legend"><span><i style="background:var(--s2)"></i>CPU (processeur)</span><span><i style="background:var(--s1)"></i>GPU RTX 4070</span></div>
+      <div id="gpuBars"></div>
+      <div class="grid g2" style="gap:10px;margin-top:14px">
+        <div class="stat"><div class="lbl">Campagne S5–S6 (15 entraînements)</div><div class="val" style="font-size:26px">≈ 35 min</div><div class="sub">au lieu de 2 à 4 h estimées sur CPU</div></div>
+        <div class="stat"><div class="lbl">Répétabilité sur GPU</div><div class="val" style="font-size:26px;color:var(--good-text)">✓ bit à bit</div><div class="sub">2 exécutions identiques donnent les mêmes poids</div></div>
+      </div>
+      <div class="enclair"><div class="t">🔧 Le piège rencontré</div><p>La première image GPU ne voyait pas la carte : il manquait une bibliothèque CUDA (<code>libcusolver.so.11</code>), pourtant installée, mais dans un dossier que TensorFlow ne cherchait pas. La correction tient en une ligne du <code>Dockerfile.gpu</code> (<code>LD_LIBRARY_PATH</code>).</p></div>
+    </div>
+  </div>
+
+  <div class="card reveal" style="margin-top:16px">
+    <h3>Les commandes, en pratique (depuis le dossier <code>projet/</code>)</h3>
+<pre class="json" style="margin-top:8px"># 1. construire l'environnement GPU (une seule fois, environ 10 min)
+docker build -f Dockerfile.gpu -t pfa07-gpu .
+
+# 2. lancer toute la campagne S5–S6 sur la carte graphique (environ 35 min)
+docker run --rm --gpus all -v "&lt;chemin&gt;/projet:/work" -v "&lt;chemin&gt;/projet/.keras_cache:/root/.keras" pfa07-gpu bash lancer_s5s6.sh
+
+# 3. rejouer l'audit, l'entraînement E0, l'export et le benchmark (image CPU)
+docker build -t pfa07 .
+docker run --rm -v "&lt;chemin&gt;/projet:/work" pfa07 python reproduire.py</pre>
+    <p class="small ink2" style="margin-top:8px"><code>-v</code> partage un dossier du PC avec le conteneur : les résultats apparaissent directement dans <code>projet/out/</code>. <code>.keras_cache</code> garde les poids ImageNet téléchargés pour ne pas les retélécharger.</p>
+  </div>
+</div></section>
+
+<!-- 13 FAQ -->
+<section id="faq"><div class="wrap">
+  <h2><span class="sec-num">14</span>Questions fréquentes</h2>
+  <p class="intro">Les questions qu'un jury ou un encadrant risque de poser, avec des réponses courtes.</p>
+  <div class="faq">
+    <details><summary>Que se passe-t-il si on photographie une voiture ?</summary><p>L'application répond « Aucune feuille de blé reconnue ». Un filtre vérifie d'abord que la photo montre du blé : il refuse 98 % des photos sans rapport sur un lot qu'il n'avait jamais vu. Environ 2 sur 100 passent encore, surtout des herbes sèches et des prairies.</p></details>
+    <details><summary>Pourquoi le score est-il passé de 0,84 à 0,64 ?</summary><p>Le modèle est le même, mais la partition est plus prudente : les photos qui pourraient montrer la même plante ne sont plus séparées entre l'entraînement et le test. L'examen est plus honnête, donc plus difficile.</p></details>
+    <details><summary>Pourquoi commencer par un petit modèle simple plutôt que par un modèle puissant ?</summary>
+      <p>E0 sert de <b>référence</b>. Il permet de vérifier que toute la chaîne fonctionne de bout en bout (données, entraînement, export, téléphone) avec un modèle facile à comprendre et à déboguer. Chaque modèle suivant devait faire mieux que lui, ce qu'E1 et E2 ont fait nettement (section 11).</p></details>
+    <details><summary>Le modèle est-il utilisable sur le terrain aujourd'hui ?</summary>
+      <p><b>Non.</b> Sur des photos d'un autre pays (Getachew), il ne donne la bonne réponse qu'une fois sur trois environ. L'application est une démonstration technique : elle affiche elle-même qu'elle se trompe souvent. La chaîne est prête ; il faut un meilleur modèle, donc des photos plus variées.</p></details>
+    <details><summary>Pourquoi le score de test (0,48) est-il meilleur que celui de validation (0,39) ?</summary>
+      <p>Avec 153 images par jeu, une poignée d'images « faciles » ou « difficiles » tombées d'un côté ou de l'autre suffit à faire bouger le score de plusieurs points. Ce n'est pas un signe d'erreur. Pour des chiffres plus fiables, il faudrait plus d'images, ou bien répéter l'entraînement avec plusieurs graines et faire la moyenne.</p></details>
+    <details><summary>Pourquoi avoir fait plusieurs essais courts avant l'entraînement complet ?</summary>
+      <p>Un essai de 2 à 6 époques prend environ 1 à 2 minutes. Il a suffi à repérer deux problèmes, le mélange absent et la BatchNorm, qui auraient sinon gâché l'entraînement complet. À chaque fois, un <b>critère chiffré</b> fixé à l'avance (par exemple val_acc ≥ 0,45 ou val_loss ≤ 1,40) a permis de décider de continuer ou non, sans juger « au feeling ».</p></details>
+    <details><summary>Comment est-on sûr qu'il n'y a pas de triche entre l'entraînement et le test ?</summary>
+      <p>L'audit compare toutes les images deux à deux, à la fois par empreinte exacte (SHA-256) et par ressemblance visuelle (dHash). Les images liées restent dans la même partition, puis un contrôle final vérifie qu'aucun groupe ni aucune empreinte n'apparaît dans deux partitions. Résultat : <b>0 chevauchement</b> (<code>rapport_fuites.txt</code>). <b>Limite découverte le 22/11 :</b> des photos prises dans la même minute pouvaient tomber dans des partitions différentes. Une partition par séance photo, puis la partition prudente D22 (section 12), corrigent ce risque.</p></details>
+    <details><summary>Que garantit exactement la « parité 100 % » ?</summary>
+      <p>Elle garantit que la <b>conversion</b> vers TFLite n'a rien changé : pour une même image préparée de la même façon, les deux versions donnent la même réponse. Elle ne garantit <b>pas</b> que l'application Android préparera l'image correctement. C'est le rôle du contrat. Nous l'avons vérifié sur le Galaxy A35 : l'image préparée est identique au bit près.</p></details>
+    <details><summary>Pourquoi des images de 224 × 224 ?</summary>
+      <p>C'est une taille standard, utilisée par la plupart des modèles pré-entraînés. Elle offre un bon compromis entre le niveau de détail et le temps de calcul. L'inconvénient est que les très petits symptômes peuvent devenir difficiles à voir.</p></details>
+    <details><summary>Comment refaire tout le projet depuis zéro ?</summary>
+<pre class="json" style="margin-top:8px"># depuis le dossier projet/ : toute la chaine (audit, R4, R5, E0, export, benchmark)
+docker build -t pfa07 .
+docker run --rm -v "&lt;chemin&gt;/projet:/work" pfa07 python reproduire.py
+
+# ou, avec un Python ou TensorFlow fonctionne :
+pip install -r requirements.txt
+python reproduire.py</pre>
+      <p>Le journal <code>out/journal_execution.txt</code> donne le commit Git, les versions, chaque commande et les empreintes SHA-256 des fichiers produits. Il est écrit même en cas d'échec.</p></details>
+  </div>
+</div></section>
+
+<!-- 12 GLOSSAIRE -->
+<section id="glossaire"><div class="wrap">
+  <h2><span class="sec-num">15</span>Glossaire</h2>
+  <p class="intro">Tous les termes techniques de la page, expliqués simplement. Cliquez sur un mot pour voir sa définition.</p>
+  <div class="gloss">
+    <details><summary>Accuracy (exactitude)</summary><p>Pourcentage de bonnes réponses. C'est simple, mais trompeur quand les classes sont déséquilibrées : répondre toujours « septoriose » donnerait déjà environ 35 %.</p></details>
+    <details><summary>Bootstrap</summary><p>On tire au hasard, avec remise, des milliers de « faux » jeux de test à partir du vrai, et on recalcule le score à chaque fois. L'étendue des résultats donne l'intervalle de confiance.</p></details>
+    <details><summary>CUDA / cuDNN</summary><p>Bibliothèques de NVIDIA qui permettent à TensorFlow de calculer sur la carte graphique.</p></details>
+    <details><summary>Docker (image, conteneur)</summary><p>Une <b>image</b> est la recette figée d'un environnement (système, Python, bibliothèques). Un <b>conteneur</b> est cette image en marche. Résultat : le même environnement sur toutes les machines.</p></details>
+    <details><summary>EfficientNet-B0 (E2)</summary><p>Réseau de Google, compact et précis (4,1 M paramètres), pré-entraîné sur ImageNet.</p></details>
+    <details><summary>Gel / dégel</summary><p>Gel : on fige le réseau pré-entraîné et on n'entraîne que la dernière couche. Dégel : on réentraîne ensuite tout le réseau, doucement (taux 1e-5), sauf les BatchNorm.</p></details>
+    <details><summary>Git / commit</summary><p>Git garde l'historique du projet. Un commit est une version datée et identifiée (ex. <code>4419afc</code>) qu'on ne peut pas modifier sans que cela se voie.</p></details>
+    <details><summary>GPU</summary><p>Carte graphique. Elle fait des milliers de calculs en parallèle : ici, un entraînement environ 6 à 15 fois plus rapide que sur le processeur.</p></details>
+    <details><summary>ImageNet</summary><p>Base de plus d'un million de photos de la vie courante, réparties en 1 000 catégories. Les modèles qui y ont été entraînés savent déjà « voir ».</p></details>
+    <details><summary>Intervalle de confiance (IC 95 %)</summary><p>Plage où se trouve très probablement la vraie valeur. Si l'IC d'un écart ne contient pas 0, la différence n'est pas due au hasard de l'échantillon.</p></details>
+    <details><summary>MobileNetV3 (E1)</summary><p>Réseau de Google conçu pour les téléphones (3,0 M paramètres), pré-entraîné sur ImageNet. C'est le modèle retenu, puis réentraîné sur D22 pour l'application.</p></details>
+    <details><summary>Smart App Control</summary><p>Protection de Windows 11 qui bloque les programmes et bibliothèques qu'elle juge non fiables. Elle bloque TensorFlow sur le PC de l'équipe, d'où l'usage de Docker.</p></details>
+    <details><summary>TF32</summary><p>Mode de calcul rapide des cartes NVIDIA récentes, un peu moins précis que le float32. Il explique de petits écarts de logits entre Keras (GPU) et LiteRT (CPU).</p></details>
+    <details><summary>WSL2</summary><p>« Windows Subsystem for Linux » : un Linux léger intégré à Windows, sur lequel tourne Docker Desktop.</p></details>
+    <details><summary>Augmentation de données</summary><p>Créer de nouvelles images d'entraînement en modifiant les anciennes (retournement, rotation, luminosité…), pour que le modèle voie plus de variété. Ici, on utilise seulement le retournement gauche-droite.</p></details>
+    <details><summary>Batch (lot)</summary><p>Paquet d'images traité d'un coup, ici 32. Le modèle corrige ses paramètres après chaque lot.</p></details>
+    <details><summary>BatchNormalization</summary><p>Couche qui remet les valeurs à une échelle stable pendant l'entraînement. Elle garde une moyenne glissante pour l'évaluation, contrôlée par le paramètre <i>momentum</i>.</p></details>
+    <details><summary>Classe</summary><p>Une des réponses possibles du modèle : ici les 5 états de la feuille.</p></details>
+    <details><summary>CNN (réseau convolutif)</summary><p>Réseau de neurones spécialisé dans les images, qui analyse l'image par petites fenêtres (filtres) et construit des motifs de plus en plus complexes.</p></details>
+    <details><summary>Convolution / filtre</summary><p>Une petite grille de 3×3 nombres qui glisse sur l'image et réagit fortement à un motif précis (bord, tache, ligne…).</p></details>
+    <details><summary>dHash</summary><p>Signature visuelle de 64 bits d'une image. Deux images presque identiques ont des signatures presque identiques.</p></details>
+    <details><summary>Distance de Hamming</summary><p>Nombre de bits différents entre deux signatures. Ici, une distance ≤ 4 signifie « quasi-doublon ».</p></details>
+    <details><summary>Dropout</summary><p>Pendant l'entraînement, on éteint au hasard une partie des neurones (30 %) pour obliger le réseau à ne pas dépendre d'un seul indice.</p></details>
+    <details><summary>Early stopping (arrêt anticipé)</summary><p>On arrête l'entraînement quand la validation ne progresse plus depuis un certain nombre d'époques (ici 6), puis on garde les meilleurs poids.</p></details>
+    <details><summary>Époque</summary><p>Un passage complet sur toutes les images d'entraînement.</p></details>
+    <details><summary>F1 / macro-F1</summary><p>Le F1 combine la précision et le rappel d'une classe. Le macro-F1 est la moyenne des F1 des 5 classes : chaque classe compte autant, qu'elle soit rare ou fréquente.</p></details>
+    <details><summary>float32 / int8</summary><p>Façons de stocker les nombres : float32 utilise 4 octets par nombre, int8 un seul. Passer en int8 (quantification) rend le modèle environ 4 fois plus petit et souvent plus rapide, avec une petite perte de précision qu'il faut mesurer.</p></details>
+    <details><summary>Fuite de données</summary><p>Quand des images du test (ou des quasi-copies) se retrouvent dans l'entraînement : le score devient trop optimiste, comme un élève qui aurait vu le sujet d'examen.</p></details>
+    <details><summary>Généralisation</summary><p>Capacité du modèle à bien fonctionner sur des images nouvelles, prises ailleurs. C'est ce qu'a mesuré le test externe Getachew.</p></details>
+    <details><summary>Graine (seed)</summary><p>Nombre de départ du hasard informatique. La même graine donne les mêmes tirages, ce qui rend les résultats reproductibles.</p></details>
+    <details><summary>Logits</summary><p>Les 5 scores bruts en sortie du modèle, qui peuvent être négatifs. Le plus grand donne la réponse. Le softmax les transforme en pourcentages.</p></details>
+    <details><summary>Matrice de confusion</summary><p>Tableau qui croise la vraie classe (lignes) et la classe prédite (colonnes). La diagonale contient les bonnes réponses, le reste les erreurs.</p></details>
+    <details><summary>Perte (loss)</summary><p>Note d'erreur que le modèle cherche à réduire. Elle punit surtout les erreurs commises avec beaucoup d'assurance.</p></details>
+    <details><summary>Précision</summary><p>Quand le modèle annonce la classe X, à quelle fréquence a-t-il raison ?</p></details>
+    <details><summary>P95 (95e centile)</summary><p>Valeur au-dessous de laquelle se trouvent 95 % des mesures. Pour un temps de calcul, c'est le « cas lent » typique.</p></details>
+    <details><summary>Rappel</summary><p>Parmi toutes les vraies images de la classe X, quelle part le modèle retrouve-t-il ?</p></details>
+    <details><summary>SHA-256</summary><p>Empreinte numérique unique d'un fichier. Un seul octet modifié donne une empreinte complètement différente.</p></details>
+    <details><summary>Softmax</summary><p>Fonction qui transforme les logits en probabilités positives dont la somme fait 100 %.</p></details>
+    <details><summary>Stratifié (tirage)</summary><p>Tirage fait séparément dans chaque classe, pour que chaque partition garde les mêmes proportions de maladies.</p></details>
+    <details><summary>Surapprentissage (overfitting)</summary><p>Quand le modèle apprend « par cœur » ses exercices : très bon sur l'entraînement, mauvais sur les nouvelles images. Ce n'est pas encore le cas d'E0.</p></details>
+    <details><summary>TFLite / LiteRT</summary><p>Format et moteur d'exécution de Google pour faire tourner des modèles sur téléphone.</p></details>
+    <details><summary>Thread</summary><p>Fil de calcul du processeur. Plusieurs threads permettent de calculer en parallèle.</p></details>
+    <details><summary>Transfert d'apprentissage</summary><p>Partir d'un modèle déjà entraîné sur des millions d'images (MobileNet, EfficientNet…) et l'adapter à nos 5 classes. C'est souvent bien plus efficace quand on a peu d'images.</p></details>
+    <details><summary>Union-find</summary><p>Algorithme qui regroupe des éléments liés en familles : si A ressemble à B et B à C, alors A, B et C forment un seul groupe.</p></details>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">PFA 07 · Maladies du blé · Section 12 : résultats finaux de décembre 2026 (<code>out/s9</code>, <code>out/s10</code>, <code>out/filtre_d27</code>). Sections 1 à 8 : E0 publié le 14/11 (<code>out/e0_publie_2026-11-14</code>, graine 42, époque 5 retenue). Section 10 : vérifications du 22/11 (<code>out/e0</code>, <code>out/e0_repetition</code>, <code>out/controle_bn</code>, <code>out/e0_seances60</code>, <code>out/r4</code>, <code>out/r5</code>).</div></footer>
+
+<script>
+(function(){
+const NS='http://www.w3.org/2000/svg';
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function S(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
+function H(tag,attrs,parent){const e=document.createElement(tag);for(const k in (attrs||{})){if(k==='style')e.style.cssText=attrs[k];else if(k==='text')e.textContent=attrs[k];else e.setAttribute(k,attrs[k]);}if(parent)parent.appendChild(e);return e;}
+const fr=(v,d=2)=>v.toLocaleString('fr-FR',{minimumFractionDigits:d,maximumFractionDigits:d});
+
+/* ---------- theme ---------- */
+const root=document.documentElement;
+try{const t=localStorage.getItem('pfa07-theme');if(t)root.setAttribute('data-theme',t);}catch(e){}
+document.getElementById('themeBtn').onclick=()=>{
+  const cur=root.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+  const nx=cur==='dark'?'light':'dark';root.setAttribute('data-theme',nx);
+  try{localStorage.setItem('pfa07-theme',nx);}catch(e){}
+  renderHeat();
+};
+
+/* ---------- tooltip ---------- */
+const tip=document.getElementById('tip');
+function showTip(x,y,html){tip.innerHTML=html;tip.classList.add('on');const r=tip.getBoundingClientRect();let L=x+14,T=y+14;if(L+r.width>innerWidth-8)L=x-r.width-14;if(T+r.height>innerHeight-8)T=y-r.height-14;tip.style.left=Math.max(8,L)+'px';tip.style.top=Math.max(8,T)+'px';}
+function hideTip(){tip.classList.remove('on');}
+document.addEventListener('mousemove',e=>{const t=e.target.closest&&e.target.closest('[data-tip]');if(t)showTip(e.clientX,e.clientY,t.getAttribute('data-tip'));else if(!e.target.closest('.hover-layer'))hideTip();});
+document.addEventListener('touchstart',e=>{const t=e.target.closest&&e.target.closest('[data-tip]');if(t){const p=e.touches[0];showTip(p.clientX,p.clientY,t.getAttribute('data-tip'));}else hideTip();},{passive:true});
+
+/* ---------- data ---------- */
+const CL=['brown_rust','healthy','powdery_mildew','septoria','yellow_rust'];
+const CLfr=['Rouille brune','Sain','Oïdium','Septoriose','Rouille jaune'];
+const split={brown_rust:[88,20,20],healthy:[84,19,19],powdery_mildew:[111,25,25],septoria:[243,53,53],yellow_rust:[167,36,36]};
+const hist={tl:[1.3652,1.2435,1.2147,1.1197,1.1021,1.0738,1.0381,1.0086,0.9931,0.9713,0.9491],
+            vl:[3.4261,2.2064,1.6636,1.3176,1.2593,1.8143,1.3312,1.2979,1.6764,1.3522,1.6468],
+            ta:[.4589,.5296,.5036,.5541,.5541,.5786,.5671,.6162,.6104,.6089,.6335],
+            va:[.2353,.2745,.3333,.4510,.4641,.4183,.5098,.4706,.3725,.5163,.4444]};
+const CM={test:[[7,0,3,4,6],[0,4,9,2,4],[0,2,10,10,3],[0,0,4,47,2],[3,0,7,8,18]],
+          val:[[5,2,2,1,10],[1,3,4,6,5],[0,3,11,7,4],[2,2,7,39,3],[2,3,8,10,13]]};
+const F1={val:[.33,.19,.39,.67,.37],test:[.47,.32,.34,.76,.52]};
+
+/* ---------- reveal + lazy anim ---------- */
+const anims={};
+let pending=[];
+function check(){const vh=innerHeight;pending=pending.filter(el=>{const r=el.getBoundingClientRect();
+  if(r.top<vh*0.9&&r.bottom>0){el.classList.add('in');const a=el.getAttribute('data-anim');if(a&&anims[a]){try{anims[a]();}catch(e){console.error(e);}}return false;}return true;});}
+let ticking=false;function onScroll(){if(!ticking){ticking=true;requestAnimationFrame(()=>{ticking=false;check();});}}
+function observeAll(){pending=[...document.querySelectorAll('.reveal,[data-anim]')];addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);check();setTimeout(check,300);}
+
+/* ---------- nav highlight ---------- */
+const links=[...document.querySelectorAll('nav.top .links a')];
+const navIo=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+en.target.id));}}),{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('main section[id]').forEach(s=>navIo.observe(s));
+
+/* ---------- data bars ---------- */
+(function(){
+  const host=document.getElementById('dataBars');const max=349;const segs=[];
+  CL.forEach((c,i)=>{const [tr,va,te]=split[c];const tot=tr+va+te;
+    const row=H('div',{class:'hrow'},host);H('div',{class:'name',text:CLfr[i]},row);
+    const tr_=H('div',{class:'track'},row);
+    [[tr,'Entraînement','--s1'],[va,'Validation','--s2'],[te,'Test','--s3']].forEach(([v,n,col])=>{
+      const s=H('div',{class:'seg',style:`background:var(${col})`,'data-tip':`<b>${CLfr[i]}</b><br><span class="k">${n} :</span> ${v} images (${Math.round(v/tot*100)} %)`},tr_);s._w=v/max*100;segs.push(s);});
+    H('div',{class:'num',text:tot},row);});
+  anims.dataBars=()=>segs.forEach(s=>s.style.width=`calc(${s._w}% - 2px)`);
+  if(reduce)anims.dataBars();
+})();
+
+/* ---------- dHash demo ---------- */
+(function(){
+  const pa=document.getElementById('pixA'),pb=document.getElementById('pixB'),ba=document.getElementById('bitsA'),bb=document.getElementById('bitsB'),vd=document.getElementById('verdict');
+  for(let i=0;i<72;i++){H('div',{},pa);H('div',{},pb);} for(let i=0;i<64;i++){H('div',{},ba);H('div',{},bb);}
+  let A=[];
+  const rnd=()=>Array.from({length:72},()=>Math.floor(30+Math.random()*200));
+  const bits=img=>{const b=[];for(let r=0;r<8;r++)for(let c=0;c<8;c++)b.push(img[r*9+c+1]>img[r*9+c]?1:0);return b;};
+  function paint(px,img){[...px.children].forEach((d,i)=>d.style.background=`rgb(${img[i]},${img[i]},${img[i]})`);}
+  function show(B){
+    paint(pa,A);paint(pb,B);const a=bits(A),b=bits(B);let d=0;
+    [...ba.children].forEach((el,i)=>{el.textContent=a[i];el.className=a[i]?'one':'';});
+    [...bb.children].forEach((el,i)=>{el.textContent=b[i];const df=a[i]!==b[i];if(df)d++;el.className=(b[i]?'one':'')+(df?' diff':'');});
+    vd.className='verdict '+(d<=4?'ok':'no');
+    vd.innerHTML=d<=4?`✓ Distance de Hamming = ${d} ≤ 4 : <span style="font-weight:500">quasi-doublon, les deux images rejoignent le même groupe</span>`:`✗ Distance de Hamming = ${d} > 4 : <span style="font-weight:500">images différentes</span>`;
+  }
+  function retouch(){A=rnd();const B=A.map(v=>Math.max(0,Math.min(255,v+Math.round((Math.random()-.5)*14))));show(B);}
+  document.getElementById('dhRetouch').onclick=retouch;
+  document.getElementById('dhOther').onclick=()=>{show(rnd());};
+  retouch();
+})();
+
+/* ---------- split animation ---------- */
+(function(){
+  const box=document.getElementById('split');const N=100;const pts=[];const assign=[];
+  for(let i=0;i<70;i++)assign.push(0);for(let i=0;i<15;i++)assign.push(1);for(let i=0;i<15;i++)assign.push(2);
+  const bins=[['Entraînement 70 %',0.04,0.52],['Validation 15 %',0.60,0.17],['Test 15 %',0.79,0.17]];
+  const binEls=bins.map(b=>H('div',{class:'bin',text:b[0]},box));
+  for(let i=0;i<N;i++){const p=H('div',{class:'pt'},box);pts.push(p);}
+  pts[10].classList.add('pair');pts[11].classList.add('pair');
+  const colors=['var(--s1)','var(--s2)','var(--s3)'];
+  function layout(){
+    const W=box.clientWidth;binEls.forEach((el,i)=>{el.style.left=(bins[i][1]*W)+'px';el.style.width=(bins[i][2]*W)+'px';});
+  }
+  function pool(){const W=box.clientWidth;const cols=Math.min(25,Math.floor((W*0.7)/16));const x0=(W-cols*16)/2;
+    pts.forEach((p,i)=>{p.style.background='var(--muted)';p.style.transform=`translate(${x0+(i%cols)*16}px,${36+Math.floor(i/cols)*16}px)`;});}
+  function go(){
+    layout();const W=box.clientWidth,Hh=box.clientHeight;
+    // shuffle order, keep the pair together in same bin
+    const order=[...assign].sort(()=>Math.random()-.5);
+    const pairBin=order[10];order[11]=pairBin;
+    // rebalance count if we changed one
+    const fill=[0,0,0];
+    pts.forEach((p,i)=>{const b=order[i];const [_,l,w]=bins[b];const bw=w*W-12;const cols=Math.max(1,Math.floor(bw/13));const k=fill[b]++;
+      const x=l*W+6+(k%cols)*13;const y=Hh-38-Math.floor(k/cols)*13;
+      setTimeout(()=>{p.style.background=colors[b];p.style.transform=`translate(${x}px,${y}px)`;},reduce?0:(i*18));});
+  }
+  layout();pool();
+  anims.split=()=>setTimeout(go,300);
+  document.getElementById('splitBtn').onclick=()=>{pool();setTimeout(go,reduce?0:900);};
+  addEventListener('resize',()=>{layout();});
+})();
+
+/* ---------- conv demo ---------- */
+(function(){
+  const ci=document.getElementById('cin'),co=document.getElementById('cout');
+  for(let i=0;i<49;i++)H('div',{},ci);for(let i=0;i<25;i++)H('div',{},co);
+  let p=0;
+  function tick(){const r=Math.floor(p/5),c=p%5;
+    [...ci.children].forEach((d,i)=>{const rr=Math.floor(i/7),cc=i%7;d.className=(rr>=r&&rr<r+3&&cc>=c&&cc<c+3)?'win':'';});
+    [...co.children].forEach((d,i)=>{d.className=i<p?'done':(i===p?'cur':'');});
+    p=(p+1)%26; if(p===25){p=0;}
+  }
+  tick(); if(!reduce)setInterval(tick,450);
+})();
+
+/* ---------- CNN diagram ---------- */
+(function(){
+  const svg=document.getElementById('cnnSvg');
+  const L=[
+    {n:'Entrée',d:'224×224×3',h:150,w:6,c:'var(--muted)'},
+    {n:'Bloc 1',d:'Conv 32 · BN · Pool',o:'112×112×32',h:120,w:14,c:'var(--s1)'},
+    {n:'Bloc 2',d:'Conv 64 · BN · Pool',o:'56×56×64',h:84,w:22,c:'var(--s1)'},
+    {n:'Bloc 3',d:'Conv 128 · BN · Pool',o:'28×28×128',h:56,w:34,c:'var(--s1)'},
+    {n:'Bloc 4',d:'Conv 128 · BN',o:'GAP → 128',h:12,w:34,c:'var(--s1)'},
+    {n:'Dense',d:'Dense 128',o:'+ Dropout 0,3',h:12,w:22,c:'var(--s3)'},
+    {n:'Sortie',d:'Dense 5',o:'5 logits',h:12,w:10,c:'var(--s2)'}];
+  const mid=118;let x=20;const gap=(980-40-L.reduce((a,l)=>a+l.w+l.h*0.35,0))/(L.length-1);
+  L.forEach((l,i)=>{
+    const g=S('g',{class:'blk',style:`animation-delay:${i*0.5}s`},svg);
+    const dx=l.h*0.35,dy=l.h*0.2;
+    // 3D box: front, top, side
+    S('path',{d:`M${x} ${mid-l.h/2} l${dx} ${-dy} l${l.w} 0 l${-dx} ${dy} z`,style:`fill:${l.c};opacity:.55`},g);
+    S('path',{d:`M${x+l.w} ${mid-l.h/2} l${dx} ${-dy} l0 ${l.h} l${-dx} ${dy} z`,style:`fill:${l.c};opacity:.75`},g);
+    S('rect',{x:x,y:mid-l.h/2,width:l.w,height:l.h,rx:2,style:`fill:${l.c}`},g);
+    const cx=x+(l.w+dx)/2;
+    const t1=S('text',{x:cx,y:200,'text-anchor':'middle',class:'lbl-ink'},svg);t1.textContent=l.n;
+    const t2=S('text',{x:cx,y:216,'text-anchor':'middle'},svg);t2.textContent=l.d;
+    const t3=S('text',{x:cx,y:234,'text-anchor':'middle',class:'lbl-ink2'},svg);t3.textContent=i===0?l.d:(/^[+G]/.test(l.o)?l.o:'→ '+l.o);
+    if(i===0)t2.textContent='image RGB';
+    x+=l.w+dx;
+    if(i<L.length-1){S('line',{x1:x+4,y1:mid,x2:x+gap-4,y2:mid,class:'baseline','marker-end':''},svg);
+      const dot=S('circle',{r:3.5,cy:mid,cx:x+4,style:'fill:var(--accent)'},svg);
+      dot.setAttribute('opacity',0);
+      if(!reduce){const f=(0.5/4.2).toFixed(3);
+        S('animate',{attributeName:'cx',values:`${x+4};${x+gap-6};${x+gap-6}`,keyTimes:`0;${f};1`,dur:'4.2s',begin:`${i*0.5}s`,repeatCount:'indefinite'},dot);
+        S('animate',{attributeName:'opacity',values:'0;1;1;0;0',keyTimes:`0;0.02;${(f*0.8).toFixed(3)};${f};1`,dur:'4.2s',begin:`${i*0.5}s`,repeatCount:'indefinite'},dot);}
+      x+=gap;}
+  });
+})();
+
+/* ---------- generic line chart ---------- */
+function lineChart(host,cfg){
+  host.innerHTML='';
+  const W=cfg.w||640,Hh=cfg.h||290,m={l:46,r:cfg.r||104,t:14,b:38};
+  const svg=S('svg',{viewBox:`0 0 ${W} ${Hh}`,class:'chart',role:'img','aria-label':cfg.label},host);
+  const [x0,x1]=cfg.xDom,[y0,y1]=cfg.yDom;
+  const X=v=>m.l+(v-x0)/(x1-x0)*(W-m.l-m.r), Y=v=>Hh-m.b-(v-y0)/(y1-y0)*(Hh-m.t-m.b);
+  if(cfg.band){const b=cfg.band;S('rect',{x:X(b[0]),y:m.t,width:X(b[1])-X(b[0]),height:Hh-m.t-m.b,style:'fill:var(--surface2)'},svg);
+    const t=S('text',{x:(X(b[0])+X(b[1]))/2,y:m.t+14,'text-anchor':'middle'},svg);t.textContent=b[2];}
+  cfg.yTicks.forEach(v=>{S('line',{x1:m.l,x2:W-m.r,y1:Y(v),y2:Y(v),class:v===y0?'baseline':'gridline'},svg);
+    const t=S('text',{x:m.l-8,y:Y(v)+4,'text-anchor':'end'},svg);t.textContent=cfg.yFmt(v);});
+  cfg.xTicks.forEach(v=>{const t=S('text',{x:X(v),y:Hh-m.b+18,'text-anchor':'middle'},svg);t.textContent=v;});
+  if(cfg.xTitle){const t=S('text',{x:(m.l+W-m.r)/2,y:Hh-4,'text-anchor':'middle'},svg);t.textContent=cfg.xTitle;}
+  (cfg.vmarks||[]).forEach(vm=>{S('line',{x1:X(vm.x),x2:X(vm.x),y1:m.t,y2:Hh-m.b,style:'stroke:var(--ink2);stroke-width:1;stroke-dasharray:3 3'},svg);
+    const t=S('text',{x:X(vm.x)+5,y:m.t+(vm.dy||28),class:'lbl-ink2'},svg);t.textContent=vm.label;});
+  const paths=[];const ends=[];
+  cfg.series.forEach(s=>{
+    const d=s.pts.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join(' ');
+    const p=S('path',{d,class:'series',style:`stroke:var(${s.col})`},svg);paths.push(p);
+    if(s.dots)s.pts.forEach(pt=>S('circle',{cx:X(pt[0]),cy:Y(pt[1]),r:3,style:`fill:var(${s.col});stroke:var(--surface);stroke-width:1.5`},svg));
+    const lp=s.pts[s.pts.length-1];ends.push({y:Y(lp[1]),x:X(lp[0]),s});
+  });
+  ends.sort((a,b)=>a.y-b.y);for(let i=1;i<ends.length;i++)if(ends[i].y-ends[i-1].y<16)ends[i].y=ends[i-1].y+16;
+  ends.forEach(e=>{const t=S('text',{x:e.x+8,y:e.y+4,class:'lbl-ink2'},svg);t.textContent=e.s.name;});
+  (cfg.points||[]).forEach(pt=>{S('circle',{cx:X(pt.x),cy:Y(pt.y),r:5,style:`fill:var(${pt.col});stroke:var(--surface);stroke-width:2`},svg);
+    const t=S('text',{x:X(pt.x)+(pt.ax||8),y:Y(pt.y)+(pt.ay||-8),class:'lbl-ink','text-anchor':pt.anchor||'start'},svg);t.textContent=pt.label;});
+  // draw anim
+  paths.forEach(p=>{const L=p.getTotalLength();if(!reduce){p.style.strokeDasharray=L;p.style.strokeDashoffset=L;p.getBoundingClientRect();p.classList.add('draw');requestAnimationFrame(()=>requestAnimationFrame(()=>p.style.strokeDashoffset=0));}});
+  // hover
+  const g=S('g',{style:'pointer-events:none;opacity:0'},svg);
+  const cross=S('line',{y1:m.t,y2:Hh-m.b,style:'stroke:var(--axis);stroke-width:1'},g);
+  const hd=cfg.series.map(s=>S('circle',{r:4.5,style:`fill:var(${s.col});stroke:var(--surface);stroke-width:2`},g));
+  const ov=S('rect',{x:m.l,y:m.t,width:W-m.l-m.r,height:Hh-m.t-m.b,class:'hover-layer',style:'fill:transparent'},svg);
+  function mv(cx,cy){const r=svg.getBoundingClientRect();const vx=(cx-r.left)/r.width*W;const xv=x0+(vx-m.l)/(W-m.l-m.r)*(x1-x0);
+    const s0=cfg.series[0].pts;let bi=0,bd=1e9;s0.forEach((p,i)=>{const d=Math.abs(p[0]-xv);if(d<bd){bd=d;bi=i;}});
+    const xx=X(s0[bi][0]);cross.setAttribute('x1',xx);cross.setAttribute('x2',xx);
+    cfg.series.forEach((s,k)=>{hd[k].setAttribute('cx',xx);hd[k].setAttribute('cy',Y(s.pts[bi][1]));});
+    g.style.opacity=1;showTip(cx,cy,cfg.tip(bi));}
+  ov.addEventListener('mousemove',e=>mv(e.clientX,e.clientY));
+  ov.addEventListener('touchmove',e=>{const t=e.touches[0];mv(t.clientX,t.clientY);},{passive:true});
+  ov.addEventListener('mouseleave',()=>{g.style.opacity=0;hideTip();});
+}
+
+/* ---------- BN chart ---------- */
+anims.bn=()=>{
+  const p9=[],p99=[];for(let k=0;k<=220;k+=2){p9.push([k,(1-Math.pow(.9,k))*100]);p99.push([k,(1-Math.pow(.99,k))*100]);}
+  lineChart(document.getElementById('bnChart'),{label:'Convergence des statistiques de BatchNorm',w:460,h:260,r:20,xDom:[0,220],yDom:[0,100],
+    yTicks:[0,25,50,75,100],yFmt:v=>v+' %',xTicks:[0,44,88,132,176,220],xTitle:'pas d\'entraînement (22 pas = 1 époque)',
+    series:[{name:'',pts:p9,col:'--s1'},{name:'',pts:p99,col:'--s2'}],
+    vmarks:[{x:44,label:'fin de l\'époque 2',dy:62}],
+    points:[{x:44,y:(1-Math.pow(.9,44))*100,col:'--s1',label:'99 %',ay:-10},{x:44,y:(1-Math.pow(.99,44))*100,col:'--s2',label:'36 %',ay:18}],
+    tip:i=>{const k=p9[i][0];return `<b>Pas ${k}</b> (époque ${fr(k/22,1)})<br><span class="k">momentum 0,9 :</span> ${fr(p9[i][1],0)} %<br><span class="k">momentum 0,99 :</span> ${fr(p99[i][1],0)} %`;}});
+};
+
+/* ---------- learning curves ---------- */
+let curveMode='loss';
+function renderCurves(){
+  const ep=hist.tl.map((_,i)=>i+1);const isL=curveMode==='loss';
+  const tr=isL?hist.tl:hist.ta,va=isL?hist.vl:hist.va;
+  lineChart(document.getElementById('curves'),{label:'Courbes d\'apprentissage',w:900,h:340,xDom:[1,11],yDom:isL?[0,3.6]:[0,.7],
+    yTicks:isL?[0,1,2,3]:[0,.2,.4,.6],yFmt:v=>isL?fr(v,0):fr(v,1),xTicks:ep,xTitle:'époque',
+    band:[5,11,'patience : 6 époques sans amélioration → arrêt'],
+    series:[{name:'Entraînement',pts:ep.map((e,i)=>[e,tr[i]]),col:'--s1',dots:true},{name:'Validation',pts:ep.map((e,i)=>[e,va[i]]),col:'--s2',dots:true}],
+    vmarks:[{x:5,label:isL?'★ époque 5 retenue (val_loss 1,259)':'★ époque 5 retenue (val_acc 0,464)',dy:40}],
+    points:[{x:5,y:va[4],col:'--s2',label:''}],
+    tip:i=>`<b>Époque ${i+1}</b>${i===4?' ★ retenue':''}<br><span class="k">perte train :</span> ${fr(hist.tl[i],3)}<br><span class="k">perte val :</span> ${fr(hist.vl[i],3)}<br><span class="k">acc train :</span> ${fr(hist.ta[i],3)}<br><span class="k">acc val :</span> ${fr(hist.va[i],3)}`});
+}
+anims.curves=renderCurves;
+document.getElementById('cLoss').onclick=e=>{curveMode='loss';setSeg(e.target);renderCurves();};
+document.getElementById('cAcc').onclick=e=>{curveMode='acc';setSeg(e.target);renderCurves();};
+function setSeg(b){[...b.parentNode.children].forEach(x=>x.classList.toggle('on',x===b));}
+(function(){const t=document.getElementById('histTbl');t.innerHTML='<tr><th>Époque</th><th>acc train</th><th>acc val</th><th>perte train</th><th>perte val</th></tr>'+
+  hist.tl.map((_,i)=>`<tr${i===4?' style="font-weight:700"':''}><td>${i+1}${i===4?' ★':''}</td><td>${fr(hist.ta[i],3)}</td><td>${fr(hist.va[i],3)}</td><td>${fr(hist.tl[i],3)}</td><td>${fr(hist.vl[i],3)}</td></tr>`).join('');})();
+
+/* ---------- batches ---------- */
+(function(){
+  const host=document.getElementById('batches');
+  const counts=[88,84,111,243,167];
+  // before: sorted order
+  const seq=[];counts.forEach((n,c)=>{for(let i=0;i<n;i++)seq.push(c);});
+  const before=[];for(let b=0;b<6;b++){const a=[0,0,0,0,0];seq.slice(b*32,b*32+32).forEach(c=>a[c]++);before.push(a);}
+  const after=[[1,1,3,11,16],[4,6,5,11,6],[4,6,8,7,7],[2,7,5,9,9],[5,3,3,15,6],[1,3,7,8,13]];
+  const cols=['--s1','--s2','--s3','--s4','--s5'];const segs=[];
+  for(let b=0;b<6;b++){const col=H('div',{class:'batch'},host);segs.push(cols.map((c,k)=>H('div',{style:`background:var(${c});flex:0 0 0%`},col)));}
+  function show(data,lbl){data.forEach((a,b)=>{const tot=a.reduce((x,y)=>x+y,0);a.forEach((v,k)=>{const el=segs[b][k];el.style.flex=`${v} 1 0%`;el.style.display=v?'':'none';
+    el.setAttribute('data-tip',`<b>Lot ${b+1}</b> (${lbl})<br>${CLfr.map((n,j)=>`<span class="k">${n} :</span> ${a[j]}`).join('<br>')}`);});});}
+  anims.batches=()=>show(before,'avant');
+  document.getElementById('bBefore').onclick=e=>{setSeg(e.target);show(before,'avant');};
+  document.getElementById('bAfter').onclick=e=>{setSeg(e.target);show(after,'après le mélange');};
+})();
+
+/* ---------- heatmap ---------- */
+const RAMP=['#cde2fb','#b7d3f6','#9ec5f4','#86b6ef','#6da7ec','#5598e7','#3987e5','#2a78d6','#256abf','#1c5cab','#184f95','#104281','#0d366b'];
+let heatMode='test';
+function renderHeat(){
+  const host=document.getElementById('heat');host.innerHTML='';const m=CM[heatMode];
+  const mx=Math.max(...m.flat());
+  // top off-diagonal pair
+  let top=null,best=-1;for(let i=0;i<5;i++)for(let j=0;j<5;j++)if(i!==j&&m[i][j]>best){best=m[i][j];top=[i,j];}
+  H('div',{},host);CLfr.forEach(n=>H('div',{class:'h',text:n},host));
+  m.forEach((row,i)=>{const tot=row.reduce((a,b)=>a+b,0);H('div',{class:'r',text:CLfr[i]},host);
+    row.forEach((v,j)=>{const idx=v?Math.max(0,Math.round(v/mx*(RAMP.length-1))):-1;
+      const bg=idx<0?'var(--surface2)':RAMP[idx];const fg=idx<0?'var(--muted)':(idx>=6?'#fff':'#0b0b0b');
+      const cls='c'+(i===j?' diag':'')+(top&&i===top[0]&&j===top[1]?' top':'');
+      H('div',{class:cls,style:`background:${bg};color:${fg}`,text:v,
+        'data-tip':`<b>Vrai : ${CLfr[i]}</b><br><span class="k">Prédit :</span> ${CLfr[j]}<br>${v} image${v>1?'s':''} sur ${tot} (${Math.round(v/tot*100)} %)${i===j?'<br>✓ bonne réponse':''}`},host);});});
+}
+anims.heat=renderHeat;
+document.getElementById('hTest').onclick=e=>{heatMode='test';setSeg(e.target);renderHeat();};
+document.getElementById('hVal').onclick=e=>{heatMode='val';setSeg(e.target);renderHeat();};
+
+/* ---------- F1 bars ---------- */
+(function(){
+  const host=document.getElementById('f1Bars');const segs=[];
+  CL.forEach((c,i)=>{const row=H('div',{class:'hrow pair'},host);H('div',{class:'name',text:CLfr[i]},row);
+    const tr=H('div',{class:'track'},row);
+    [['val','--s1','Validation'],['test','--s2','Test']].forEach(([k,col,n])=>{const s=H('div',{class:'seg',style:`background:var(${col})`,'data-tip':`<b>${CLfr[i]}</b><br><span class="k">F1 ${n} :</span> ${fr(F1[k][i])}`},tr);s._w=F1[k][i]*100;segs.push(s);});
+    H('div',{class:'num small',style:'font-weight:500;line-height:1.25',text:''},row).innerHTML=`${fr(F1.val[i])}<br>${fr(F1.test[i])}`;});
+  anims.f1=()=>segs.forEach(s=>s.style.width=s._w+'%');
+  if(reduce)anims.f1();
+})();
+
+/* ---------- latency ---------- */
+(function(){
+  const host=document.getElementById('latBars');const segs=[];const max=30;
+  [['1 thread',14.1,27.7],['4 threads',2.9,5.2]].forEach(([n,md,p95])=>{const row=H('div',{class:'hrow pair'},host);H('div',{class:'name',text:n},row);
+    const tr=H('div',{class:'track'},row);
+    [[md,'--s1','Médiane'],[p95,'--s2','P95']].forEach(([v,col,k])=>{const s=H('div',{class:'seg',style:`background:var(${col})`,'data-tip':`<b>${n}</b><br><span class="k">${k} :</span> ${fr(v,1)} ms`},tr);s._w=v/max*100;segs.push(s);});
+    H('div',{class:'num small',style:'font-weight:500;line-height:1.25'},row).innerHTML=`${fr(md,1)} ms<br>${fr(p95,1)} ms`;});
+  anims.lat=()=>segs.forEach(s=>s.style.width=s._w+'%');
+  if(reduce)anims.lat();
+})();
+
+/* ---------- softmax demo ---------- */
+(function(){
+  const host=document.getElementById('softmax');const rows=[];
+  CL.forEach((c,i)=>{const row=H('div',{class:'hrow'},host);H('div',{class:'name',text:CLfr[i]},row);const tr=H('div',{class:'track'},row);
+    const s=H('div',{class:'seg',style:`background:var(--s${i+1});border-radius:0 4px 4px 0`},tr);const num=H('div',{class:'num'},row);rows.push([s,num]);});
+  function run(){const lg=CL.map(()=>+(Math.random()*4-1.5).toFixed(1));lg[Math.floor(Math.random()*5)]+=2.5;
+    const ex=lg.map(Math.exp),sm=ex.reduce((a,b)=>a+b,0);
+    rows.forEach(([s,num],i)=>{const p=ex[i]/sm;s.style.width=(p*100)+'%';num.textContent=Math.round(p*100)+' %';
+      s.setAttribute('data-tip',`<b>${CLfr[i]}</b><br><span class="k">logit :</span> ${fr(lg[i],1)}<br><span class="k">softmax :</span> ${fr(p*100,1)} %`);});}
+  anims.softmax=run;document.getElementById('smBtn').onclick=run;
+})();
+
+/* ---------- 22/11 : controle BatchNorm (predictions de validation par classe) ---------- */
+(function(){
+  const host=document.getElementById('bnCtl');if(!host)return;const segs=[];
+  const m09=[38,22,24,49,20],m099=[0,0,0,0,153],vrai=[20,19,25,53,36];
+  CL.forEach((c,i)=>{const row=H('div',{class:'hrow pair'},host);H('div',{class:'name',text:CLfr[i]},row);
+    const tr=H('div',{class:'track'},row);
+    [[m09[i],'--s1','momentum 0,9'],[m099[i],'--s2','momentum 0,99']].forEach(([v,col,n])=>{
+      const s=H('div',{class:'seg',style:`background:var(${col})`,'data-tip':`<b>${CLfr[i]}</b> (vraies : ${vrai[i]})<br><span class="k">${n} :</span> ${v} prédiction${v>1?'s':''}`},tr);s._w=v/153*100;segs.push(s);});
+    H('div',{class:'num small',style:'font-weight:500;line-height:1.25'},row).innerHTML=`${m09[i]}<br>${m099[i]}`;});
+  anims.bnctl=()=>segs.forEach(s=>s.style.width=s._w+'%');
+  if(reduce)anims.bnctl();
+})();
+
+/* ---------- 22/11 : exactitude par appareil ---------- */
+(function(){
+  const host=document.getElementById('camBars');if(!host)return;const segs=[];
+  [['Septoriose',0.86,65,0.30,33],['Rouille jaune',0.70,27,0.23,40]].forEach(([n,a,na,b,nb])=>{
+    const row=H('div',{class:'hrow pair'},host);H('div',{class:'name',text:n},row);const tr=H('div',{class:'track'},row);
+    [[a,na,'--s1','Nikon D3200'],[b,nb,'--s2','iPhone 7']].forEach(([v,k,col,app])=>{
+      const s=H('div',{class:'seg',style:`background:var(${col})`,'data-tip':`<b>${n}</b> · ${app}<br><span class="k">exactitude :</span> ${fr(v)} (${k} images)`},tr);s._w=v*100;segs.push(s);});
+    H('div',{class:'num small',style:'font-weight:500;line-height:1.25'},row).innerHTML=`${fr(a)}<br>${fr(b)}`;});
+  anims.cam=()=>segs.forEach(s=>s.style.width=s._w+'%');
+  if(reduce)anims.cam();
+})();
+
+/* ---------- S5-S6 : macro-F1 val / test sur 5 graines ---------- */
+(function(){
+  const host=document.getElementById('s5Bars');if(!host)return;const segs=[];
+  const V=[['E0 (CNN)',0.577,0.076,0.629,0.056],['E1 gel',0.812,0.019,0.804,0.018],['E1 dégel ★',0.867,0.012,0.835,0.023],
+           ['E2 gel',0.782,0.007,0.767,0.013],['E2 dégel',0.835,0.014,0.858,0.006]];
+  V.forEach(([n,v,sv,t,st])=>{const row=H('div',{class:'hrow pair'},host);H('div',{class:'name',text:n},row);const tr=H('div',{class:'track'},row);
+    [[v,sv,'--s1','validation'],[t,st,'--s2','test']].forEach(([x,s,col,k])=>{const seg=H('div',{class:'seg',style:`background:var(${col})`,
+      'data-tip':`<b>${n}</b><br><span class="k">macro-F1 ${k} :</span> ${fr(x,3)} ± ${fr(s,3)}<br><span class="k">(moyenne ± écart-type, 5 graines)</span>`},tr);seg._w=x*100;segs.push(seg);});
+    H('div',{class:'num small',style:'font-weight:500;line-height:1.25'},row).innerHTML=`${fr(v)}<br>${fr(t)}`;});
+  anims.s5=()=>segs.forEach(s=>s.style.width=s._w+'%');
+  if(reduce)anims.s5();
+})();
+
+/* ---------- CPU contre GPU : secondes par epoque ---------- */
+(function(){
+  const host=document.getElementById('gpuBars');if(!host)return;const segs=[];const max=62;
+  [['E0 (CNN)',18,3],['E1 dégel',32,3],['E2 dégel',62,4]].forEach(([n,c,g])=>{const row=H('div',{class:'hrow pair'},host);H('div',{class:'name',text:n},row);const tr=H('div',{class:'track'},row);
+    [[c,'--s2','CPU'],[g,'--s1','GPU']].forEach(([x,col,k])=>{const seg=H('div',{class:'seg',style:`background:var(${col})`,'data-tip':`<b>${n}</b><br><span class="k">${k} :</span> ≈ ${x} s par époque`},tr);seg._w=x/max*100;segs.push(seg);});
+    H('div',{class:'num small',style:'font-weight:500;line-height:1.25'},row).innerHTML=`${c} s<br>${g} s`;});
+  anims.gpu=()=>segs.forEach(s=>s.style.width=s._w+'%');
+  if(reduce)anims.gpu();
+})();
+
+/* ---------- schema transfert : bascule gel / degel ---------- */
+(function(){
+  const bg=document.getElementById('phGel'),bd=document.getElementById('phDegel');if(!bg)return;
+  const bb=document.getElementById('tBackbone'),ic=document.getElementById('tIcone'),tx=document.getElementById('tBackTxt'),ex=document.getElementById('tExplication');
+  function gel(){setSeg(bg);bb.className='tbloc gele';ic.textContent='❄️';tx.innerHTML='MobileNetV3 ou EfficientNet-B0 · <b style="display:inline">figé</b>';
+    ex.innerHTML='<b>Phase 1 (gel)</b> : seul le dernier étage, la « tête », apprend (Adam 1e-3, au plus 30 époques). Le backbone garde exactement ce qu\'il a appris sur ImageNet.';}
+  function degel(){setSeg(bd);bb.className='tbloc chaud';ic.textContent='🔥';tx.innerHTML='réentraîné doucement · <b style="display:inline">BatchNorm figées</b>';
+    ex.innerHTML='<b>Phase 2 (dégel)</b> : on repart de la meilleure tête et tout le réseau s\'ajuste à nos feuilles, très doucement (Adam 1e-5, au plus 20 époques). Les BatchNorm restent figées pour éviter le problème vu sur E0. Gain en validation : E1 0,81 → 0,87, E2 0,78 → 0,84.';}
+  bg.onclick=gel;bd.onclick=degel;
+})();
+
+observeAll();
+})();
+</script>
+</body>
+</html>
